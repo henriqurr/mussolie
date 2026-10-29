@@ -683,8 +683,8 @@ export const HOME_SECTIONS = [
           ctaHref: '/colecoes/constelacao',
         },
         {
-          image: img(PHOTOS.lifestyle[5], 2000),
-          imageAlt: 'Casal de mãos dadas usando alianças',
+          image: '/home/hero-aliancas.jpg',
+          imageAlt: 'Detalhe de anéis de diamante em mãos',
           title: 'Alianças para todos os dias',
           text: 'Perfis anatômicos, ouro 18K e acabamento feito à mão.',
           ctaLabel: 'Ver alianças',

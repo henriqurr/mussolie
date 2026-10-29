@@ -82,7 +82,7 @@ export function FilterBar({
                   className={cn(
                     'p-2',
                     group.kind === 'shape'
-                      ? 'grid grid-cols-3 gap-1'
+                      ? 'grid w-max min-w-56 grid-cols-3 gap-2'
                       : 'min-w-52'
                   )}>
                   {group.options.map((option) => {
@@ -99,7 +99,8 @@ export function FilterBar({
                           scroll={false}
                           className={cn(
                             'flex items-center gap-3 px-3 py-2 text-sm hover:bg-areia',
-                            group.kind === 'shape' && 'flex-col gap-1 text-xs',
+                            group.kind === 'shape' &&
+                              'w-18 flex-col items-center gap-1 px-2 py-2 text-center text-[11px]',
                             selected && 'text-bordo'
                           )}>
                           {group.kind === 'shape' && (
@@ -115,7 +116,13 @@ export function FilterBar({
                               aria-hidden
                             />
                           )}
-                          <span className='flex-1'>{option.label}</span>
+                          <span
+                            className={cn(
+                              group.kind !== 'shape' && 'flex-1',
+                              group.kind === 'shape' && 'whitespace-nowrap'
+                            )}>
+                            {option.label}
+                          </span>
                           {selected && group.kind !== 'shape' && (
                             <Check className='size-3.5' strokeWidth={1.5} />
                           )}
@@ -242,7 +249,7 @@ function Dropdown({
             (event.target as HTMLElement).closest('a') && setOpen(false)
           }
           className={cn(
-            'absolute top-full z-30 mt-1 animate-pop border border-line bg-white shadow-[0_16px_40px_-20px_rgb(43_27_21/0.3)]',
+            'absolute top-full z-30 mt-1 w-max animate-pop border border-line bg-white shadow-[0_16px_40px_-20px_rgb(43_27_21/0.3)]',
             align === 'right' ? 'right-0' : 'left-0'
           )}>
           {children}
