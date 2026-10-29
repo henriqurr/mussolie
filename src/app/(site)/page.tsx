@@ -1,13 +1,13 @@
-import { Hero } from "@/components/site/home/hero";
+import { Hero } from '@/components/site/home/hero';
 import {
   CategoryGridSection,
   ConciergeSection,
   FeatureBannerSection,
   ProductCarouselSection,
-} from "@/components/site/home/sections";
-import { StandardsSection } from "@/components/site/home/standards";
-import type { HomeSection } from "@/lib/validators/home";
-import { getHomeSections } from "@/server/queries/content";
+} from '@/components/site/home/sections';
+import { StandardsSection } from '@/components/site/home/standards';
+import type { HomeSection } from '@/lib/validators/home';
+import { getHomeSections } from '@/server/queries/content';
 
 export default async function HomePage() {
   const sections = await getHomeSections();
@@ -22,17 +22,17 @@ export default async function HomePage() {
 
 function HomeSectionRenderer({ section }: { section: HomeSection }) {
   switch (section.type) {
-    case "hero":
+    case 'hero':
       return <Hero data={section.data} />;
-    case "productCarousel":
+    case 'productCarousel':
       return <ProductCarouselSection data={section.data} />;
-    case "categoryGrid":
+    case 'categoryGrid':
       return <CategoryGridSection data={section.data} />;
-    case "featureBanner":
+    case 'featureBanner':
       return <FeatureBannerSection data={section.data} />;
-    case "standards":
+    case 'standards':
       return <StandardsSection data={section.data} />;
-    case "concierge":
+    case 'concierge':
       return <ConciergeSection data={section.data} />;
   }
 }

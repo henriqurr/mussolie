@@ -1,17 +1,20 @@
-import { notFound } from "next/navigation";
-import { ConfirmActionButton } from "@/components/admin/form-controls";
-import { ProductForm } from "@/components/admin/product-form";
-import { AdminLinkButton, AdminPageHeader } from "@/components/admin/ui";
-import { deleteProduct } from "@/server/actions/admin/products";
-import { requireAdminPage } from "@/server/auth-guard";
-import { adminGetProduct, adminProductOptions } from "@/server/queries/admin";
+import { notFound } from 'next/navigation';
+
+import { ConfirmActionButton } from '@/components/admin/form-controls';
+import { ProductForm } from '@/components/admin/product-form';
+import { AdminLinkButton, AdminPageHeader } from '@/components/admin/ui';
+import { deleteProduct } from '@/server/actions/admin/products';
+import { requireAdminPage } from '@/server/auth-guard';
+import { adminGetProduct, adminProductOptions } from '@/server/queries/admin';
 
 // Admin pages read the session on every request; they are never prerendered.
 export const instant = false;
 
-export const metadata = { title: "Editar produto" };
+export const metadata = { title: 'Editar produto' };
 
-export default async function EditProductPage({ params }: PageProps<"/admin/produtos/[id]">) {
+export default async function EditProductPage({
+  params,
+}: PageProps<'/admin/produtos/[id]'>) {
   await requireAdminPage();
   const { id } = await params;
   const [product, options] = await Promise.all([
@@ -28,23 +31,21 @@ export default async function EditProductPage({ params }: PageProps<"/admin/prod
       <AdminPageHeader
         title={product.name}
         description={product.sku}
-        back={{ href: "/admin/produtos", label: "Produtos" }}
+        back={{ href: '/admin/produtos', label: 'Produtos' }}
         actions={
           <>
-            {product.status === "publicado" ? (
+            {product.status === 'publicado' ? (
               <AdminLinkButton
                 href={`/produtos/${product.slug}`}
-                target="_blank"
-                variant="secondary"
-              >
+                target='_blank'
+                variant='secondary'>
                 Ver no site
               </AdminLinkButton>
             ) : null}
             <ConfirmActionButton
               action={deleteProduct}
               fields={{ id: product.id }}
-              confirmMessage={`Excluir "${product.name}"? Esta ação não pode ser desfeita.`}
-            >
+              confirmMessage={`Excluir "${product.name}"? Esta ação não pode ser desfeita.`}>
               Excluir
             </ConfirmActionButton>
           </>
@@ -72,7 +73,7 @@ export default async function EditProductPage({ params }: PageProps<"/admin/prod
           status: product.status,
           seoTitle: product.seoTitle,
           seoDescription: product.seoDescription,
-          images: product.images.map((i) => ({ url: i.url, alt: i.alt ?? "" })),
+          images: product.images.map((i) => ({ url: i.url, alt: i.alt ?? '' })),
           variants: product.variants.map((v) => ({
             id: v.id,
             sku: v.sku,
@@ -84,9 +85,9 @@ export default async function EditProductPage({ params }: PageProps<"/admin/prod
             isDefault: v.isDefault,
           })),
           relations: {
-            matching: relationIds("matching"),
-            completeLook: relationIds("complete_look"),
-            related: relationIds("related"),
+            matching: relationIds('matching'),
+            completeLook: relationIds('complete_look'),
+            related: relationIds('related'),
           },
         }}
       />

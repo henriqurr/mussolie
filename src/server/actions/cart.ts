@@ -1,12 +1,13 @@
-"use server";
+'use server';
 
-import { and, eq, sql } from "drizzle-orm";
-import { refresh } from "next/cache";
-import { z } from "zod";
-import type { FormState } from "@/lib/validators/forms";
-import { ensureCartId, getCartId, getVariantForCart } from "@/server/cart";
-import { db } from "@/server/db/client";
-import { cartItems } from "@/server/db/schema";
+import { and, eq, sql } from 'drizzle-orm';
+import { refresh } from 'next/cache';
+import { z } from 'zod';
+
+import type { FormState } from '@/lib/validators/forms';
+import { ensureCartId, getCartId, getVariantForCart } from '@/server/cart';
+import { db } from '@/server/db/client';
+import { cartItems } from '@/server/db/schema';
 
 const MAX_PER_ITEM = 5;
 
@@ -15,26 +16,34 @@ const addSchema = z.object({
   quantity: z.coerce.number().int().min(1).max(MAX_PER_ITEM).default(1),
 });
 
-export async function addToCart(_prev: FormState, formData: FormData): Promise<FormState> {
+export async function addToCart(
+  _prev: FormState,
+  formData: FormData
+): Promise<FormState> {
   const parsed = addSchema.safeParse({
-    variantId: formData.get("variantId"),
-    quantity: formData.get("quantity") ?? 1,
+    variantId: formData.get('variantId'),
+    quantity: formData.get('quantity') ?? 1,
   });
-  if (!parsed.success) return { status: "error", message: "Escolha as opções da peça." };
+  if (!parsed.success)
+    return { status: 'error', message: 'Escolha as opções da peça.' };
 
   const variant = await getVariantForCart(parsed.data.variantId);
   if (
     !variant ||
-    variant.product.status !== "publicado" ||
+    variant.product.status !== 'publicado' ||
     !variant.product.sellOnline ||
-    variant.product.priceMode !== "exibir"
+    variant.product.priceMode !== 'exibir'
   ) {
-    return { status: "error", message: "Esta peça não está disponível para compra on-line." };
+    return {
+      status: 'error',
+      message: 'Esta peça não está disponível para compra on-line.',
+    };
   }
   if (variant.stock < 1) {
     return {
-      status: "error",
-      message: "Esta combinação está sob encomenda. Agende uma visita para encomendar.",
+      status: 'error',
+      message:
+        'Esta combinação está sob encomenda. Agende uma visita para encomendar.',
     };
   }
 
@@ -50,7 +59,7 @@ export async function addToCart(_prev: FormState, formData: FormData): Promise<F
     });
 
   refresh();
-  return { status: "success", message: "Adicionada à sacola." };
+  return { status: 'success', message: 'Adicionada à sacola.' };
 }
 
 const updateSchema = z.object({
@@ -60,22 +69,31 @@ const updateSchema = z.object({
 
 export async function updateCartItem(formData: FormData) {
   const parsed = updateSchema.safeParse({
-    itemId: formData.get("itemId"),
-    quantity: formData.get("quantity"),
+    itemId: formData.get('itemId'),
+    quantity: formData.get('quantity'),
   });
   const cartId = await getCartId();
   if (!parsed.success || !cartId) return;
 
-  const where = and(eq(cartItems.id, parsed.data.itemId), eq(cartItems.cartId, cartId));
+  const where = and(
+    eq(cartItems.id, parsed.data.itemId),
+    eq(cartItems.cartId, cartId)
+  );
   if (parsed.data.quantity === 0) await db.delete(cartItems).where(where);
-  else await db.update(cartItems).set({ quantity: parsed.data.quantity }).where(where);
+  else
+    await db
+      .update(cartItems)
+      .set({ quantity: parsed.data.quantity })
+      .where(where);
   refresh();
 }
 
 export async function removeCartItem(formData: FormData) {
-  const itemId = Number(formData.get("itemId"));
+  const itemId = Number(formData.get('itemId'));
   const cartId = await getCartId();
   if (!Number.isInteger(itemId) || !cartId) return;
-  await db.delete(cartItems).where(and(eq(cartItems.id, itemId), eq(cartItems.cartId, cartId)));
+  await db
+    .delete(cartItems)
+    .where(and(eq(cartItems.id, itemId), eq(cartItems.cartId, cartId)));
   refresh();
 }

@@ -1,11 +1,12 @@
-import "server-only";
-import { asc, eq, sql } from "drizzle-orm";
-import { cookies } from "next/headers";
-import { subtotalCents } from "@/lib/cart-math";
-import { db } from "@/server/db/client";
-import { cartItems, carts, productVariants } from "@/server/db/schema";
+import 'server-only';
+import { asc, eq, sql } from 'drizzle-orm';
+import { cookies } from 'next/headers';
 
-export const CART_COOKIE = "mussoi_cart";
+import { subtotalCents } from '@/lib/cart-math';
+import { db } from '@/server/db/client';
+import { cartItems, carts, productVariants } from '@/server/db/schema';
+
+export const CART_COOKIE = 'mussoi_cart';
 const UUID = /^[0-9a-f-]{36}$/i;
 
 export async function getCartId() {
@@ -17,15 +18,18 @@ export async function getCartId() {
 export async function ensureCartId() {
   const existing = await getCartId();
   if (existing) {
-    const [row] = await db.select({ id: carts.id }).from(carts).where(eq(carts.id, existing));
+    const [row] = await db
+      .select({ id: carts.id })
+      .from(carts)
+      .where(eq(carts.id, existing));
     if (row) return row.id;
   }
   const [cart] = await db.insert(carts).values({}).returning({ id: carts.id });
   (await cookies()).set(CART_COOKIE, cart.id, {
     httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    path: '/',
     maxAge: 60 * 60 * 24 * 30,
   });
   return cart.id;
@@ -35,7 +39,9 @@ export async function getCartCount() {
   const cartId = await getCartId();
   if (!cartId) return 0;
   const [row] = await db
-    .select({ count: sql<number>`coalesce(sum(${cartItems.quantity}), 0)::int` })
+    .select({
+      count: sql<number>`coalesce(sum(${cartItems.quantity}), 0)::int`,
+    })
     .from(cartItems)
     .where(eq(cartItems.cartId, cartId));
   return row?.count ?? 0;
@@ -77,9 +83,9 @@ export async function getCart() {
   const lines = items
     .filter(
       (item) =>
-        item.variant.product.status === "publicado" &&
+        item.variant.product.status === 'publicado' &&
         item.variant.product.sellOnline &&
-        item.variant.product.priceMode === "exibir",
+        item.variant.product.priceMode === 'exibir'
     )
     .map((item) => ({
       id: item.id,
@@ -104,11 +110,20 @@ export async function getCart() {
 }
 
 export type Cart = Awaited<ReturnType<typeof getCart>>;
-export type CartLine = Cart["lines"][number];
+export type CartLine = Cart['lines'][number];
 
 export async function getVariantForCart(variantId: number) {
   return db.query.productVariants.findFirst({
     where: eq(productVariants.id, variantId),
-    with: { product: { columns: { sellOnline: true, status: true, priceMode: true, slug: true } } },
+    with: {
+      product: {
+        columns: {
+          sellOnline: true,
+          status: true,
+          priceMode: true,
+          slug: true,
+        },
+      },
+    },
   });
 }

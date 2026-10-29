@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- thumbnails may come from any admin-provided URL */
-import Form from "next/form";
-import Link from "next/link";
+import Form from 'next/form';
+import Link from 'next/link';
+
 import {
   AdminInput,
   AdminLinkButton,
@@ -12,21 +13,23 @@ import {
   Td,
   Th,
   adminButton,
-} from "@/components/admin/ui";
-import { formatPrice } from "@/lib/format";
-import { requireAdminPage } from "@/server/auth-guard";
-import { adminListProducts, adminProductOptions } from "@/server/queries/admin";
+} from '@/components/admin/ui';
+import { formatPrice } from '@/lib/format';
+import { requireAdminPage } from '@/server/auth-guard';
+import { adminListProducts, adminProductOptions } from '@/server/queries/admin';
 
 // Admin pages read the session on every request; they are never prerendered.
 export const instant = false;
 
-export const metadata = { title: "Produtos" };
+export const metadata = { title: 'Produtos' };
 
-export default async function AdminProductsPage({ searchParams }: PageProps<"/admin/produtos">) {
+export default async function AdminProductsPage({
+  searchParams,
+}: PageProps<'/admin/produtos'>) {
   await requireAdminPage();
   const params = await searchParams;
-  const q = typeof params.q === "string" ? params.q : "";
-  const status = typeof params.status === "string" ? params.status : "";
+  const q = typeof params.q === 'string' ? params.q : '';
+  const status = typeof params.status === 'string' ? params.status : '';
   const categoryId = Number(params.categoria) || undefined;
 
   const [list, options] = await Promise.all([
@@ -37,37 +40,44 @@ export default async function AdminProductsPage({ searchParams }: PageProps<"/ad
   return (
     <>
       <AdminPageHeader
-        title="Produtos"
-        description={`${list.length} ${list.length === 1 ? "produto" : "produtos"}`}
-        actions={<AdminLinkButton href="/admin/produtos/novo">Novo produto</AdminLinkButton>}
+        title='Produtos'
+        description={`${list.length} ${list.length === 1 ? 'produto' : 'produtos'}`}
+        actions={
+          <AdminLinkButton href='/admin/produtos/novo'>
+            Novo produto
+          </AdminLinkButton>
+        }
       />
-      <Form action="/admin/produtos" className="mb-4 flex flex-wrap gap-2">
+      <Form action='/admin/produtos' className='mb-4 flex flex-wrap gap-2'>
         <AdminInput
-          name="q"
+          name='q'
           defaultValue={q}
-          placeholder="Buscar por nome ou código"
-          className="max-w-xs"
-          aria-label="Buscar"
+          placeholder='Buscar por nome ou código'
+          className='max-w-xs'
+          aria-label='Buscar'
         />
         <AdminSelect
-          name="categoria"
-          defaultValue={categoryId ?? ""}
-          className="max-w-52"
-          aria-label="Categoria"
-        >
-          <option value="">Todas as categorias</option>
+          name='categoria'
+          defaultValue={categoryId ?? ''}
+          className='max-w-52'
+          aria-label='Categoria'>
+          <option value=''>Todas as categorias</option>
           {options.categories.map((c) => (
             <option key={c.id} value={c.id}>
               {c.name}
             </option>
           ))}
         </AdminSelect>
-        <AdminSelect name="status" defaultValue={status} className="max-w-40" aria-label="Status">
-          <option value="">Todos</option>
-          <option value="publicado">Publicados</option>
-          <option value="rascunho">Rascunhos</option>
+        <AdminSelect
+          name='status'
+          defaultValue={status}
+          className='max-w-40'
+          aria-label='Status'>
+          <option value=''>Todos</option>
+          <option value='publicado'>Publicados</option>
+          <option value='rascunho'>Rascunhos</option>
         </AdminSelect>
-        <button type="submit" className={adminButton("secondary")}>
+        <button type='submit' className={adminButton('secondary')}>
           Filtrar
         </button>
       </Form>
@@ -76,7 +86,7 @@ export default async function AdminProductsPage({ searchParams }: PageProps<"/ad
         <Table>
           <thead>
             <tr>
-              <Th className="w-16" />
+              <Th className='w-16' />
               <Th>Produto</Th>
               <Th>Categoria</Th>
               <Th>Preço a partir de</Th>
@@ -89,40 +99,47 @@ export default async function AdminProductsPage({ searchParams }: PageProps<"/ad
               const prices = p.variants.map((v) => v.priceCents);
               const stock = p.variants.reduce((s, v) => s + v.stock, 0);
               return (
-                <tr key={p.id} className="hover:bg-areia/40">
+                <tr key={p.id} className='hover:bg-areia/40'>
                   <Td>
                     {p.images[0] ? (
-                      <img src={p.images[0].url} alt="" className="size-11 rounded object-cover" />
+                      <img
+                        src={p.images[0].url}
+                        alt=''
+                        className='size-11 rounded object-cover'
+                      />
                     ) : (
-                      <div className="size-11 rounded bg-areia" />
+                      <div className='size-11 rounded bg-areia' />
                     )}
                   </Td>
                   <Td>
-                    <Link href={`/admin/produtos/${p.id}`} className="font-medium hover:text-bordo">
+                    <Link
+                      href={`/admin/produtos/${p.id}`}
+                      className='font-medium hover:text-bordo'>
                       {p.name}
                     </Link>
-                    <p className="text-xs text-fg-muted">{p.sku}</p>
+                    <p className='text-xs text-fg-muted'>{p.sku}</p>
                   </Td>
                   <Td>{p.category.name}</Td>
                   <Td>
-                    {p.priceMode === "sob_consulta" ? (
-                      <span className="text-fg-muted">Sob consulta</span>
+                    {p.priceMode === 'sob_consulta' ? (
+                      <span className='text-fg-muted'>Sob consulta</span>
                     ) : prices.length ? (
                       formatPrice(Math.min(...prices))
                     ) : (
-                      "—"
+                      '—'
                     )}
                   </Td>
                   <Td>
                     {p.sellOnline ? (
                       stock
                     ) : (
-                      <span className="text-fg-muted">Não vende on-line</span>
+                      <span className='text-fg-muted'>Não vende on-line</span>
                     )}
                   </Td>
                   <Td>
-                    <StatusBadge tone={p.status === "publicado" ? "success" : "neutral"}>
-                      {p.status === "publicado" ? "Publicado" : "Rascunho"}
+                    <StatusBadge
+                      tone={p.status === 'publicado' ? 'success' : 'neutral'}>
+                      {p.status === 'publicado' ? 'Publicado' : 'Rascunho'}
                     </StatusBadge>
                   </Td>
                 </tr>

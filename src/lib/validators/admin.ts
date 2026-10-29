@@ -1,17 +1,23 @@
-import { z } from "zod";
+import { z } from 'zod';
 
 const slug = z
   .string()
   .trim()
   .toLowerCase()
-  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use apenas letras minúsculas, números e hífens");
+  .regex(
+    /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+    'Use apenas letras minúsculas, números e hífens'
+  );
 const optionalText = z
   .string()
   .trim()
   .transform((v) => v || null)
   .nullable()
   .default(null);
-const checkbox = z.preprocess((v) => v === "on" || v === "true" || v === true, z.boolean());
+const checkbox = z.preprocess(
+  (v) => v === 'on' || v === 'true' || v === true,
+  z.boolean()
+);
 const json = <T extends z.ZodType>(schema: T) =>
   z
     .string()
@@ -19,7 +25,7 @@ const json = <T extends z.ZodType>(schema: T) =>
       try {
         return JSON.parse(value) as unknown;
       } catch {
-        ctx.addIssue({ code: "custom", message: "Conteúdo inválido" });
+        ctx.addIssue({ code: 'custom', message: 'Conteúdo inválido' });
         return z.NEVER;
       }
     })
@@ -27,8 +33,8 @@ const json = <T extends z.ZodType>(schema: T) =>
 
 export const variantInputSchema = z.object({
   id: z.number().int().optional(),
-  sku: z.string().trim().min(1, "Informe o SKU da variação"),
-  metal: z.enum(["ouro-amarelo", "ouro-branco", "ouro-rose", "platina"]),
+  sku: z.string().trim().min(1, 'Informe o SKU da variação'),
+  metal: z.enum(['ouro-amarelo', 'ouro-branco', 'ouro-rose', 'platina']),
   karat: z.string().trim().min(1),
   width: z
     .string()
@@ -44,27 +50,31 @@ export type VariantInput = z.infer<typeof variantInputSchema>;
 
 export const productSchema = z.object({
   id: z.coerce.number().int().optional(),
-  name: z.string().trim().min(2, "Informe o nome"),
-  sku: z.string().trim().min(2, "Informe o código"),
-  slug: slug.optional().or(z.literal("")),
+  name: z.string().trim().min(2, 'Informe o nome'),
+  sku: z.string().trim().min(2, 'Informe o código'),
+  slug: slug.optional().or(z.literal('')),
   subtitle: optionalText,
   description: optionalText,
-  categoryId: z.coerce.number().int().positive("Escolha a categoria"),
+  categoryId: z.coerce.number().int().positive('Escolha a categoria'),
   collectionId: z.preprocess(
-    (v) => (v === "" || v == null ? null : Number(v)),
-    z.number().int().positive().nullable(),
+    (v) => (v === '' || v == null ? null : Number(v)),
+    z.number().int().positive().nullable()
   ),
   style: optionalText,
   shapes: z.array(z.string()).default([]),
-  priceMode: z.enum(["exibir", "sob_consulta"]),
+  priceMode: z.enum(['exibir', 'sob_consulta']),
   sellOnline: checkbox,
   featured: checkbox,
   isNew: checkbox,
-  status: z.enum(["rascunho", "publicado"]),
+  status: z.enum(['rascunho', 'publicado']),
   seoTitle: optionalText,
   seoDescription: optionalText,
-  images: json(z.array(z.object({ url: z.string().trim().min(1), alt: z.string().trim() }))),
-  variants: json(z.array(variantInputSchema).min(1, "Adicione pelo menos uma variação")),
+  images: json(
+    z.array(z.object({ url: z.string().trim().min(1), alt: z.string().trim() }))
+  ),
+  variants: json(
+    z.array(variantInputSchema).min(1, 'Adicione pelo menos uma variação')
+  ),
   matching: z.array(z.coerce.number().int()).default([]),
   completeLook: z.array(z.coerce.number().int()).default([]),
   related: z.array(z.coerce.number().int()).default([]),
@@ -72,9 +82,9 @@ export const productSchema = z.object({
 
 export const categorySchema = z.object({
   id: z.coerce.number().int().optional(),
-  name: z.string().trim().min(2, "Informe o nome"),
-  slug: slug.optional().or(z.literal("")),
-  group: z.enum(["noivas", "joias"]),
+  name: z.string().trim().min(2, 'Informe o nome'),
+  slug: slug.optional().or(z.literal('')),
+  group: z.enum(['noivas', 'joias']),
   description: optionalText,
   image: optionalText,
   bannerImage: optionalText,
@@ -86,8 +96,8 @@ export const categorySchema = z.object({
 
 export const collectionSchema = z.object({
   id: z.coerce.number().int().optional(),
-  name: z.string().trim().min(2, "Informe o nome"),
-  slug: slug.optional().or(z.literal("")),
+  name: z.string().trim().min(2, 'Informe o nome'),
+  slug: slug.optional().or(z.literal('')),
   description: optionalText,
   image: optionalText,
   sortOrder: z.coerce.number().int().default(0),
@@ -95,12 +105,12 @@ export const collectionSchema = z.object({
 
 export const pageSchema = z.object({
   id: z.coerce.number().int().optional(),
-  title: z.string().trim().min(2, "Informe o título"),
-  slug: slug.optional().or(z.literal("")),
+  title: z.string().trim().min(2, 'Informe o título'),
+  slug: slug.optional().or(z.literal('')),
   excerpt: optionalText,
-  content: z.string().default(""),
+  content: z.string().default(''),
   coverImage: optionalText,
-  status: z.enum(["rascunho", "publicado"]),
+  status: z.enum(['rascunho', 'publicado']),
   showInFooter: checkbox,
   seoTitle: optionalText,
   seoDescription: optionalText,
@@ -108,16 +118,16 @@ export const pageSchema = z.object({
 
 export const storeSchema = z.object({
   id: z.coerce.number().int().optional(),
-  name: z.string().trim().min(2, "Informe o nome"),
-  address: z.string().trim().min(3, "Informe o endereço"),
-  city: z.string().trim().min(2, "Informe a cidade"),
-  state: z.string().trim().length(2, "Use a sigla do estado"),
+  name: z.string().trim().min(2, 'Informe o nome'),
+  address: z.string().trim().min(3, 'Informe o endereço'),
+  city: z.string().trim().min(2, 'Informe a cidade'),
+  state: z.string().trim().length(2, 'Use a sigla do estado'),
   zip: optionalText,
   phone: optionalText,
   whatsapp: z
     .string()
     .trim()
-    .transform((v) => v.replace(/\D/g, "") || null)
+    .transform((v) => v.replace(/\D/g, '') || null)
     .nullable(),
   hours: optionalText,
   image: optionalText,
@@ -127,8 +137,8 @@ export const storeSchema = z.object({
 });
 
 export const userSchema = z.object({
-  name: z.string().trim().min(2, "Informe o nome"),
-  email: z.email("E-mail inválido").trim().toLowerCase(),
-  password: z.string().min(8, "A senha precisa de pelo menos 8 caracteres"),
-  role: z.enum(["admin", "editor"]),
+  name: z.string().trim().min(2, 'Informe o nome'),
+  email: z.email('E-mail inválido').trim().toLowerCase(),
+  password: z.string().min(8, 'A senha precisa de pelo menos 8 caracteres'),
+  role: z.enum(['admin', 'editor']),
 });

@@ -1,19 +1,34 @@
-import { ShoppingBag } from "lucide-react";
-import Link from "next/link";
-import { Suspense } from "react";
-import { getCartCount } from "@/server/cart";
-import { getMenu } from "@/server/queries/catalog";
-import { getSettings } from "@/server/queries/content";
-import { HeaderClient } from "./header-client";
+import { ShoppingBag } from 'lucide-react';
+import Link from 'next/link';
+import { Suspense } from 'react';
+
+import { getCartCount } from '@/server/cart';
+import { getMenu } from '@/server/queries/catalog';
+import { getSettings } from '@/server/queries/content';
+
+import { HeaderClient } from './header-client';
 
 export async function SiteHeader() {
-  const [menu, announcement] = await Promise.all([getMenu(), getSettings("announcement")]);
+  const [menu, announcement] = await Promise.all([
+    getMenu(),
+    getSettings('announcement'),
+  ]);
 
   return (
     <HeaderClient
       menu={{
-        noivas: menu.noivas.map(({ id, slug, name, image }) => ({ id, slug, name, image })),
-        joias: menu.joias.map(({ id, slug, name, image }) => ({ id, slug, name, image })),
+        noivas: menu.noivas.map(({ id, slug, name, image }) => ({
+          id,
+          slug,
+          name,
+          image,
+        })),
+        joias: menu.joias.map(({ id, slug, name, image }) => ({
+          id,
+          slug,
+          name,
+          image,
+        })),
         collections: menu.collections.map(({ id, slug, name, image }) => ({
           id,
           slug,
@@ -23,9 +38,9 @@ export async function SiteHeader() {
       }}
       announcement={
         announcement.enabled && announcement.text ? (
-          <div className="bg-espresso px-4 py-2 text-center text-xs tracking-wide text-white/90">
+          <div className='bg-espresso px-4 py-2 text-center text-xs tracking-wide text-white/90'>
             {announcement.href ? (
-              <Link href={announcement.href} className="hover:text-white">
+              <Link href={announcement.href} className='hover:text-white'>
                 {announcement.text}
               </Link>
             ) : (
@@ -35,8 +50,11 @@ export async function SiteHeader() {
         ) : null
       }
       cartSlot={
-        <Link href="/sacola" aria-label="Sacola" className="relative p-2 hover:text-bordo">
-          <ShoppingBag className="size-[18px]" strokeWidth={1.25} />
+        <Link
+          href='/sacola'
+          aria-label='Sacola'
+          className='relative p-2 hover:text-bordo'>
+          <ShoppingBag className='size-[18px]' strokeWidth={1.25} />
           <Suspense fallback={null}>
             <CartBadge />
           </Suspense>
@@ -50,8 +68,8 @@ async function CartBadge() {
   const count = await getCartCount();
   if (!count) return null;
   return (
-    <span className="absolute top-0.5 right-0 flex size-4 items-center justify-center rounded-full bg-bordo text-[10px] text-white">
-      <span className="sr-only">Itens na sacola: </span>
+    <span className='absolute top-0.5 right-0 flex size-4 items-center justify-center rounded-full bg-bordo text-[10px] text-white'>
+      <span className='sr-only'>Itens na sacola: </span>
       {count}
     </span>
   );

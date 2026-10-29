@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 /*
  * Mussoi design tokens.
@@ -26,7 +26,7 @@
   --color-primary: var(--color-bordo);
   --color-primary-hover: var(--color-bordo-500);
 
-  --font-display: var(--font-marcellus), "Times New Roman", serif;
+  --font-display: var(--font-marcellus), 'Times New Roman', serif;
   --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
 
   --tracking-display: 0.14em;

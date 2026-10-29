@@ -1,6 +1,18 @@
-import "server-only";
-import { and, asc, count, desc, eq, gte, ilike, or, sql, type SQL } from "drizzle-orm";
-import { db } from "@/server/db/client";
+import 'server-only';
+import {
+  and,
+  asc,
+  count,
+  desc,
+  eq,
+  gte,
+  ilike,
+  or,
+  sql,
+  type SQL,
+} from 'drizzle-orm';
+
+import { db } from '@/server/db/client';
 import {
   appointments,
   categories,
@@ -15,24 +27,43 @@ import {
   settings,
   stores,
   user,
-} from "@/server/db/schema";
+} from '@/server/db/schema';
 
 // Uncached reads for the admin panel: editors must always see the latest data.
 
 export async function getDashboardStats() {
   const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
-  const [[productCount], [newAppointments], [unread], [paid], recentAppointments, recentOrders] =
-    await Promise.all([
-      db.select({ value: count() }).from(products),
-      db.select({ value: count() }).from(appointments).where(eq(appointments.status, "novo")),
-      db.select({ value: count() }).from(contactMessages).where(eq(contactMessages.read, false)),
-      db
-        .select({ value: count(), total: sql<number>`coalesce(sum(${orders.totalCents}), 0)::int` })
-        .from(orders)
-        .where(and(eq(orders.status, "pago"), gte(orders.createdAt, since))),
-      db.select().from(appointments).orderBy(desc(appointments.createdAt)).limit(5),
-      db.select().from(orders).orderBy(desc(orders.createdAt)).limit(5),
-    ]);
+  const [
+    [productCount],
+    [newAppointments],
+    [unread],
+    [paid],
+    recentAppointments,
+    recentOrders,
+  ] = await Promise.all([
+    db.select({ value: count() }).from(products),
+    db
+      .select({ value: count() })
+      .from(appointments)
+      .where(eq(appointments.status, 'novo')),
+    db
+      .select({ value: count() })
+      .from(contactMessages)
+      .where(eq(contactMessages.read, false)),
+    db
+      .select({
+        value: count(),
+        total: sql<number>`coalesce(sum(${orders.totalCents}), 0)::int`,
+      })
+      .from(orders)
+      .where(and(eq(orders.status, 'pago'), gte(orders.createdAt, since))),
+    db
+      .select()
+      .from(appointments)
+      .orderBy(desc(appointments.createdAt))
+      .limit(5),
+    db.select().from(orders).orderBy(desc(orders.createdAt)).limit(5),
+  ]);
   return {
     productCount: productCount.value,
     newAppointments: newAppointments.value,
@@ -52,18 +83,24 @@ export async function adminListProducts(filters: {
   const conditions: SQL[] = [];
   if (filters.q) {
     const term = `%${filters.q}%`;
-    conditions.push(or(ilike(products.name, term), ilike(products.sku, term))!);
+    const search = or(ilike(products.name, term), ilike(products.sku, term));
+    if (search) conditions.push(search);
   }
-  if (filters.status === "publicado" || filters.status === "rascunho")
+  if (filters.status === 'publicado' || filters.status === 'rascunho')
     conditions.push(eq(products.status, filters.status));
-  if (filters.categoryId) conditions.push(eq(products.categoryId, filters.categoryId));
+  if (filters.categoryId)
+    conditions.push(eq(products.categoryId, filters.categoryId));
 
   return db.query.products.findMany({
     where: conditions.length ? and(...conditions) : undefined,
     orderBy: [desc(products.updatedAt)],
     with: {
       category: { columns: { name: true } },
-      images: { columns: { url: true }, orderBy: (i, { asc }) => [asc(i.sortOrder)], limit: 1 },
+      images: {
+        columns: { url: true },
+        orderBy: (i, { asc }) => [asc(i.sortOrder)],
+        limit: 1,
+      },
       variants: { columns: { priceCents: true, stock: true } },
     },
   });
@@ -100,7 +137,11 @@ export async function adminProductOptions() {
       .from(products)
       .orderBy(asc(products.name)),
   ]);
-  return { categories: categoryRows, collections: collectionRows, products: productRows };
+  return {
+    categories: categoryRows,
+    collections: collectionRows,
+    products: productRows,
+  };
 }
 
 export async function adminListCategories() {
@@ -139,7 +180,10 @@ export async function adminListCollections() {
 }
 
 export async function adminGetCollection(id: number) {
-  const [row] = await db.select().from(collections).where(eq(collections.id, id));
+  const [row] = await db
+    .select()
+    .from(collections)
+    .where(eq(collections.id, id));
   return row ?? null;
 }
 
@@ -148,7 +192,10 @@ export async function adminListHomeSections() {
 }
 
 export async function adminGetHomeSection(id: number) {
-  const [row] = await db.select().from(homeSections).where(eq(homeSections.id, id));
+  const [row] = await db
+    .select()
+    .from(homeSections)
+    .where(eq(homeSections.id, id));
   return row ?? null;
 }
 
@@ -181,7 +228,7 @@ export async function adminGetStore(id: number) {
 }
 
 export async function adminListAppointments(status?: string) {
-  const valid = ["novo", "confirmado", "concluido", "cancelado"] as const;
+  const valid = ['novo', 'confirmado', 'concluido', 'cancelado'] as const;
   const where = valid.includes(status as (typeof valid)[number])
     ? eq(appointments.status, status as (typeof valid)[number])
     : undefined;
@@ -193,15 +240,31 @@ export async function adminListAppointments(status?: string) {
 }
 
 export async function adminListMessages() {
-  return db.select().from(contactMessages).orderBy(desc(contactMessages.createdAt)).limit(200);
+  return db
+    .select()
+    .from(contactMessages)
+    .orderBy(desc(contactMessages.createdAt))
+    .limit(200);
 }
 
 export async function adminListOrders(status?: string) {
-  const valid = ["pendente", "pago", "recusado", "enviado", "entregue", "cancelado"] as const;
+  const valid = [
+    'pendente',
+    'pago',
+    'recusado',
+    'enviado',
+    'entregue',
+    'cancelado',
+  ] as const;
   const where = valid.includes(status as (typeof valid)[number])
     ? eq(orders.status, status as (typeof valid)[number])
     : undefined;
-  return db.select().from(orders).where(where).orderBy(desc(orders.createdAt)).limit(200);
+  return db
+    .select()
+    .from(orders)
+    .where(where)
+    .orderBy(desc(orders.createdAt))
+    .limit(200);
 }
 
 export async function adminGetOrder(id: string) {
@@ -212,7 +275,10 @@ export async function adminGetOrder(id: string) {
 }
 
 export async function adminListSubscribers() {
-  return db.select().from(newsletterSubscribers).orderBy(desc(newsletterSubscribers.createdAt));
+  return db
+    .select()
+    .from(newsletterSubscribers)
+    .orderBy(desc(newsletterSubscribers.createdAt));
 }
 
 export async function adminListUsers() {

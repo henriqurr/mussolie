@@ -1,7 +1,8 @@
-"use server";
+'use server';
 
-import { z } from "zod";
-import { listProducts } from "@/server/queries/catalog";
+import { z } from 'zod';
+
+import { listProducts } from '@/server/queries/catalog';
 
 const slugsSchema = z.array(z.string().max(200)).max(100);
 

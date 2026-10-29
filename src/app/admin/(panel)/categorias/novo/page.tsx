@@ -1,25 +1,25 @@
-import { CategoryForm } from "@/components/admin/simple-forms";
-import { AdminPageHeader } from "@/components/admin/ui";
-import { requireAdminPage } from "@/server/auth-guard";
+import { CategoryForm } from '@/components/admin/simple-forms';
+import { AdminPageHeader } from '@/components/admin/ui';
+import { requireAdminPage } from '@/server/auth-guard';
 
 // Admin pages read the session on every request; they are never prerendered.
 export const instant = false;
 
-export const metadata = { title: "Nova categoria" };
+export const metadata = { title: 'Nova categoria' };
 
 export default async function NewCategoryPage() {
   await requireAdminPage();
   return (
     <>
       <AdminPageHeader
-        title="Nova categoria"
-        back={{ href: "/admin/categorias", label: "Categorias" }}
+        title='Nova categoria'
+        back={{ href: '/admin/categorias', label: 'Categorias' }}
       />
       <CategoryForm
         category={{
-          name: "",
-          slug: "",
-          group: "joias",
+          name: '',
+          slug: '',
+          group: 'joias',
           description: null,
           image: null,
           bannerImage: null,

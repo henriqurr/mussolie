@@ -1,28 +1,34 @@
-import Image from "next/image";
-import Link from "next/link";
-import { ButtonLink } from "@/components/ui/button";
-import { Carousel } from "@/components/ui/carousel";
-import { Container, SectionTitle } from "@/components/ui/container";
+import Image from 'next/image';
+import Link from 'next/link';
+
+import { ButtonLink } from '@/components/ui/button';
+import { Carousel } from '@/components/ui/carousel';
+import { Container, SectionTitle } from '@/components/ui/container';
 import type {
   CategoryGridData,
   ConciergeData,
   FeatureBannerData,
   ProductCarouselData,
-} from "@/lib/validators/home";
-import { getCategoriesByGroup, listProducts } from "@/server/queries/catalog";
-import { ProductCard } from "../product-card";
+} from '@/lib/validators/home';
+import { getCategoriesByGroup, listProducts } from '@/server/queries/catalog';
 
-export async function ProductCarouselSection({ data }: { data: ProductCarouselData }) {
+import { ProductCard } from '../product-card';
+
+export async function ProductCarouselSection({
+  data,
+}: {
+  data: ProductCarouselData;
+}) {
   const products = await listProducts({
-    onlyNew: data.source === "novidades",
-    onlyFeatured: data.source === "destaques",
-    sort: data.source === "novidades" ? "novidades" : "destaques",
+    onlyNew: data.source === 'novidades',
+    onlyFeatured: data.source === 'destaques',
+    sort: data.source === 'novidades' ? 'novidades' : 'destaques',
     limit: data.limit,
   });
   if (!products.length) return null;
 
   return (
-    <section className="py-16 lg:py-20">
+    <section className='py-16 lg:py-20'>
       <Container>
         <Carousel title={<SectionTitle>{data.title}</SectionTitle>}>
           {products.map((product) => (
@@ -34,29 +40,33 @@ export async function ProductCarouselSection({ data }: { data: ProductCarouselDa
   );
 }
 
-export async function CategoryGridSection({ data }: { data: CategoryGridData }) {
+export async function CategoryGridSection({
+  data,
+}: {
+  data: CategoryGridData;
+}) {
   const categories = await getCategoriesByGroup(data.group);
   if (!categories.length) return null;
 
   return (
-    <section className="py-16 lg:py-20">
-      <SectionTitle className="mb-10 text-center">{data.title}</SectionTitle>
-      <ul className="grid grid-cols-2 gap-px bg-line lg:grid-cols-4">
+    <section className='py-16 lg:py-20'>
+      <SectionTitle className='mb-10 text-center'>{data.title}</SectionTitle>
+      <ul className='grid grid-cols-2 gap-px bg-line lg:grid-cols-4'>
         {categories.slice(0, 4).map((category) => (
-          <li key={category.id} className="bg-white">
-            <Link href={`/${category.slug}`} className="group block">
-              <div className="relative aspect-[4/3.4] overflow-hidden bg-areia">
+          <li key={category.id} className='bg-white'>
+            <Link href={`/${category.slug}`} className='group block'>
+              <div className='relative aspect-[4/3.4] overflow-hidden bg-areia'>
                 {category.image ? (
                   <Image
                     src={category.image}
-                    alt=""
+                    alt=''
                     fill
-                    sizes="(min-width: 1024px) 25vw, 50vw"
-                    className="object-cover transition-transform duration-[1200ms] ease-(--ease-luxe) group-hover:scale-105"
+                    sizes='(min-width: 1024px) 25vw, 50vw'
+                    className='object-cover transition-transform duration-[1200ms] ease-(--ease-luxe) group-hover:scale-105'
                   />
                 ) : null}
               </div>
-              <p className="nav-caps px-3 py-5 text-center transition-colors group-hover:text-bordo">
+              <p className='nav-caps px-3 py-5 text-center transition-colors group-hover:text-bordo'>
                 {category.name}
               </p>
             </Link>
@@ -70,20 +80,24 @@ export async function CategoryGridSection({ data }: { data: CategoryGridData }) 
 /** Image with a dark panel on the right ("Discover timeless perfection"). */
 export function FeatureBannerSection({ data }: { data: FeatureBannerData }) {
   return (
-    <section className="grid bg-ink text-white lg:grid-cols-[2fr_1fr]">
-      <div className="relative aspect-[16/10] lg:aspect-auto lg:min-h-[560px]">
+    <section className='grid bg-ink text-white lg:grid-cols-[2fr_1fr]'>
+      <div className='relative aspect-[16/10] lg:aspect-auto lg:min-h-[560px]'>
         <Image
           src={data.image}
           alt={data.imageAlt}
           fill
-          sizes="(min-width: 1024px) 66vw, 100vw"
-          className="object-cover"
+          sizes='(min-width: 1024px) 66vw, 100vw'
+          className='object-cover'
         />
       </div>
-      <div className="flex flex-col items-center justify-center gap-6 px-8 py-16 text-center">
-        <h2 className="heading-display max-w-xs text-2xl leading-snug">{data.title}</h2>
-        {data.text ? <p className="max-w-xs text-sm text-white/70">{data.text}</p> : null}
-        <ButtonLink href={data.ctaHref} variant="light" className="mt-2">
+      <div className='flex flex-col items-center justify-center gap-6 px-8 py-16 text-center'>
+        <h2 className='heading-display max-w-xs text-2xl leading-snug'>
+          {data.title}
+        </h2>
+        {data.text ? (
+          <p className='max-w-xs text-sm text-white/70'>{data.text}</p>
+        ) : null}
+        <ButtonLink href={data.ctaHref} variant='light' className='mt-2'>
           {data.ctaLabel}
         </ButtonLink>
       </div>
@@ -93,16 +107,24 @@ export function FeatureBannerSection({ data }: { data: FeatureBannerData }) {
 
 export function ConciergeSection({ data }: { data: ConciergeData }) {
   return (
-    <section className="relative isolate overflow-hidden">
-      <Image src={data.image} alt="" fill sizes="100vw" className="-z-10 object-cover" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-espresso/85 via-espresso/50 to-transparent" />
-      <Container className="flex min-h-[440px] flex-col justify-center gap-8 py-20 text-white">
-        <h2 className="heading-display max-w-md text-2xl leading-snug sm:text-3xl">{data.title}</h2>
-        <div className="flex flex-wrap gap-3">
-          <ButtonLink href={data.primaryHref} variant="light">
+    <section className='relative isolate overflow-hidden'>
+      <Image
+        src={data.image}
+        alt=''
+        fill
+        sizes='100vw'
+        className='-z-10 object-cover'
+      />
+      <div className='absolute inset-0 -z-10 bg-gradient-to-r from-espresso/85 via-espresso/50 to-transparent' />
+      <Container className='flex min-h-[440px] flex-col justify-center gap-8 py-20 text-white'>
+        <h2 className='heading-display max-w-md text-2xl leading-snug sm:text-3xl'>
+          {data.title}
+        </h2>
+        <div className='flex flex-wrap gap-3'>
+          <ButtonLink href={data.primaryHref} variant='light'>
             {data.primaryLabel}
           </ButtonLink>
-          <ButtonLink href={data.secondaryHref} variant="outline-light">
+          <ButtonLink href={data.secondaryHref} variant='outline-light'>
             {data.secondaryLabel}
           </ButtonLink>
         </div>

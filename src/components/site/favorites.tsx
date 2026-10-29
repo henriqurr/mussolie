@@ -1,13 +1,17 @@
-"use client";
+'use client';
 
-import { Heart } from "lucide-react";
-import { useSyncExternalStore } from "react";
-import { cn } from "@/lib/utils";
+import { Heart } from 'lucide-react';
+import { useSyncExternalStore } from 'react';
 
-const KEY = "mussoi-favoritos";
+import { cn } from '@/lib/utils';
+
+const KEY = 'mussoi-favoritos';
 const EMPTY: string[] = [];
 const listeners = new Set<() => void>();
-let cache: { raw: string | null; value: string[] } = { raw: null, value: EMPTY };
+let cache: { raw: string | null; value: string[] } = {
+  raw: null,
+  value: EMPTY,
+};
 
 function read(): string[] {
   try {
@@ -16,7 +20,9 @@ function read(): string[] {
       const parsed = raw ? JSON.parse(raw) : [];
       cache = {
         raw,
-        value: Array.isArray(parsed) ? parsed.filter((s) => typeof s === "string") : EMPTY,
+        value: Array.isArray(parsed)
+          ? parsed.filter((s) => typeof s === 'string')
+          : EMPTY,
       };
     }
     return cache.value;
@@ -28,16 +34,18 @@ function read(): string[] {
 function subscribe(listener: () => void) {
   listeners.add(listener);
   const onStorage = (event: StorageEvent) => event.key === KEY && listener();
-  window.addEventListener("storage", onStorage);
+  window.addEventListener('storage', onStorage);
   return () => {
     listeners.delete(listener);
-    window.removeEventListener("storage", onStorage);
+    window.removeEventListener('storage', onStorage);
   };
 }
 
 export function toggleFavorite(slug: string) {
   const current = read();
-  const next = current.includes(slug) ? current.filter((s) => s !== slug) : [...current, slug];
+  const next = current.includes(slug)
+    ? current.filter((s) => s !== slug)
+    : [...current, slug];
   try {
     localStorage.setItem(KEY, JSON.stringify(next));
   } catch {
@@ -64,21 +72,27 @@ export function FavoriteButton({
   const active = favorites.includes(slug);
   return (
     <button
-      type="button"
+      type='button'
       aria-pressed={active}
-      aria-label={active ? `Remover ${name} dos favoritos` : `Adicionar ${name} aos favoritos`}
+      aria-label={
+        active
+          ? `Remover ${name} dos favoritos`
+          : `Adicionar ${name} aos favoritos`
+      }
       onClick={(event) => {
         event.preventDefault();
         event.stopPropagation();
         toggleFavorite(slug);
       }}
       className={cn(
-        "flex size-9 items-center justify-center rounded-full transition-colors hover:bg-areia",
-        className,
-      )}
-    >
+        'flex size-9 items-center justify-center rounded-full transition-colors hover:bg-areia',
+        className
+      )}>
       <Heart
-        className={cn("size-4 transition-colors", active ? "fill-bordo text-bordo" : "text-fg")}
+        className={cn(
+          'size-4 transition-colors',
+          active ? 'fill-bordo text-bordo' : 'text-fg'
+        )}
         strokeWidth={1.25}
       />
     </button>

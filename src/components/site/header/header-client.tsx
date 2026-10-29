@@ -1,18 +1,30 @@
-"use client";
+'use client';
 
-import { Heart, MapPin, Menu, Search } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Logo } from "@/components/brand/logo";
-import { Sparkle } from "@/components/brand/sparkle";
-import { SHAPES, STYLES } from "@/lib/catalog";
-import { cn } from "@/lib/utils";
-import { ShapeIcon } from "../shape-icon";
-import { MobileMenu } from "./mobile-menu";
+import { Heart, MapPin, Menu, Search } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 
-type MenuCategory = { id: number; slug: string; name: string; image: string | null };
-type MenuCollection = { id: number; slug: string; name: string; image: string | null };
+import { Logo } from '@/components/brand/logo';
+import { Sparkle } from '@/components/brand/sparkle';
+import { SHAPES, STYLES } from '@/lib/catalog';
+import { cn } from '@/lib/utils';
+
+import { ShapeIcon } from '../shape-icon';
+import { MobileMenu } from './mobile-menu';
+
+type MenuCategory = {
+  id: number;
+  slug: string;
+  name: string;
+  image: string | null;
+};
+type MenuCollection = {
+  id: number;
+  slug: string;
+  name: string;
+  image: string | null;
+};
 
 export type HeaderMenu = {
   noivas: MenuCategory[];
@@ -24,7 +36,7 @@ type NavItem = {
   key: string;
   label: string;
   href: string;
-  panel?: "noivado" | "joias" | "colecoes";
+  panel?: 'noivado' | 'joias' | 'colecoes';
 };
 
 export function buildNav(menu: HeaderMenu): NavItem[] {
@@ -32,12 +44,22 @@ export function buildNav(menu: HeaderMenu): NavItem[] {
     key: c.slug,
     label: c.name,
     href: `/${c.slug}`,
-    panel: c.slug === "aneis-de-noivado" ? "noivado" : undefined,
+    panel: c.slug === 'aneis-de-noivado' ? 'noivado' : undefined,
   }));
   if (menu.joias.length)
-    items.push({ key: "joias", label: "Joias", href: `/${menu.joias[0].slug}`, panel: "joias" });
+    items.push({
+      key: 'joias',
+      label: 'Joias',
+      href: `/${menu.joias[0].slug}`,
+      panel: 'joias',
+    });
   if (menu.collections.length)
-    items.push({ key: "colecoes", label: "Coleções", href: "/colecoes", panel: "colecoes" });
+    items.push({
+      key: 'colecoes',
+      label: 'Coleções',
+      href: '/colecoes',
+      panel: 'colecoes',
+    });
   return items;
 }
 
@@ -59,15 +81,16 @@ export function HeaderClient({
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(null);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    const onKey = (event: KeyboardEvent) =>
+      event.key === 'Escape' && setOpen(null);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
   const show = (key: string | null) => {
@@ -83,93 +106,95 @@ export function HeaderClient({
 
   return (
     <header
-      className="sticky top-0 z-40"
+      className='sticky top-0 z-40'
       onMouseLeave={scheduleClose}
       onClick={(event) => {
         // Any link click inside the header navigates, so close the open panel.
-        if ((event.target as HTMLElement).closest("a")) setOpen(null);
-      }}
-    >
+        if ((event.target as HTMLElement).closest('a')) setOpen(null);
+      }}>
       {announcement}
       <div
         className={cn(
-          "relative border-b border-line bg-white/95 backdrop-blur-md transition-shadow duration-500",
-          scrolled && "shadow-[0_1px_0_0_var(--color-line)]",
-        )}
-      >
-        <div className="h-0.5 bg-bordo" aria-hidden />
-        <div className="mx-auto grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-5 text-xs">
+          'relative border-b border-line bg-white/95 backdrop-blur-md transition-shadow duration-500',
+          scrolled && 'shadow-[0_1px_0_0_var(--color-line)]'
+        )}>
+        <div className='h-0.5 bg-bordo' aria-hidden />
+        <div className='mx-auto grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6 lg:px-8'>
+          <div className='flex items-center gap-5 text-xs'>
             <button
-              type="button"
-              className="-ml-2 p-2 lg:hidden"
-              aria-label="Abrir menu"
+              type='button'
+              className='-ml-2 p-2 lg:hidden'
+              aria-label='Abrir menu'
               aria-expanded={mobileOpen}
-              onClick={() => setMobileOpen(true)}
-            >
-              <Menu className="size-5" strokeWidth={1.25} />
+              onClick={() => setMobileOpen(true)}>
+              <Menu className='size-5' strokeWidth={1.25} />
             </button>
             <Link
-              href="/lojas"
-              className="hidden items-center gap-1.5 hover:text-bordo lg:inline-flex"
-            >
-              <MapPin className="size-3.5" strokeWidth={1.25} />
+              href='/lojas'
+              className='hidden items-center gap-1.5 hover:text-bordo lg:inline-flex'>
+              <MapPin className='size-3.5' strokeWidth={1.25} />
               Lojas
             </Link>
-            <Link href="/agendamento" className="hidden hover:text-bordo lg:inline">
+            <Link
+              href='/agendamento'
+              className='hidden hover:text-bordo lg:inline'>
               Agendar visita
             </Link>
           </div>
 
           <Link
-            href="/"
-            aria-label="Mussoi, página inicial"
+            href='/'
+            aria-label='Mussoi, página inicial'
             className={cn(
-              "block transition-[padding] duration-500",
-              scrolled ? "py-3" : "py-4 lg:py-5",
-            )}
-          >
+              'block transition-[padding] duration-500',
+              scrolled ? 'py-3' : 'py-4 lg:py-5'
+            )}>
             <Logo
               eager
               className={cn(
-                "transition-[width] duration-500",
-                scrolled ? "w-28 md:w-32" : "w-32 md:w-40",
+                'transition-[width] duration-500',
+                scrolled ? 'w-28 md:w-32' : 'w-32 md:w-40'
               )}
             />
           </Link>
 
-          <div className="flex items-center justify-end gap-1 sm:gap-2">
-            <Link href="/busca" aria-label="Buscar" className="p-2 hover:text-bordo">
-              <Search className="size-[18px]" strokeWidth={1.25} />
+          <div className='flex items-center justify-end gap-1 sm:gap-2'>
+            <Link
+              href='/busca'
+              aria-label='Buscar'
+              className='p-2 hover:text-bordo'>
+              <Search className='size-[18px]' strokeWidth={1.25} />
             </Link>
             <Link
-              href="/favoritos"
-              aria-label="Favoritos"
-              className="hidden p-2 hover:text-bordo sm:block"
-            >
-              <Heart className="size-[18px]" strokeWidth={1.25} />
+              href='/favoritos'
+              aria-label='Favoritos'
+              className='hidden p-2 hover:text-bordo sm:block'>
+              <Heart className='size-[18px]' strokeWidth={1.25} />
             </Link>
             {cartSlot}
           </div>
         </div>
 
         <nav
-          aria-label="Principal"
-          className={cn("hidden justify-center lg:flex", scrolled ? "pb-2" : "pb-3")}
-        >
-          <ul className="flex items-center gap-1">
+          aria-label='Principal'
+          className={cn(
+            'hidden justify-center lg:flex',
+            scrolled ? 'pb-2' : 'pb-3'
+          )}>
+          <ul className='flex items-center gap-1'>
             {nav.map((item) => (
-              <li key={item.key} onMouseEnter={() => show(item.panel ? item.key : null)}>
+              <li
+                key={item.key}
+                onMouseEnter={() => show(item.panel ? item.key : null)}>
                 <Link
                   href={item.href}
                   onFocus={() => show(item.panel ? item.key : null)}
                   aria-expanded={item.panel ? open === item.key : undefined}
                   className={cn(
-                    "nav-caps relative block px-4 py-2 transition-colors hover:text-bordo",
-                    "after:absolute after:inset-x-4 after:-bottom-px after:h-px after:origin-left after:scale-x-0 after:bg-bordo after:transition-transform after:duration-300",
-                    open === item.key && "text-bordo after:scale-x-100",
-                  )}
-                >
+                    'nav-caps relative block px-4 py-2 transition-colors hover:text-bordo',
+                    'after:absolute after:inset-x-4 after:-bottom-px after:h-px after:origin-left after:scale-x-0 after:bg-bordo after:transition-transform after:duration-300',
+                    open === item.key && 'text-bordo after:scale-x-100'
+                  )}>
                   {item.label}
                 </Link>
               </li>
@@ -180,76 +205,86 @@ export function HeaderClient({
         <div
           onMouseEnter={() => clearTimeout(closeTimer.current)}
           className={cn(
-            "absolute inset-x-0 top-full hidden origin-top border-b border-line bg-white transition-all duration-300 ease-(--ease-luxe) lg:block",
+            'absolute inset-x-0 top-full hidden origin-top border-b border-line bg-white transition-all duration-300 ease-(--ease-luxe) lg:block',
             active?.panel
-              ? "visible translate-y-0 opacity-100"
-              : "invisible -translate-y-1 opacity-0",
-          )}
-        >
-          {active?.panel === "noivado" && <EngagementPanel menu={menu} />}
-          {active?.panel === "joias" && (
-            <ImageGridPanel items={menu.joias.map((c) => ({ ...c, href: `/${c.slug}` }))} />
-          )}
-          {active?.panel === "colecoes" && (
+              ? 'visible translate-y-0 opacity-100'
+              : 'invisible -translate-y-1 opacity-0'
+          )}>
+          {active?.panel === 'noivado' && <EngagementPanel menu={menu} />}
+          {active?.panel === 'joias' && (
             <ImageGridPanel
-              items={menu.collections.map((c) => ({ ...c, href: `/colecoes/${c.slug}` }))}
+              items={menu.joias.map((c) => ({ ...c, href: `/${c.slug}` }))}
+            />
+          )}
+          {active?.panel === 'colecoes' && (
+            <ImageGridPanel
+              items={menu.collections.map((c) => ({
+                ...c,
+                href: `/colecoes/${c.slug}`,
+              }))}
             />
           )}
         </div>
       </div>
 
-      <MobileMenu open={mobileOpen} onClose={() => setMobileOpen(false)} menu={menu} />
+      <MobileMenu
+        open={mobileOpen}
+        onClose={() => setMobileOpen(false)}
+        menu={menu}
+      />
     </header>
   );
 }
 
 function EngagementPanel({ menu }: { menu: HeaderMenu }) {
-  const category = menu.noivas.find((c) => c.slug === "aneis-de-noivado");
+  const category = menu.noivas.find((c) => c.slug === 'aneis-de-noivado');
   return (
-    <div className="mx-auto grid max-w-6xl grid-cols-[1.1fr_1fr_1fr] gap-12 px-8 py-10">
-      <Link href="/aneis-de-noivado" className="group block">
-        <div className="relative aspect-[4/3] overflow-hidden bg-areia">
+    <div className='mx-auto grid max-w-6xl grid-cols-[1.1fr_1fr_1fr] gap-12 px-8 py-10'>
+      <Link href='/aneis-de-noivado' className='group block'>
+        <div className='relative aspect-[4/3] overflow-hidden bg-areia'>
           {category?.image ? (
             <Image
               src={category.image}
-              alt=""
+              alt=''
               fill
-              sizes="400px"
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
+              sizes='400px'
+              className='object-cover transition-transform duration-700 group-hover:scale-105'
             />
           ) : null}
         </div>
-        <p className="mt-3 text-center text-sm">Ver todos os anéis de noivado</p>
+        <p className='mt-3 text-center text-sm'>
+          Ver todos os anéis de noivado
+        </p>
       </Link>
       <div>
-        <p className="heading-display mb-5 text-sm">Estilos</p>
-        <ul className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
+        <p className='heading-display mb-5 text-sm'>Estilos</p>
+        <ul className='grid grid-cols-2 gap-x-6 gap-y-3 text-sm'>
           {STYLES.map((style) => (
             <li key={style.value}>
-              <Link href={`/aneis-de-noivado?estilo=${style.value}`} className="hover:text-bordo">
+              <Link
+                href={`/aneis-de-noivado?estilo=${style.value}`}
+                className='hover:text-bordo'>
                 {style.label}
               </Link>
             </li>
           ))}
         </ul>
         <Link
-          href="/agendamento?motivo=personalizar"
-          className="mt-8 inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm hover:border-ink"
-        >
-          <Sparkle className="size-2.5 text-bordo" />
+          href='/agendamento?motivo=personalizar'
+          className='mt-8 inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm hover:border-ink'>
+          <Sparkle className='size-2.5 text-bordo' />
           Personalize seu anel
         </Link>
       </div>
       <div>
-        <p className="heading-display mb-5 text-sm">Formatos da pedra</p>
-        <ul className="grid grid-cols-3 gap-4">
+        <p className='heading-display mb-5 text-sm'>Formatos da pedra</p>
+        <ul className='grid grid-cols-3 gap-4'>
           {SHAPES.map((shape) => (
             <li key={shape.value}>
               <Link
                 href={`/aneis-de-noivado?formato=${shape.value}`}
-                className="flex flex-col items-center gap-2 text-xs hover:text-bordo"
-              >
-                <span className="flex size-14 items-center justify-center bg-areia">
+                className='flex flex-col items-center gap-2 text-xs hover:text-bordo'>
+                <span className='flex size-14 items-center justify-center bg-areia'>
                   <ShapeIcon shape={shape.value} />
                 </span>
                 {shape.label}
@@ -268,22 +303,22 @@ function ImageGridPanel({
   items: { slug: string; name: string; image: string | null; href: string }[];
 }) {
   return (
-    <ul className="mx-auto grid max-w-6xl grid-cols-4 gap-6 px-8 py-10">
+    <ul className='mx-auto grid max-w-6xl grid-cols-4 gap-6 px-8 py-10'>
       {items.slice(0, 4).map((item) => (
         <li key={item.slug}>
-          <Link href={item.href} className="group block">
-            <div className="relative aspect-square overflow-hidden bg-areia">
+          <Link href={item.href} className='group block'>
+            <div className='relative aspect-square overflow-hidden bg-areia'>
               {item.image ? (
                 <Image
                   src={item.image}
-                  alt=""
+                  alt=''
                   fill
-                  sizes="280px"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  sizes='280px'
+                  className='object-cover transition-transform duration-700 group-hover:scale-105'
                 />
               ) : null}
             </div>
-            <p className="nav-caps mt-3 text-center">{item.name}</p>
+            <p className='nav-caps mt-3 text-center'>{item.name}</p>
           </Link>
         </li>
       ))}

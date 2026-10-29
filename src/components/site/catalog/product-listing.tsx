@@ -1,9 +1,17 @@
-import Link from "next/link";
-import { ButtonLink } from "@/components/ui/button";
-import { METALS, SHAPES, SORT_OPTIONS, STYLES, type SortOption } from "@/lib/catalog";
-import { getFacets, listProducts } from "@/server/queries/catalog";
-import { ProductCard } from "../product-card";
-import { FilterBar, type FilterGroup } from "./filter-bar";
+import Link from 'next/link';
+
+import { ButtonLink } from '@/components/ui/button';
+import {
+  METALS,
+  SHAPES,
+  SORT_OPTIONS,
+  STYLES,
+  type SortOption,
+} from '@/lib/catalog';
+import { getFacets, listProducts } from '@/server/queries/catalog';
+
+import { ProductCard } from '../product-card';
+import { FilterBar, type FilterGroup } from './filter-bar';
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -17,7 +25,9 @@ export function readFilterParams(searchParams: SearchParams) {
     formato: first(searchParams.formato),
     metal: first(searchParams.metal),
     colecao: first(searchParams.colecao),
-    ordem: SORT_OPTIONS.some((o) => o.value === ordem) ? (ordem as SortOption) : undefined,
+    ordem: SORT_OPTIONS.some((o) => o.value === ordem)
+      ? (ordem as SortOption)
+      : undefined,
   };
 }
 
@@ -50,41 +60,48 @@ export async function ProductListing({
 
   const groups: FilterGroup[] = [
     {
-      param: "estilo",
-      label: "Estilo",
-      options: STYLES.filter((s) => facets.styles.includes(s.value)).map(({ value, label }) => ({
-        value,
-        label,
-      })),
+      param: 'estilo',
+      label: 'Estilo',
+      options: STYLES.filter((s) => facets.styles.includes(s.value)).map(
+        ({ value, label }) => ({
+          value,
+          label,
+        })
+      ),
     },
     ...(showCollectionFilter
       ? [
           {
-            param: "colecao",
-            label: "Coleção",
-            options: facets.collections.map((c) => ({ value: c.slug, label: c.name })),
+            param: 'colecao',
+            label: 'Coleção',
+            options: facets.collections.map((c) => ({
+              value: c.slug,
+              label: c.name,
+            })),
           },
         ]
       : []),
     {
-      param: "formato",
-      label: "Formato",
-      kind: "shape" as const,
-      options: SHAPES.filter((s) => facets.shapes.includes(s.value)).map(({ value, label }) => ({
-        value,
-        label,
-      })),
+      param: 'formato',
+      label: 'Formato',
+      kind: 'shape' as const,
+      options: SHAPES.filter((s) => facets.shapes.includes(s.value)).map(
+        ({ value, label }) => ({
+          value,
+          label,
+        })
+      ),
     },
     {
-      param: "metal",
-      label: "Metal",
-      kind: "metal" as const,
+      param: 'metal',
+      label: 'Metal',
+      kind: 'metal' as const,
       options: METALS.filter((m) => facets.metals.includes(m.value)).map(
         ({ value, label, swatch }) => ({
           value,
           label,
           swatch,
-        }),
+        })
       ),
     },
   ];
@@ -99,17 +116,22 @@ export async function ProductListing({
         total={products.length}
       />
       {products.length ? (
-        <ul className="grid grid-cols-2 gap-3 py-8 sm:gap-5 lg:grid-cols-3">
+        <ul className='grid grid-cols-2 gap-3 py-8 sm:gap-5 lg:grid-cols-3'>
           {products.map((product) => (
             <li key={product.id}>
-              <ProductCard product={product} sizes="(min-width: 1024px) 33vw, 50vw" />
+              <ProductCard
+                product={product}
+                sizes='(min-width: 1024px) 33vw, 50vw'
+              />
             </li>
           ))}
         </ul>
       ) : (
-        <div className="flex flex-col items-center gap-4 py-24 text-center">
-          <p className="text-sm text-fg-muted">Nenhuma peça combina com esses filtros.</p>
-          <ButtonLink href={basePath} variant="outline" size="sm">
+        <div className='flex flex-col items-center gap-4 py-24 text-center'>
+          <p className='text-sm text-fg-muted'>
+            Nenhuma peça combina com esses filtros.
+          </p>
+          <ButtonLink href={basePath} variant='outline' size='sm'>
             Limpar filtros
           </ButtonLink>
         </div>
@@ -120,15 +142,15 @@ export async function ProductListing({
 
 export function ListingSkeleton() {
   return (
-    <div aria-busy="true" aria-label="Carregando peças">
-      <div className="h-14 border-y border-line" />
-      <ul className="grid grid-cols-2 gap-3 py-8 sm:gap-5 lg:grid-cols-3">
+    <div aria-busy='true' aria-label='Carregando peças'>
+      <div className='h-14 border-y border-line' />
+      <ul className='grid grid-cols-2 gap-3 py-8 sm:gap-5 lg:grid-cols-3'>
         {Array.from({ length: 6 }, (_, i) => (
-          <li key={i} className="border border-line">
-            <div className="aspect-square animate-pulse bg-areia" />
-            <div className="space-y-2 p-4">
-              <div className="h-3 w-2/3 bg-areia" />
-              <div className="h-3 w-1/3 bg-areia" />
+          <li key={i} className='border border-line'>
+            <div className='aspect-square animate-pulse bg-areia' />
+            <div className='space-y-2 p-4'>
+              <div className='h-3 w-2/3 bg-areia' />
+              <div className='h-3 w-1/3 bg-areia' />
             </div>
           </li>
         ))}
@@ -137,19 +159,25 @@ export function ListingSkeleton() {
   );
 }
 
-export function Breadcrumbs({ items }: { items: { href?: string; label: string }[] }) {
+export function Breadcrumbs({
+  items,
+}: {
+  items: { href?: string; label: string }[];
+}) {
   return (
-    <nav aria-label="Trilha de navegação" className="py-5 text-xs text-fg-muted">
-      <ol className="flex flex-wrap items-center gap-2">
+    <nav
+      aria-label='Trilha de navegação'
+      className='py-5 text-xs text-fg-muted'>
+      <ol className='flex flex-wrap items-center gap-2'>
         {items.map((item, index) => (
-          <li key={item.label} className="flex items-center gap-2">
+          <li key={item.label} className='flex items-center gap-2'>
             {index > 0 ? <span aria-hidden>/</span> : null}
             {item.href ? (
-              <Link href={item.href} className="hover:text-fg">
+              <Link href={item.href} className='hover:text-fg'>
                 {item.label}
               </Link>
             ) : (
-              <span aria-current="page" className="text-fg">
+              <span aria-current='page' className='text-fg'>
                 {item.label}
               </span>
             )}

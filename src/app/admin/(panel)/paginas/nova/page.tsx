@@ -1,25 +1,28 @@
-import { PageForm } from "@/components/admin/simple-forms";
-import { AdminPageHeader } from "@/components/admin/ui";
-import { requireAdminPage } from "@/server/auth-guard";
+import { PageForm } from '@/components/admin/simple-forms';
+import { AdminPageHeader } from '@/components/admin/ui';
+import { requireAdminPage } from '@/server/auth-guard';
 
 // Admin pages read the session on every request; they are never prerendered.
 export const instant = false;
 
-export const metadata = { title: "Nova página" };
+export const metadata = { title: 'Nova página' };
 
 export default async function NewPagePage() {
   await requireAdminPage();
   return (
     <>
-      <AdminPageHeader title="Nova página" back={{ href: "/admin/paginas", label: "Páginas" }} />
+      <AdminPageHeader
+        title='Nova página'
+        back={{ href: '/admin/paginas', label: 'Páginas' }}
+      />
       <PageForm
         page={{
-          title: "",
-          slug: "",
+          title: '',
+          slug: '',
           excerpt: null,
-          content: "",
+          content: '',
           coverImage: null,
-          status: "rascunho",
+          status: 'rascunho',
           showInFooter: false,
           seoTitle: null,
           seoDescription: null,

@@ -1,15 +1,17 @@
-"use client";
+'use client';
 
-import { Plus, Trash2 } from "lucide-react";
-import { useActionState, useState } from "react";
-import { METALS, SHAPES, STYLES } from "@/lib/catalog";
-import { formatPrice, parsePriceToCents } from "@/lib/format";
-import type { VariantInput } from "@/lib/validators/admin";
-import { initialFormState } from "@/lib/validators/forms";
-import { saveProduct } from "@/server/actions/admin/products";
-import { FormFeedback, SubmitButton, submittedValues } from "./form-controls";
-import { GalleryField, type GalleryImage } from "./image-field";
-import { RichTextEditor } from "./rich-text-editor";
+import { Plus, Trash2 } from 'lucide-react';
+import { useActionState, useState } from 'react';
+
+import { METALS, SHAPES, STYLES } from '@/lib/catalog';
+import { formatPrice, parsePriceToCents } from '@/lib/format';
+import type { VariantInput } from '@/lib/validators/admin';
+import { initialFormState } from '@/lib/validators/forms';
+import { saveProduct } from '@/server/actions/admin/products';
+
+import { FormFeedback, SubmitButton, submittedValues } from './form-controls';
+import { GalleryField, type GalleryImage } from './image-field';
+import { RichTextEditor } from './rich-text-editor';
 import {
   AdminCheckbox,
   AdminField,
@@ -19,7 +21,7 @@ import {
   adminButton,
   adminInput,
   Card,
-} from "./ui";
+} from './ui';
 
 type Option = { id: number; name: string };
 
@@ -34,11 +36,11 @@ export type ProductFormValue = {
   collectionId: number | null;
   style: string | null;
   shapes: string[];
-  priceMode: "exibir" | "sob_consulta";
+  priceMode: 'exibir' | 'sob_consulta';
   sellOnline: boolean;
   featured: boolean;
   isNew: boolean;
-  status: "rascunho" | "publicado";
+  status: 'rascunho' | 'publicado';
   seoTitle: string | null;
   seoDescription: string | null;
   images: GalleryImage[];
@@ -73,82 +75,93 @@ export function ProductForm({
   const others = products.filter((p) => p.id !== product.id);
 
   return (
-    <form action={action} className="grid gap-6 lg:grid-cols-[1fr_320px]">
-      {product.id ? <input type="hidden" name="id" value={product.id} /> : null}
-      <input type="hidden" name="variants" value={JSON.stringify(variants)} />
+    <form action={action} className='grid gap-6 lg:grid-cols-[1fr_320px]'>
+      {product.id ? <input type='hidden' name='id' value={product.id} /> : null}
+      <input type='hidden' name='variants' value={JSON.stringify(variants)} />
 
-      <div className="flex min-w-0 flex-col gap-6">
-        <Card title="Informações">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <AdminField label="Nome" name="name" error={errors.name}>
+      <div className='flex min-w-0 flex-col gap-6'>
+        <Card title='Informações'>
+          <div className='grid gap-4 sm:grid-cols-2'>
+            <AdminField label='Nome' name='name' error={errors.name}>
               <AdminInput
-                name="name"
-                defaultValue={val("name", product.name)}
+                name='name'
+                defaultValue={val('name', product.name)}
                 required
                 error={errors.name}
               />
             </AdminField>
-            <AdminField label="Código (SKU)" name="sku" error={errors.sku}>
+            <AdminField label='Código (SKU)' name='sku' error={errors.sku}>
               <AdminInput
-                name="sku"
-                defaultValue={val("sku", product.sku)}
+                name='sku'
+                defaultValue={val('sku', product.sku)}
                 required
                 error={errors.sku}
               />
             </AdminField>
             <AdminField
-              label="Subtítulo"
-              name="subtitle"
-              className="sm:col-span-2"
-              hint="Aparece abaixo do nome na página do produto."
-            >
-              <AdminInput name="subtitle" defaultValue={val("subtitle", product.subtitle ?? "")} />
+              label='Subtítulo'
+              name='subtitle'
+              className='sm:col-span-2'
+              hint='Aparece abaixo do nome na página do produto.'>
+              <AdminInput
+                name='subtitle'
+                defaultValue={val('subtitle', product.subtitle ?? '')}
+              />
             </AdminField>
             <AdminField
-              label="Endereço (slug)"
-              name="slug"
+              label='Endereço (slug)'
+              name='slug'
               error={errors.slug}
-              className="sm:col-span-2"
-              hint="Deixe em branco para gerar a partir do nome e do código."
-            >
+              className='sm:col-span-2'
+              hint='Deixe em branco para gerar a partir do nome e do código.'>
               <AdminInput
-                name="slug"
-                defaultValue={val("slug", product.slug)}
+                name='slug'
+                defaultValue={val('slug', product.slug)}
                 error={errors.slug}
               />
             </AdminField>
           </div>
         </Card>
 
-        <Card title="Descrição">
-          <RichTextEditor name="description" defaultValue={product.description} />
+        <Card title='Descrição'>
+          <RichTextEditor
+            name='description'
+            defaultValue={product.description}
+          />
         </Card>
 
         <Card
-          title="Imagens"
-          description="Arraste a ordem com as setas. A primeira imagem é a capa; a segunda aparece ao passar o mouse."
-        >
-          <GalleryField name="images" defaultValue={product.images} />
+          title='Imagens'
+          description='Arraste a ordem com as setas. A primeira imagem é a capa; a segunda aparece ao passar o mouse.'>
+          <GalleryField name='images' defaultValue={product.images} />
         </Card>
 
         <Card
-          title="Variações e preços"
-          description="Cada combinação de metal e largura tem seu próprio preço e estoque."
-        >
-          {errors.variants ? <p className="mb-3 text-xs text-bordo">{errors.variants[0]}</p> : null}
-          <VariantsEditor variants={variants} onChange={setVariants} sku={product.sku} />
+          title='Variações e preços'
+          description='Cada combinação de metal e largura tem seu próprio preço e estoque.'>
+          {errors.variants ? (
+            <p className='mb-3 text-xs text-bordo'>{errors.variants[0]}</p>
+          ) : null}
+          <VariantsEditor
+            variants={variants}
+            onChange={setVariants}
+            sku={product.sku}
+          />
         </Card>
 
         <Card
-          title="Produtos relacionados"
-          description="Segure Ctrl (ou Cmd) para selecionar vários."
-        >
-          <div className="grid gap-4 md:grid-cols-3">
+          title='Produtos relacionados'
+          description='Segure Ctrl (ou Cmd) para selecionar vários.'>
+          <div className='grid gap-4 md:grid-cols-3'>
             {(
               [
-                ["matching", "Alianças combinando", product.relations.matching],
-                ["completeLook", "Complete o look", product.relations.completeLook],
-                ["related", "Estilos relacionados", product.relations.related],
+                ['matching', 'Alianças combinando', product.relations.matching],
+                [
+                  'completeLook',
+                  'Complete o look',
+                  product.relations.completeLook,
+                ],
+                ['related', 'Estilos relacionados', product.relations.related],
               ] as const
             ).map(([name, label, selected]) => (
               <AdminField key={name} label={label} name={name}>
@@ -156,8 +169,7 @@ export function ProductForm({
                   name={name}
                   multiple
                   defaultValue={selected.map(String)}
-                  className={`${adminInput} h-48 py-1`}
-                >
+                  className={`${adminInput} h-48 py-1`}>
                   {others.map((p) => (
                     <option key={p.id} value={p.id}>
                       {p.name} ({p.sku})
@@ -169,19 +181,24 @@ export function ProductForm({
           </div>
         </Card>
 
-        <Card title="SEO" description="Opcional. Sem preenchimento, usamos o nome e o subtítulo.">
-          <div className="grid gap-4">
-            <AdminField label="Título para buscadores" name="seoTitle">
+        <Card
+          title='SEO'
+          description='Opcional. Sem preenchimento, usamos o nome e o subtítulo.'>
+          <div className='grid gap-4'>
+            <AdminField label='Título para buscadores' name='seoTitle'>
               <AdminInput
-                name="seoTitle"
-                defaultValue={val("seoTitle", product.seoTitle ?? "")}
+                name='seoTitle'
+                defaultValue={val('seoTitle', product.seoTitle ?? '')}
                 maxLength={70}
               />
             </AdminField>
-            <AdminField label="Descrição para buscadores" name="seoDescription">
+            <AdminField label='Descrição para buscadores' name='seoDescription'>
               <AdminTextarea
-                name="seoDescription"
-                defaultValue={val("seoDescription", product.seoDescription ?? "")}
+                name='seoDescription'
+                defaultValue={val(
+                  'seoDescription',
+                  product.seoDescription ?? ''
+                )}
                 maxLength={170}
                 rows={2}
               />
@@ -190,30 +207,36 @@ export function ProductForm({
         </Card>
       </div>
 
-      <div className="flex flex-col gap-6 lg:sticky lg:top-6 lg:self-start">
+      <div className='flex flex-col gap-6 lg:sticky lg:top-6 lg:self-start'>
         <Card>
-          <div className="flex flex-col gap-4">
-            <AdminField label="Status" name="status">
-              <AdminSelect name="status" defaultValue={val("status", product.status)}>
-                <option value="publicado">Publicado</option>
-                <option value="rascunho">Rascunho (oculto no site)</option>
+          <div className='flex flex-col gap-4'>
+            <AdminField label='Status' name='status'>
+              <AdminSelect
+                name='status'
+                defaultValue={val('status', product.status)}>
+                <option value='publicado'>Publicado</option>
+                <option value='rascunho'>Rascunho (oculto no site)</option>
               </AdminSelect>
             </AdminField>
             <FormFeedback state={state} />
-            <SubmitButton>{product.id ? "Salvar alterações" : "Criar produto"}</SubmitButton>
+            <SubmitButton>
+              {product.id ? 'Salvar alterações' : 'Criar produto'}
+            </SubmitButton>
           </div>
         </Card>
 
-        <Card title="Organização">
-          <div className="flex flex-col gap-4">
-            <AdminField label="Categoria" name="categoryId" error={errors.categoryId}>
+        <Card title='Organização'>
+          <div className='flex flex-col gap-4'>
+            <AdminField
+              label='Categoria'
+              name='categoryId'
+              error={errors.categoryId}>
               <AdminSelect
-                name="categoryId"
-                defaultValue={val("categoryId", product.categoryId ?? "")}
+                name='categoryId'
+                defaultValue={val('categoryId', product.categoryId ?? '')}
                 required
-                error={errors.categoryId}
-              >
-                <option value="" disabled>
+                error={errors.categoryId}>
+                <option value='' disabled>
                   Escolha…
                 </option>
                 {categories.map((c) => (
@@ -223,12 +246,11 @@ export function ProductForm({
                 ))}
               </AdminSelect>
             </AdminField>
-            <AdminField label="Coleção" name="collectionId">
+            <AdminField label='Coleção' name='collectionId'>
               <AdminSelect
-                name="collectionId"
-                defaultValue={val("collectionId", product.collectionId ?? "")}
-              >
-                <option value="">Sem coleção</option>
+                name='collectionId'
+                defaultValue={val('collectionId', product.collectionId ?? '')}>
+                <option value=''>Sem coleção</option>
                 {collections.map((c) => (
                   <option key={c.id} value={c.id}>
                     {c.name}
@@ -236,9 +258,11 @@ export function ProductForm({
                 ))}
               </AdminSelect>
             </AdminField>
-            <AdminField label="Estilo" name="style">
-              <AdminSelect name="style" defaultValue={val("style", product.style ?? "")}>
-                <option value="">Nenhum</option>
+            <AdminField label='Estilo' name='style'>
+              <AdminSelect
+                name='style'
+                defaultValue={val('style', product.style ?? '')}>
+                <option value=''>Nenhum</option>
                 {STYLES.map((s) => (
                   <option key={s.value} value={s.value}>
                     {s.label}
@@ -247,12 +271,14 @@ export function ProductForm({
               </AdminSelect>
             </AdminField>
             <fieldset>
-              <legend className="mb-2 text-xs font-medium">Formatos de pedra</legend>
-              <div className="grid grid-cols-2 gap-2">
+              <legend className='mb-2 text-xs font-medium'>
+                Formatos de pedra
+              </legend>
+              <div className='grid grid-cols-2 gap-2'>
                 {SHAPES.map((s) => (
                   <AdminCheckbox
                     key={s.value}
-                    name="shapes"
+                    name='shapes'
                     value={s.value}
                     label={s.label}
                     defaultChecked={product.shapes.includes(s.value)}
@@ -263,31 +289,33 @@ export function ProductForm({
           </div>
         </Card>
 
-        <Card title="Venda">
-          <div className="flex flex-col gap-4">
-            <AdminField label="Preço no site" name="priceMode">
-              <AdminSelect name="priceMode" defaultValue={val("priceMode", product.priceMode)}>
-                <option value="exibir">Exibir preço</option>
-                <option value="sob_consulta">Sob consulta</option>
+        <Card title='Venda'>
+          <div className='flex flex-col gap-4'>
+            <AdminField label='Preço no site' name='priceMode'>
+              <AdminSelect
+                name='priceMode'
+                defaultValue={val('priceMode', product.priceMode)}>
+                <option value='exibir'>Exibir preço</option>
+                <option value='sob_consulta'>Sob consulta</option>
               </AdminSelect>
             </AdminField>
             <AdminCheckbox
-              name="sellOnline"
-              label="Vender on-line"
-              hint="Mostra o botão de sacola quando o preço é exibido e há estoque."
-              defaultChecked={checked("sellOnline", product.sellOnline)}
+              name='sellOnline'
+              label='Vender on-line'
+              hint='Mostra o botão de sacola quando o preço é exibido e há estoque.'
+              defaultChecked={checked('sellOnline', product.sellOnline)}
             />
             <AdminCheckbox
-              name="isNew"
-              label="Novidade"
-              hint="Aparece no carrossel de novidades da home."
-              defaultChecked={checked("isNew", product.isNew)}
+              name='isNew'
+              label='Novidade'
+              hint='Aparece no carrossel de novidades da home.'
+              defaultChecked={checked('isNew', product.isNew)}
             />
             <AdminCheckbox
-              name="featured"
-              label="Destaque"
-              hint="Prioridade na ordenação padrão."
-              defaultChecked={checked("featured", product.featured)}
+              name='featured'
+              label='Destaque'
+              hint='Prioridade na ordenação padrão.'
+              defaultChecked={checked('featured', product.featured)}
             />
           </div>
         </Card>
@@ -308,39 +336,41 @@ function VariantsEditor({
   const update = (index: number, patch: Partial<VariantInput>) =>
     onChange(
       variants.map((v, i) => {
-        if (patch.isDefault) return i === index ? { ...v, ...patch } : { ...v, isDefault: false };
+        if (patch.isDefault)
+          return i === index ? { ...v, ...patch } : { ...v, isDefault: false };
         return i === index ? { ...v, ...patch } : v;
-      }),
+      })
     );
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[720px] text-sm">
+    <div className='flex flex-col gap-3'>
+      <div className='overflow-x-auto'>
+        <table className='w-full min-w-[720px] text-sm'>
           <thead>
-            <tr className="text-left text-xs text-fg-muted">
-              <th className="pb-2 font-medium">Metal</th>
-              <th className="pb-2 font-medium">Teor</th>
-              <th className="pb-2 font-medium">Largura</th>
-              <th className="pb-2 font-medium">Preço (R$)</th>
-              <th className="pb-2 font-medium">Estoque</th>
-              <th className="pb-2 font-medium">SKU</th>
-              <th className="pb-2 font-medium">Padrão</th>
+            <tr className='text-left text-xs text-fg-muted'>
+              <th className='pb-2 font-medium'>Metal</th>
+              <th className='pb-2 font-medium'>Teor</th>
+              <th className='pb-2 font-medium'>Largura</th>
+              <th className='pb-2 font-medium'>Preço (R$)</th>
+              <th className='pb-2 font-medium'>Estoque</th>
+              <th className='pb-2 font-medium'>SKU</th>
+              <th className='pb-2 font-medium'>Padrão</th>
               <th />
             </tr>
           </thead>
           <tbody>
             {variants.map((variant, index) => (
-              <tr key={variant.id ?? `new-${index}`} className="align-top">
-                <td className="py-1 pr-2">
+              <tr key={variant.id ?? `new-${index}`} className='align-top'>
+                <td className='py-1 pr-2'>
                   <select
-                    aria-label="Metal"
+                    aria-label='Metal'
                     value={variant.metal}
                     onChange={(e) =>
-                      update(index, { metal: e.target.value as VariantInput["metal"] })
+                      update(index, {
+                        metal: e.target.value as VariantInput['metal'],
+                      })
                     }
-                    className={`${adminInput} h-9`}
-                  >
+                    className={`${adminInput} h-9`}>
                     {METALS.map((m) => (
                       <option key={m.value} value={m.value}>
                         {m.label}
@@ -348,68 +378,73 @@ function VariantsEditor({
                     ))}
                   </select>
                 </td>
-                <td className="py-1 pr-2">
+                <td className='py-1 pr-2'>
                   <input
-                    aria-label="Teor"
+                    aria-label='Teor'
                     value={variant.karat}
                     onChange={(e) => update(index, { karat: e.target.value })}
                     className={`${adminInput} h-9 w-20`}
                   />
                 </td>
-                <td className="py-1 pr-2">
+                <td className='py-1 pr-2'>
                   <input
-                    aria-label="Largura"
-                    value={variant.width ?? ""}
-                    placeholder="—"
-                    onChange={(e) => update(index, { width: e.target.value || null })}
+                    aria-label='Largura'
+                    value={variant.width ?? ''}
+                    placeholder='—'
+                    onChange={(e) =>
+                      update(index, { width: e.target.value || null })
+                    }
                     className={`${adminInput} h-9 w-24`}
                   />
                 </td>
-                <td className="py-1 pr-2">
+                <td className='py-1 pr-2'>
                   <PriceInput
                     cents={variant.priceCents}
                     onChange={(priceCents) => update(index, { priceCents })}
                   />
                 </td>
-                <td className="py-1 pr-2">
+                <td className='py-1 pr-2'>
                   <input
-                    aria-label="Estoque"
-                    type="number"
+                    aria-label='Estoque'
+                    type='number'
                     min={0}
                     value={variant.stock}
                     onChange={(e) =>
-                      update(index, { stock: Math.max(0, Number(e.target.value) || 0) })
+                      update(index, {
+                        stock: Math.max(0, Number(e.target.value) || 0),
+                      })
                     }
                     className={`${adminInput} h-9 w-20`}
                   />
                 </td>
-                <td className="py-1 pr-2">
+                <td className='py-1 pr-2'>
                   <input
-                    aria-label="SKU da variação"
+                    aria-label='SKU da variação'
                     value={variant.sku}
                     onChange={(e) => update(index, { sku: e.target.value })}
                     className={`${adminInput} h-9 w-36`}
                   />
                 </td>
-                <td className="py-1 pr-2 text-center">
+                <td className='py-1 pr-2 text-center'>
                   <input
-                    type="radio"
-                    name="defaultVariant"
-                    aria-label="Variação padrão"
+                    type='radio'
+                    name='defaultVariant'
+                    aria-label='Variação padrão'
                     checked={variant.isDefault}
                     onChange={() => update(index, { isDefault: true })}
-                    className="mt-3 accent-espresso"
+                    className='mt-3 accent-espresso'
                   />
                 </td>
-                <td className="py-1">
+                <td className='py-1'>
                   <button
-                    type="button"
-                    aria-label="Remover variação"
+                    type='button'
+                    aria-label='Remover variação'
                     disabled={variants.length === 1}
-                    onClick={() => onChange(variants.filter((_, i) => i !== index))}
-                    className="mt-1 rounded p-2 text-fg-muted hover:bg-areia hover:text-bordo disabled:opacity-30"
-                  >
-                    <Trash2 className="size-4" />
+                    onClick={() =>
+                      onChange(variants.filter((_, i) => i !== index))
+                    }
+                    className='mt-1 rounded p-2 text-fg-muted hover:bg-areia hover:text-bordo disabled:opacity-30'>
+                    <Trash2 className='size-4' />
                   </button>
                 </td>
               </tr>
@@ -418,33 +453,38 @@ function VariantsEditor({
         </table>
       </div>
       <button
-        type="button"
-        className={adminButton("secondary", "w-fit")}
+        type='button'
+        className={adminButton('secondary', 'w-fit')}
         onClick={() => {
           const last = variants.at(-1);
           onChange([
             ...variants,
             {
-              sku: `${sku || "SKU"}-${variants.length + 1}`,
-              metal: last?.metal ?? "ouro-amarelo",
-              karat: last?.karat ?? "18K",
+              sku: `${sku || 'SKU'}-${variants.length + 1}`,
+              metal: last?.metal ?? 'ouro-amarelo',
+              karat: last?.karat ?? '18K',
               width: last?.width ?? null,
               priceCents: last?.priceCents ?? 0,
               stock: 0,
               isDefault: variants.length === 0,
             },
           ]);
-        }}
-      >
-        <Plus className="size-4" />
+        }}>
+        <Plus className='size-4' />
         Adicionar variação
       </button>
     </div>
   );
 }
 
-function PriceInput({ cents, onChange }: { cents: number; onChange: (cents: number) => void }) {
-  const format = (value: number) => formatPrice(value).replace(/^R\$\s?/, "");
+function PriceInput({
+  cents,
+  onChange,
+}: {
+  cents: number;
+  onChange: (cents: number) => void;
+}) {
+  const format = (value: number) => formatPrice(value).replace(/^R\$\s?/, '');
   const [text, setText] = useState(format(cents));
   // Follow changes that didn't come from typing here (e.g. values returned after saving).
   const [lastCents, setLastCents] = useState(cents);
@@ -454,8 +494,8 @@ function PriceInput({ cents, onChange }: { cents: number; onChange: (cents: numb
   }
   return (
     <input
-      aria-label="Preço"
-      inputMode="decimal"
+      aria-label='Preço'
+      inputMode='decimal'
       value={text}
       onChange={(e) => {
         setText(e.target.value);

@@ -1,14 +1,15 @@
-import "server-only";
-import { betterAuth } from "better-auth";
-import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { nextCookies } from "better-auth/next-js";
-import { db } from "./db/client";
-import { account, session, user, verification } from "./db/schema";
+import 'server-only';
+import { betterAuth } from 'better-auth';
+import { drizzleAdapter } from 'better-auth/adapters/drizzle';
+import { nextCookies } from 'better-auth/next-js';
+
+import { db } from './db/client';
+import { account, session, user, verification } from './db/schema';
 
 export const auth = betterAuth({
-  appName: "Mussoi",
+  appName: 'Mussoi',
   database: drizzleAdapter(db, {
-    provider: "pg",
+    provider: 'pg',
     schema: { user, session, account, verification },
   }),
   emailAndPassword: {
@@ -19,7 +20,12 @@ export const auth = betterAuth({
   },
   user: {
     additionalFields: {
-      role: { type: "string", required: false, defaultValue: "editor", input: false },
+      role: {
+        type: 'string',
+        required: false,
+        defaultValue: 'editor',
+        input: false,
+      },
     },
   },
   session: {

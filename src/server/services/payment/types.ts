@@ -1,4 +1,4 @@
-export type PaymentMethod = "pix" | "cartao";
+export type PaymentMethod = 'pix' | 'cartao';
 
 export type PaymentRequest = {
   orderId: string;
@@ -10,7 +10,7 @@ export type PaymentRequest = {
 };
 
 export type PaymentResult = {
-  status: "aprovado" | "recusado" | "pendente";
+  status: 'aprovado' | 'recusado' | 'pendente';
   externalId: string;
   message?: string;
   pix?: { copyPaste: string; expiresAt: string };

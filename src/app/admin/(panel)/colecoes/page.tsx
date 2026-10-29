@@ -1,13 +1,20 @@
 /* eslint-disable @next/next/no-img-element -- thumbnails may come from any admin-provided URL */
-import Link from "next/link";
-import { AdminLinkButton, AdminPageHeader, Table, Td, Th } from "@/components/admin/ui";
-import { requireAdminPage } from "@/server/auth-guard";
-import { adminListCollections } from "@/server/queries/admin";
+import Link from 'next/link';
+
+import {
+  AdminLinkButton,
+  AdminPageHeader,
+  Table,
+  Td,
+  Th,
+} from '@/components/admin/ui';
+import { requireAdminPage } from '@/server/auth-guard';
+import { adminListCollections } from '@/server/queries/admin';
 
 // Admin pages read the session on every request; they are never prerendered.
 export const instant = false;
 
-export const metadata = { title: "Coleções" };
+export const metadata = { title: 'Coleções' };
 
 export default async function AdminCollectionsPage() {
   await requireAdminPage();
@@ -16,13 +23,17 @@ export default async function AdminCollectionsPage() {
   return (
     <>
       <AdminPageHeader
-        title="Coleções"
-        actions={<AdminLinkButton href="/admin/colecoes/novo">Nova coleção</AdminLinkButton>}
+        title='Coleções'
+        actions={
+          <AdminLinkButton href='/admin/colecoes/novo'>
+            Nova coleção
+          </AdminLinkButton>
+        }
       />
       <Table>
         <thead>
           <tr>
-            <Th className="w-16" />
+            <Th className='w-16' />
             <Th>Nome</Th>
             <Th>Produtos</Th>
             <Th>Ordem</Th>
@@ -30,19 +41,25 @@ export default async function AdminCollectionsPage() {
         </thead>
         <tbody>
           {rows.map((c) => (
-            <tr key={c.id} className="hover:bg-areia/40">
+            <tr key={c.id} className='hover:bg-areia/40'>
               <Td>
                 {c.image ? (
-                  <img src={c.image} alt="" className="size-11 rounded object-cover" />
+                  <img
+                    src={c.image}
+                    alt=''
+                    className='size-11 rounded object-cover'
+                  />
                 ) : (
-                  <div className="size-11 rounded bg-areia" />
+                  <div className='size-11 rounded bg-areia' />
                 )}
               </Td>
               <Td>
-                <Link href={`/admin/colecoes/${c.id}`} className="font-medium hover:text-bordo">
+                <Link
+                  href={`/admin/colecoes/${c.id}`}
+                  className='font-medium hover:text-bordo'>
                   {c.name}
                 </Link>
-                <p className="text-xs text-fg-muted">/colecoes/{c.slug}</p>
+                <p className='text-xs text-fg-muted'>/colecoes/{c.slug}</p>
               </Td>
               <Td>{c.productCount}</Td>
               <Td>{c.sortOrder}</Td>
