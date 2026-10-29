@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+.data
+.env*
+!.env.example
+.vercel
+*.tsbuildinfo
+.agents
+.claude
+.cursor
+coverage
+public/uploads

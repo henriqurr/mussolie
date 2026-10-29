@@ -86,6 +86,8 @@ Para integrar um gateway real, implemente a interface `PaymentProvider` (`src/se
 
 ## Deploy (Neon + Vercel)
 
+O ambiente de validação que está no ar está descrito em [docs/deploy.md](Docs/deploy.md). O roteiro abaixo é o de um deploy novo.
+
 1. **Neon**: crie um projeto em https://neon.tech (o plano gratuito atende) e copie a connection string (`postgresql://...neon.tech/...?sslmode=require`).
 2. **Migrations e seed** apontando para o Neon (uma vez, da sua máquina):
    ```bash

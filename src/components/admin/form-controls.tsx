@@ -44,7 +44,7 @@ function AdminFormFields({
     <fieldset
       disabled={pending}
       aria-busy={pending || undefined}
-      className={cn('m-0 min-w-0 border-0 p-0 [min-inline-size:0]', className)}>
+      className={cn('m-0 min-w-0 border-0 p-0 min-inline-0', className)}>
       {children}
     </fieldset>
   );
