@@ -1,0 +1,78 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { ListingBanner } from "@/components/site/catalog/listing-banner";
+import {
+  Breadcrumbs,
+  ListingSkeleton,
+  ProductListing,
+} from "@/components/site/catalog/product-listing";
+import { Container } from "@/components/ui/container";
+import { getCollectionBySlug, getMenu } from "@/server/queries/catalog";
+
+export async function generateStaticParams() {
+  const menu = await getMenu();
+  const slugs = menu.collections.map((c) => ({ slug: c.slug }));
+  return slugs.length ? slugs : [{ slug: "constelacao" }];
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/colecoes/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const collection = await getCollectionBySlug(slug);
+  if (!collection) return {};
+  return {
+    title: `Coleção ${collection.name}`,
+    description: collection.description ?? undefined,
+    alternates: { canonical: `/colecoes/${collection.slug}` },
+  };
+}
+
+export default function CollectionPage({ params, searchParams }: PageProps<"/colecoes/[slug]">) {
+  return (
+    <Suspense
+      fallback={
+        <Container>
+          <ListingSkeleton />
+        </Container>
+      }
+    >
+      <CollectionContent params={params} searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function CollectionContent({
+  params,
+  searchParams,
+}: Pick<PageProps<"/colecoes/[slug]">, "params" | "searchParams">) {
+  const { slug } = await params;
+  const collection = await getCollectionBySlug(slug);
+  if (!collection) notFound();
+
+  return (
+    <>
+      <ListingBanner
+        title={`Coleção ${collection.name}`}
+        description={collection.description}
+        image={collection.image}
+      />
+      <Container>
+        <Breadcrumbs
+          items={[
+            { href: "/", label: "Início" },
+            { href: "/colecoes", label: "Coleções" },
+            { label: collection.name },
+          ]}
+        />
+        <ProductListing
+          basePath={`/colecoes/${collection.slug}`}
+          scope={{ collectionId: collection.id }}
+          searchParams={await searchParams}
+          showCollectionFilter={false}
+        />
+      </Container>
+    </>
+  );
+}

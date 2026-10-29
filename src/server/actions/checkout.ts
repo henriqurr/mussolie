@@ -1,0 +1,181 @@
+"use server";
+
+import { eq, sql } from "drizzle-orm";
+import { updateTag } from "next/cache";
+import { redirect } from "next/navigation";
+import { after } from "next/server";
+import { z } from "zod";
+import { shippingCents } from "@/lib/cart-math";
+import {
+  checkoutSchema,
+  formDataToObject,
+  formValues,
+  validationError,
+  type FormState,
+} from "@/lib/validators/forms";
+import { getCart } from "@/server/cart";
+import { db } from "@/server/db/client";
+import { cartItems, orderItems, orders, payments, productVariants } from "@/server/db/schema";
+import { getSettings } from "@/server/queries/content";
+import { TAGS } from "@/server/queries/tags";
+import { email } from "@/server/services/email";
+import { getPaymentProvider } from "@/server/services/payment";
+import { metalLabel } from "@/lib/catalog";
+import { formatPrice } from "@/lib/format";
+
+export async function placeOrder(_prev: FormState, formData: FormData): Promise<FormState> {
+  const values = formValues(formData, ["cardNumber", "cardCvv"]);
+  const fail = (message: string): FormState => ({ status: "error", message, values });
+
+  const parsed = checkoutSchema.safeParse(formDataToObject(formData));
+  if (!parsed.success) return validationError(parsed.error, undefined, values);
+  const input = parsed.data;
+
+  const [cart, shippingConfig, paymentConfig] = await Promise.all([
+    getCart(),
+    getSettings("shipping"),
+    getSettings("payment"),
+  ]);
+  if (!cart.id || !cart.lines.length) {
+    return fail("Sua sacola está vazia.");
+  }
+  const outOfStock = cart.lines.find((line) => line.quantity > line.stock);
+  if (outOfStock) {
+    return fail(
+      `${outOfStock.product.name} tem apenas ${outOfStock.stock} unidade(s) disponível(is). Ajuste a sacola.`,
+    );
+  }
+  if (input.paymentMethod === "pix" && !paymentConfig.pixEnabled) {
+    return fail("Pix está indisponível no momento.");
+  }
+  if (input.paymentMethod === "cartao" && !paymentConfig.cardEnabled) {
+    return fail("Cartão está indisponível no momento.");
+  }
+  if (input.shippingMethod === "retirada" && !shippingConfig.storePickup) {
+    return fail("Retirada no ateliê está indisponível.");
+  }
+
+  const shipping = shippingCents(input.shippingMethod, cart.subtotalCents, shippingConfig);
+  const total = cart.subtotalCents + shipping;
+
+  const [order] = await db
+    .insert(orders)
+    .values({
+      customerName: input.name,
+      customerEmail: input.email,
+      customerPhone: input.phone,
+      customerDocument: input.document,
+      address: {
+        zip: input.zip,
+        street: input.street,
+        number: input.number,
+        complement: input.complement || undefined,
+        district: input.district,
+        city: input.city,
+        state: input.state.toUpperCase(),
+      },
+      shippingMethod: input.shippingMethod,
+      shippingCents: shipping,
+      subtotalCents: cart.subtotalCents,
+      totalCents: total,
+      paymentMethod: input.paymentMethod,
+    })
+    .returning({ id: orders.id, number: orders.number });
+
+  await db.insert(orderItems).values(
+    cart.lines.map((line) => ({
+      orderId: order.id,
+      productId: line.product.id,
+      variantId: line.variantId,
+      name: line.product.name,
+      sku: line.variantSku,
+      description: [metalLabel(line.metal), line.karat, line.width].filter(Boolean).join(", "),
+      image: line.image?.url ?? null,
+      unitPriceCents: line.unitPriceCents,
+      quantity: line.quantity,
+    })),
+  );
+
+  const provider = getPaymentProvider(paymentConfig);
+  const result = await provider.createPayment({
+    orderId: order.id,
+    amountCents: total,
+    method: input.paymentMethod,
+    installments: input.paymentMethod === "cartao" ? input.installments : 1,
+    customer: { name: input.name, email: input.email, document: input.document },
+    card:
+      input.paymentMethod === "cartao"
+        ? {
+            number: input.cardNumber,
+            holder: input.cardName,
+            expiry: input.cardExpiry,
+            cvv: input.cardCvv,
+          }
+        : undefined,
+  });
+
+  await db.insert(payments).values({
+    orderId: order.id,
+    provider: provider.id,
+    method: input.paymentMethod,
+    status: result.status,
+    amountCents: total,
+    externalId: result.externalId,
+    payload: { ...result.details, pix: result.pix },
+  });
+
+  if (result.status === "recusado") {
+    await db.update(orders).set({ status: "recusado" }).where(eq(orders.id, order.id));
+    return fail(result.message ?? "Pagamento recusado.");
+  }
+
+  if (result.status === "aprovado") {
+    await db.update(orders).set({ status: "pago" }).where(eq(orders.id, order.id));
+    await decrementStock(cart.lines);
+  }
+  await db.delete(cartItems).where(eq(cartItems.cartId, cart.id));
+
+  after(() =>
+    email.send({
+      to: input.email,
+      subject: `Pedido #${order.number} recebido`,
+      text: `Olá, ${input.name}. Recebemos seu pedido #${order.number} no valor de ${formatPrice(total)}.`,
+    }),
+  );
+
+  redirect(`/pedido/${order.id}`);
+}
+
+async function decrementStock(lines: { variantId: number; quantity: number }[]) {
+  for (const line of lines) {
+    await db
+      .update(productVariants)
+      .set({ stock: sql`greatest(${productVariants.stock} - ${line.quantity}, 0)` })
+      .where(eq(productVariants.id, line.variantId));
+  }
+  updateTag(TAGS.products);
+}
+
+/** Mock-only: simulates the gateway webhook confirming a Pix payment. */
+export async function simulatePixPayment(formData: FormData) {
+  const orderId = z.uuid().safeParse(formData.get("orderId"));
+  if (!orderId.success) return;
+
+  const paymentConfig = await getSettings("payment");
+  if (paymentConfig.provider !== "mock") return;
+
+  const order = await db.query.orders.findFirst({
+    where: eq(orders.id, orderId.data),
+    with: { items: true },
+  });
+  if (!order || order.status !== "pendente") return;
+
+  await db.update(orders).set({ status: "pago" }).where(eq(orders.id, order.id));
+  await db.update(payments).set({ status: "aprovado" }).where(eq(payments.orderId, order.id));
+  await decrementStock(
+    order.items
+      .filter((i) => i.variantId)
+      .map((i) => ({ variantId: i.variantId!, quantity: i.quantity })),
+  );
+  redirect(`/pedido/${order.id}`);
+}
