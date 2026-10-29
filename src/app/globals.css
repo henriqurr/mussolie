@@ -170,3 +170,84 @@
     display: none;
   }
 }
+
+/*
+ * View Transitions (React 19 / Next App Router).
+ * Tokens align with --ease-luxe and the rise keyframe above.
+ */
+:root {
+  --vt-page-exit: 280ms;
+  --vt-page-enter: 720ms;
+  --vt-morph: 800ms;
+  --vt-crossfade: 400ms;
+  --vt-skeleton-exit: 180ms;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(.page-fade) {
+  animation: var(--vt-page-exit) var(--ease-luxe) both vt-fade-out;
+}
+
+::view-transition-new(.page-rise) {
+  animation: var(--vt-page-enter) var(--ease-luxe) both vt-rise-in;
+}
+
+::view-transition-group(.morph) {
+  animation-duration: var(--vt-morph);
+  animation-timing-function: var(--ease-luxe);
+}
+
+::view-transition-group(.vt-crossfade) {
+  animation-duration: var(--vt-crossfade);
+  animation-timing-function: var(--ease-luxe);
+}
+
+::view-transition-old(.vt-crossfade) {
+  animation: var(--vt-crossfade) var(--ease-luxe) both vt-fade-out;
+}
+
+::view-transition-new(.vt-crossfade) {
+  animation: var(--vt-crossfade) var(--ease-luxe) both vt-fade-in;
+}
+
+::view-transition-old(.skeleton-fade) {
+  animation: var(--vt-skeleton-exit) var(--ease-luxe) both vt-fade-out;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

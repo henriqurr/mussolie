@@ -675,8 +675,11 @@ export const HOME_SECTIONS = [
       intervalSeconds: 7,
       slides: [
         {
-          image: img(PHOTOS.lifestyle[6], 2000),
-          imageAlt: 'Mãos com anéis de noivado de diamante',
+          image: '/home/hero/anel-poster.jpg',
+          imageAlt:
+            'Anel de noivado em ouro com diamante oval e halo de pétalas sobre fundo âmbar',
+          videoDesktop: '/home/hero/anel-16x9.mp4',
+          videoMobile: '/home/hero/anel-9x16.mp4',
           title: 'Do primeiro sim a uma história só sua',
           text: 'Anéis de noivado desenhados e feitos à mão no nosso ateliê.',
           ctaLabel: 'Conhecer a coleção Constelação',

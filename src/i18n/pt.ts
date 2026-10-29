@@ -129,6 +129,8 @@ export const pt = {
     carousel: 'carrossel',
     highlights: 'Destaques',
     chooseHighlight: 'Escolher destaque',
+    pauseVideo: 'Pausar vídeo',
+    playVideo: 'Reproduzir vídeo',
     highlight: 'Destaque {index}: {title}',
     learnMore: 'Saiba mais',
     viewStandard: 'Ver {title}',

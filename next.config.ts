@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
     serverActions: {
       bodySizeLimit: '8mb',
     },
+    turbopackRustReactCompiler: true,
   },
   turbopack: {
     rules: {

@@ -66,6 +66,8 @@ export function HomeSectionEditor({
               empty={{
                 image: '',
                 imageAlt: '',
+                videoDesktop: '',
+                videoMobile: '',
                 title: '',
                 text: '',
                 ctaLabel: '',
@@ -73,8 +75,22 @@ export function HomeSectionEditor({
               }}
               itemLabel='Slide'
               fields={[
-                { key: 'image', label: 'Imagem', kind: 'image' },
+                {
+                  key: 'image',
+                  label: 'Imagem (poster do vídeo)',
+                  kind: 'image',
+                },
                 { key: 'imageAlt', label: 'Descrição da imagem' },
+                {
+                  key: 'videoDesktop',
+                  label: 'Vídeo desktop (MP4, opcional)',
+                  placeholder: '/home/hero/anel-16x9.mp4',
+                },
+                {
+                  key: 'videoMobile',
+                  label: 'Vídeo mobile (MP4, opcional)',
+                  placeholder: '/home/hero/anel-9x16.mp4',
+                },
                 { key: 'title', label: 'Título' },
                 { key: 'text', label: 'Texto', kind: 'textarea' },
                 { key: 'ctaLabel', label: 'Texto do botão' },

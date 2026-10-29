@@ -15,31 +15,8 @@ import { cn } from '@/lib/utils';
 import { ShapeIcon } from '../shape-icon';
 import { MobileMenu } from './mobile-menu';
 
-type MenuCategory = {
-  id: number;
-  slug: string;
-  name: string;
-  image: string | null;
-};
-type MenuCollection = {
-  id: number;
-  slug: string;
-  name: string;
-  image: string | null;
-};
-
-export type HeaderMenu = {
-  bridal: MenuCategory[];
-  jewelry: MenuCategory[];
-  collections: MenuCollection[];
-};
-
-type NavItem = {
-  key: string;
-  label: string;
-  href: Route;
-  panel?: 'engagement' | 'jewelry' | 'collections';
-};
+const SCROLL_COMPACT_ENTER = 48;
+const SCROLL_COMPACT_EXIT = 8;
 
 export function buildNav(menu: HeaderMenu): NavItem[] {
   const items: NavItem[] = menu.bridal.map((c) => ({
@@ -81,7 +58,14 @@ export function HeaderClient({
   const nav = buildNav(menu);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled((prev) => {
+        if (!prev && y > SCROLL_COMPACT_ENTER) return true;
+        if (prev && y < SCROLL_COMPACT_EXIT) return false;
+        return prev;
+      });
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -117,8 +101,10 @@ export function HeaderClient({
       {announcement}
       <div
         className={cn(
-          'relative border-b border-line bg-white/95 backdrop-blur-md transition-shadow duration-500',
-          scrolled && 'shadow-[0_1px_0_0_var(--color-line)]'
+          'relative border-b border-line transition-[background-color,box-shadow] duration-500',
+          scrolled
+            ? 'bg-white shadow-[0_1px_0_0_var(--color-line)]'
+            : 'bg-white/95 backdrop-blur-md'
         )}>
         <div className='h-0.5 bg-bordo' aria-hidden />
         <div className='mx-auto grid max-w-360 grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6 lg:px-8'>
@@ -147,15 +133,12 @@ export function HeaderClient({
           <Link
             href='/'
             aria-label={messages.nav.home}
-            className={cn(
-              'block transition-[padding] duration-500',
-              scrolled ? 'py-3' : 'py-4 lg:py-5'
-            )}>
+            className='flex items-center justify-center py-4 lg:py-5'>
             <Logo
               eager
               className={cn(
-                'transition-[width] duration-500',
-                scrolled ? 'w-28 md:w-32' : 'w-32 md:w-40'
+                'w-32 origin-center transition-transform duration-500 md:w-40',
+                scrolled && 'scale-[0.875] md:scale-80'
               )}
             />
           </Link>
@@ -179,10 +162,7 @@ export function HeaderClient({
 
         <nav
           aria-label={messages.nav.primary}
-          className={cn(
-            'hidden justify-center lg:flex',
-            scrolled ? 'pb-2' : 'pb-3'
-          )}>
+          className='hidden justify-center pb-3 lg:flex'>
           <ul className='flex items-center gap-1'>
             {nav.map((item) => (
               <li
@@ -315,7 +295,7 @@ function ImageGridPanel({
         <li key={item.slug}>
           <Link href={item.href} className='group block'>
             <div className='relative aspect-square overflow-hidden bg-areia'>
-              {item.image ? (
+              {item.image && (
                 <Image
                   src={item.image}
                   alt=''
@@ -323,7 +303,7 @@ function ImageGridPanel({
                   sizes='280px'
                   className='object-cover transition-transform duration-700 group-hover:scale-105'
                 />
-              ) : null}
+              )}
             </div>
             <p className='nav-caps mt-3 text-center'>{item.name}</p>
           </Link>
@@ -332,3 +312,29 @@ function ImageGridPanel({
     </ul>
   );
 }
+
+type MenuCategory = {
+  id: number;
+  slug: string;
+  name: string;
+  image: string | null;
+};
+type MenuCollection = {
+  id: number;
+  slug: string;
+  name: string;
+  image: string | null;
+};
+
+export type HeaderMenu = {
+  bridal: MenuCategory[];
+  jewelry: MenuCategory[];
+  collections: MenuCollection[];
+};
+
+type NavItem = {
+  key: string;
+  label: string;
+  href: Route;
+  panel?: 'engagement' | 'jewelry' | 'collections';
+};

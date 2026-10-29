@@ -11,6 +11,8 @@ export const heroSchema = z.object({
       z.object({
         image,
         imageAlt: z.string().trim().default(''),
+        videoDesktop: z.string().trim().default(''),
+        videoMobile: z.string().trim().default(''),
         title: z.string().trim().min(1, 'Informe o título'),
         text: z.string().trim().default(''),
         ctaLabel: z.string().trim().min(1, 'Informe o texto do botão'),

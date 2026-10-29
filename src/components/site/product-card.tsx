@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { ViewTransition } from 'react';
 
 import { Sparkle } from '@/components/brand/sparkle';
 import { format, messages } from '@/i18n';
@@ -29,16 +30,21 @@ export function ProductCard({
       <Link href={`/produtos/${product.slug}`} className='flex flex-1 flex-col'>
         <div className='relative aspect-square overflow-hidden bg-areia'>
           {primary ? (
-            <Image
-              src={primary.url}
-              alt={primary.alt ?? product.name}
-              fill
-              sizes={sizes}
-              className={cn(
-                'object-cover transition-[opacity,transform] duration-700 ease-luxe group-hover:scale-[1.03]',
-                secondary && 'group-hover:opacity-0'
-              )}
-            />
+            <ViewTransition
+              name={`product-${product.slug}`}
+              share='morph'
+              default='none'>
+              <Image
+                src={primary.url}
+                alt={primary.alt ?? product.name}
+                fill
+                sizes={sizes}
+                className={cn(
+                  'object-cover transition-[opacity,transform] duration-700 ease-luxe group-hover:scale-[1.03]',
+                  secondary && 'group-hover:opacity-0'
+                )}
+              />
+            </ViewTransition>
           ) : (
             <div className='flex h-full items-center justify-center text-bordo/40'>
               <Sparkle className='size-8' />

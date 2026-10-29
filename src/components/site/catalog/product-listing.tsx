@@ -1,5 +1,6 @@
 import type { Route } from 'next';
 import Link from 'next/link';
+import { ViewTransition } from 'react';
 
 import { ButtonLink } from '@/components/ui/button';
 import { messages } from '@/i18n';
@@ -92,6 +93,14 @@ export async function ProductListing({
     },
   ];
 
+  const filterKey = [
+    current.estilo ?? '',
+    current.formato ?? '',
+    current.metal ?? '',
+    current.colecao ?? '',
+    current.ordem ?? '',
+  ].join('|');
+
   return (
     <>
       <FilterBar
@@ -101,25 +110,32 @@ export async function ProductListing({
         current={current}
         total={products.length}
       />
-      {products.length ? (
-        <ul className='grid grid-cols-2 gap-3 py-8 sm:gap-5 lg:grid-cols-3'>
-          {products.map((product) => (
-            <li key={product.id}>
-              <ProductCard
-                product={product}
-                sizes='(min-width: 1024px) 33vw, 50vw'
-              />
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className='flex flex-col items-center gap-4 py-24 text-center'>
-          <p className='text-sm text-fg-muted'>{messages.catalog.empty}</p>
-          <ButtonLink href={basePath} variant='outline' size='sm'>
-            {messages.catalog.clearFilters}
-          </ButtonLink>
-        </div>
-      )}
+      <ViewTransition
+        key={filterKey}
+        name='listing-grid'
+        share='vt-crossfade'
+        enter='vt-crossfade'
+        default='none'>
+        {products.length ? (
+          <ul className='grid grid-cols-2 gap-3 py-8 sm:gap-5 lg:grid-cols-3'>
+            {products.map((product) => (
+              <li key={product.id}>
+                <ProductCard
+                  product={product}
+                  sizes='(min-width: 1024px) 33vw, 50vw'
+                />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className='flex flex-col items-center gap-4 py-24 text-center'>
+            <p className='text-sm text-fg-muted'>{messages.catalog.empty}</p>
+            <ButtonLink href={basePath} variant='outline' size='sm'>
+              {messages.catalog.clearFilters}
+            </ButtonLink>
+          </div>
+        )}
+      </ViewTransition>
     </>
   );
 }

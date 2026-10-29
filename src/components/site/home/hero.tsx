@@ -1,13 +1,9 @@
-'use client';
-
 import type { Route } from 'next';
-import Image from 'next/image';
-import { useEffect, useState } from 'react';
 
-import { Sparkle } from '@/components/brand/sparkle';
+import { HeroSlide } from '@/components/site/home/hero-slide';
+import { HeroVideo } from '@/components/site/home/hero-video';
 import { ButtonLink } from '@/components/ui/button';
-import { format, messages } from '@/i18n';
-import { cn } from '@/lib/utils';
+import { messages } from '@/i18n';
 import type { HeroData } from '@/lib/validators/home';
 
 /**
@@ -16,99 +12,46 @@ import type { HeroData } from '@/lib/validators/home';
  * orchestrated motion moment.
  */
 export function Hero({ data }: { data: HeroData }) {
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const slides = data.slides;
-  const slide = slides[index];
+  const first = data.slides[0];
+  if (first.videoDesktop || first.videoMobile)
+    return <VideoHero slide={first} />;
+  return <HeroSlide data={data} />;
+}
 
-  useEffect(() => {
-    if (slides.length < 2 || paused) return;
-    const reduce = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-    if (reduce) return;
-    const id = setInterval(
-      () => setIndex((i) => (i + 1) % slides.length),
-      data.intervalSeconds * 1000
-    );
-    return () => clearInterval(id);
-  }, [slides.length, paused, data.intervalSeconds]);
-
+/**
+ * Full-bleed cinematic hero: the looping ring film is the only motion, copy
+ * sits as HTML in the lower left over a local scrim for contrast.
+ */
+function VideoHero({ slide }: { slide: HeroData['slides'][number] }) {
   return (
     <section
-      aria-roledescription={messages.home.carousel}
       aria-label={messages.home.highlights}
-      className='grid lg:min-h-[min(82vh,760px)] lg:grid-cols-[2fr_1fr]'
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}>
-      <div className='relative aspect-4/3 overflow-hidden bg-areia lg:aspect-auto'>
-        {slides.map((s, i) => (
-          <Image
-            key={s.image + i}
-            src={s.image}
-            alt={s.imageAlt}
-            fill
-            sizes='(min-width: 1024px) 66vw, 100vw'
-            loading={i === 0 ? 'eager' : 'lazy'}
-            fetchPriority={i === 0 ? 'high' : undefined}
-            quality={90}
-            className={cn(
-              'object-cover transition-[opacity,transform] duration-1800 ease-luxe',
-              i === index ? 'scale-100 opacity-100' : 'scale-105 opacity-0'
-            )}
-          />
-        ))}
-      </div>
-
-      <div className='flex flex-col items-center justify-center gap-6 px-6 py-12 text-center lg:px-12'>
-        <Sparkle className='size-5 animate-glint text-bordo' />
-        <div
-          key={index}
-          className='flex animate-rise flex-col items-center gap-5'>
-          <h1 className='heading-display max-w-sm text-2xl leading-snug sm:text-[1.75rem]'>
-            {slide.title}
-          </h1>
-          {slide.text && (
-            <p className='max-w-xs text-sm text-fg-muted'>{slide.text}</p>
-          )}
-          <ButtonLink
-            href={slide.ctaHref as Route}
-            variant='outline'
-            className='mt-2'>
-            {slide.ctaLabel}
-          </ButtonLink>
-        </div>
-        {slides.length > 1 && (
-          <div
-            className='mt-6 flex gap-3'
-            role='tablist'
-            aria-label={messages.home.chooseHighlight}>
-            {slides.map((s, i) => (
-              <button
-                key={s.title + i}
-                type='button'
-                role='tab'
-                aria-selected={i === index}
-                aria-label={format(messages.home.highlight, {
-                  index: i + 1,
-                  title: s.title,
-                })}
-                onClick={() => setIndex(i)}
-                className='group flex h-6 items-center'>
-                <span
-                  className={cn(
-                    'block h-px transition-all duration-500',
-                    i === index
-                      ? 'w-10 bg-bordo'
-                      : 'w-5 bg-line group-hover:bg-fg-muted'
-                  )}
-                />
-              </button>
-            ))}
-          </div>
+      className='relative isolate flex h-[min(88svh,820px)] min-h-130 items-end overflow-hidden bg-[#1a100c] text-areia'>
+      <HeroVideo
+        poster={slide.image}
+        alt={slide.imageAlt}
+        desktop={slide.videoDesktop}
+        mobile={slide.videoMobile}
+      />
+      <div
+        aria-hidden
+        className='pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-[#1a100c]/90 via-[#1a100c]/45 to-transparent sm:inset-y-0 sm:right-auto sm:h-auto sm:w-2/3 sm:bg-linear-to-r'
+      />
+      <div className='relative z-10 flex max-w-xl flex-col items-start gap-5 px-6 pb-20 sm:px-12 sm:pb-16 lg:px-16'>
+        <h1 className='heading-display text-3xl leading-tight sm:text-4xl lg:text-[2.75rem]'>
+          {slide.title}
+        </h1>
+        {slide.text && (
+          <p className='max-w-sm text-base leading-relaxed text-areia/80'>
+            {slide.text}
+          </p>
         )}
+        <ButtonLink
+          href={slide.ctaHref as Route}
+          variant='outline-light'
+          className='mt-2'>
+          {slide.ctaLabel}
+        </ButtonLink>
       </div>
     </section>
   );

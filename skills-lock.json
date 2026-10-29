@@ -31,11 +31,23 @@
       "skillPath": "skills/taste-skill/SKILL.md",
       "computedHash": "6ac8ba6089dcbc303744a507a4587113c5d845ca2f658b3ce2b0b5eab108fb0d"
     },
+    "ffmpeg-skill": {
+      "source": "kajisho5/ffmpeg-skill",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "40512d08ebcd965549abf399fcb98a1e44574df36a6cfe1319bede1d23cb0e83"
+    },
     "frontend-design": {
       "source": "anthropics/skills",
       "sourceType": "github",
       "skillPath": "skills/frontend-design/SKILL.md",
       "computedHash": "89496d5dd00f4810205f351759594fc2742bf8eea85a2f2b2d1de59f4bd91576"
+    },
+    "muapi-jewelry-product-video": {
+      "source": "samuraigpt/muapi-skills",
+      "sourceType": "github",
+      "skillPath": "skills/library/motion/jewelry-product-video/SKILL.md",
+      "computedHash": "2c503c005b801c10ca247b5dad3056018bb844fa0af2c4f3f5ea5d8234a41cb6"
     },
     "slides": {
       "source": "nextlevelbuilder/ui-ux-pro-max-skill",

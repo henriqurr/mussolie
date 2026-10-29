@@ -1,7 +1,7 @@
 import { Search } from 'lucide-react';
 import type { Metadata } from 'next';
 import Form from 'next/form';
-import { Suspense } from 'react';
+import { Suspense, ViewTransition } from 'react';
 
 import { ListingSkeleton } from '@/components/site/catalog/product-listing';
 import { ProductCard } from '@/components/site/product-card';
@@ -20,8 +20,15 @@ export default function SearchPage({ searchParams }: PageProps<'/busca'>) {
       <h1 className='heading-display pt-14 pb-8 text-center text-2xl'>
         {messages.search.title}
       </h1>
-      <Suspense fallback={<ListingSkeleton />}>
-        <SearchResults searchParams={searchParams} />
+      <Suspense
+        fallback={
+          <ViewTransition exit='skeleton-fade' default='none'>
+            <ListingSkeleton />
+          </ViewTransition>
+        }>
+        <ViewTransition enter='page-rise' default='none'>
+          <SearchResults searchParams={searchParams} />
+        </ViewTransition>
       </Suspense>
     </Container>
   );
@@ -58,8 +65,8 @@ async function SearchResults({
           <Search className='size-5' strokeWidth={1.25} />
         </button>
       </Form>
-      {q ? (
-        products.length ? (
+      {q &&
+        (products.length ? (
           <>
             <p className='mb-6 text-sm text-fg-muted'>
               {format(messages.search.count, {
@@ -83,8 +90,7 @@ async function SearchResults({
           <p className='text-center text-sm text-fg-muted'>
             {format(messages.search.empty, { query: q })}
           </p>
-        )
-      ) : null}
+        ))}
     </>
   );
 }

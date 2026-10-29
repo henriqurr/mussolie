@@ -2,7 +2,7 @@ import { ChevronLeft, MapPin } from 'lucide-react';
 import type { Metadata, Route } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Suspense } from 'react';
+import { Suspense, ViewTransition } from 'react';
 
 import { Breadcrumbs } from '@/components/site/catalog/product-listing';
 import { FavoriteButton } from '@/components/site/favorites';
@@ -48,8 +48,15 @@ export async function generateMetadata({
 
 export default function ProductPage({ params }: PageProps<'/produtos/[slug]'>) {
   return (
-    <Suspense fallback={<ProductSkeleton />}>
-      <ProductContent params={params} />
+    <Suspense
+      fallback={
+        <ViewTransition exit='skeleton-fade' default='none'>
+          <ProductSkeleton />
+        </ViewTransition>
+      }>
+      <ViewTransition enter='page-rise' default='none'>
+        <ProductContent params={params} />
+      </ViewTransition>
     </Suspense>
   );
 }
@@ -146,7 +153,11 @@ async function ProductContent({
         </div>
 
         <div className='grid gap-10 pb-20 lg:grid-cols-[1.35fr_1fr] lg:gap-16'>
-          <ProductGallery images={product.images} name={product.name} />
+          <ProductGallery
+            slug={product.slug}
+            images={product.images}
+            name={product.name}
+          />
 
           <div className='lg:sticky lg:top-40 lg:self-start'>
             <div className='flex items-start justify-between gap-4'>

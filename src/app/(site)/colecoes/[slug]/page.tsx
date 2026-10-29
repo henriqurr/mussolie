@@ -1,6 +1,6 @@
 import type { Metadata, Route } from 'next';
 import { notFound } from 'next/navigation';
-import { Suspense } from 'react';
+import { Suspense, ViewTransition } from 'react';
 
 import { ListingBanner } from '@/components/site/catalog/listing-banner';
 import {
@@ -39,10 +39,14 @@ export default function CollectionPage({
     <Suspense
       fallback={
         <Container>
-          <ListingSkeleton />
+          <ViewTransition exit='skeleton-fade' default='none'>
+            <ListingSkeleton />
+          </ViewTransition>
         </Container>
       }>
-      <CollectionContent params={params} searchParams={searchParams} />
+      <ViewTransition enter='page-rise' default='none'>
+        <CollectionContent params={params} searchParams={searchParams} />
+      </ViewTransition>
     </Suspense>
   );
 }
