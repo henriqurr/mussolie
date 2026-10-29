@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/next';
 import type { Metadata, Viewport } from 'next';
 import { Jost, Marcellus } from 'next/font/google';
 
@@ -45,7 +46,10 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       data-scroll-behavior='smooth'
       className={`${marcellus.variable} ${jost.variable} h-full`}
       suppressHydrationWarning>
-      <body className='flex min-h-full flex-col'>{children}</body>
+      <body className='flex min-h-full flex-col'>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
