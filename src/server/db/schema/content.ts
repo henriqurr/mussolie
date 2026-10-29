@@ -9,6 +9,8 @@ import {
   timestamp,
 } from 'drizzle-orm/pg-core';
 
+import { PublishStatus } from '@/lib/catalog';
+
 import { publishStatusEnum, timestamps } from './catalog';
 
 /**
@@ -37,7 +39,7 @@ export const pages = pgTable('pages', {
   /** HTML produced by the CMS rich text editor. */
   content: text('content').notNull().default(''),
   coverImage: text('cover_image'),
-  status: publishStatusEnum('status').notNull().default('rascunho'),
+  status: publishStatusEnum('status').notNull().default(PublishStatus.Draft),
   showInFooter: boolean('show_in_footer').notNull().default(false),
   seoTitle: text('seo_title'),
   seoDescription: text('seo_description'),
@@ -71,11 +73,18 @@ export const settings = pgTable('settings', {
     .$onUpdate(() => new Date()),
 });
 
+export enum AppointmentStatus {
+  New = 'new',
+  Confirmed = 'confirmed',
+  Completed = 'completed',
+  Cancelled = 'cancelled',
+}
+
 export const appointmentStatusEnum = pgEnum('appointment_status', [
-  'novo',
-  'confirmado',
-  'concluido',
-  'cancelado',
+  AppointmentStatus.New,
+  AppointmentStatus.Confirmed,
+  AppointmentStatus.Completed,
+  AppointmentStatus.Cancelled,
 ]);
 
 export const appointments = pgTable('appointments', {
@@ -90,7 +99,9 @@ export const appointments = pgTable('appointments', {
   }),
   productSlug: text('product_slug'),
   message: text('message'),
-  status: appointmentStatusEnum('status').notNull().default('novo'),
+  status: appointmentStatusEnum('status')
+    .notNull()
+    .default(AppointmentStatus.New),
   createdAt: timestamp('created_at').notNull().defaultNow(),
 });
 

@@ -2,6 +2,7 @@
 
 import { useTransition } from 'react';
 
+import { messages } from '@/i18n';
 import { removeCartItem, updateCartItem } from '@/server/actions/cart';
 
 export function CartLineControls({
@@ -29,7 +30,7 @@ export function CartLineControls({
   return (
     <div className='flex items-center gap-5' aria-busy={pending}>
       <label className='flex items-center gap-2 text-xs text-fg-muted'>
-        Qtd.
+        {messages.cart.quantity}
         <select
           value={quantity}
           disabled={pending}
@@ -47,7 +48,7 @@ export function CartLineControls({
         disabled={pending}
         onClick={() => submit(removeCartItem)}
         className='text-xs text-fg-muted underline underline-offset-4 hover:text-bordo'>
-        Remover
+        {messages.cart.remove}
       </button>
     </div>
   );

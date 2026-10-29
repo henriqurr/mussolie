@@ -65,13 +65,13 @@ describe('productSchema', () => {
     sku: 'MS-1',
     categoryId: '1',
     collectionId: '',
-    priceMode: 'exibir',
-    status: 'publicado',
+    priceMode: 'display',
+    status: 'published',
     images: '[]',
     variants: JSON.stringify([
       {
         sku: 'MS-1-OU',
-        metal: 'ouro-amarelo',
+        metal: 'yellow-gold',
         karat: '18K',
         width: null,
         priceCents: 100000,

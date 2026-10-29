@@ -3,6 +3,7 @@
 import { Heart } from 'lucide-react';
 import { useSyncExternalStore } from 'react';
 
+import { format, messages } from '@/i18n';
 import { cn } from '@/lib/utils';
 
 const KEY = 'mussoi-favoritos';
@@ -76,8 +77,8 @@ export function FavoriteButton({
       aria-pressed={active}
       aria-label={
         active
-          ? `Remover ${name} dos favoritos`
-          : `Adicionar ${name} aos favoritos`
+          ? format(messages.favorites.remove, { name })
+          : format(messages.favorites.add, { name })
       }
       onClick={(event) => {
         event.preventDefault();

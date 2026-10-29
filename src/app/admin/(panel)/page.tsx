@@ -17,7 +17,7 @@ export default async function DashboardPage() {
     {
       label: 'Agendamentos novos',
       value: stats.newAppointments,
-      href: '/admin/agendamentos?status=novo',
+      href: '/admin/agendamentos?status=new',
     },
     {
       label: 'Mensagens não lidas',
@@ -27,7 +27,7 @@ export default async function DashboardPage() {
     {
       label: 'Pedidos pagos (30 dias)',
       value: stats.paidOrders,
-      href: '/admin/pedidos?status=pago',
+      href: '/admin/pedidos?status=paid',
     },
     {
       label: 'Faturamento (30 dias)',

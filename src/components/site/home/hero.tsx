@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 
 import { Sparkle } from '@/components/brand/sparkle';
 import { ButtonLink } from '@/components/ui/button';
+import { format, messages } from '@/i18n';
 import { cn } from '@/lib/utils';
 import type { HeroData } from '@/lib/validators/home';
 
@@ -34,8 +35,8 @@ export function Hero({ data }: { data: HeroData }) {
 
   return (
     <section
-      aria-roledescription='carrossel'
-      aria-label='Destaques'
+      aria-roledescription={messages.home.carousel}
+      aria-label={messages.home.highlights}
       className='grid lg:min-h-[min(82vh,760px)] lg:grid-cols-[2fr_1fr]'
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -79,14 +80,17 @@ export function Hero({ data }: { data: HeroData }) {
           <div
             className='mt-6 flex gap-3'
             role='tablist'
-            aria-label='Escolher destaque'>
+            aria-label={messages.home.chooseHighlight}>
             {slides.map((s, i) => (
               <button
                 key={s.title + i}
                 type='button'
                 role='tab'
                 aria-selected={i === index}
-                aria-label={`Destaque ${i + 1}: ${s.title}`}
+                aria-label={format(messages.home.highlight, {
+                  index: i + 1,
+                  title: s.title,
+                })}
                 onClick={() => setIndex(i)}
                 className='group flex h-6 items-center'>
                 <span

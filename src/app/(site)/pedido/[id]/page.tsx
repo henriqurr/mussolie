@@ -8,37 +8,41 @@ import { z } from 'zod';
 import { Sparkle } from '@/components/brand/sparkle';
 import { Button, ButtonLink } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
+import { format, messages } from '@/i18n';
 import { formatPrice } from '@/lib/format';
 import { simulatePixPayment } from '@/server/actions/checkout';
 import { db } from '@/server/db/client';
-import { orders } from '@/server/db/schema';
+import { OrderStatus, orders } from '@/server/db/schema';
 
 export const metadata: Metadata = {
-  title: 'Pedido',
+  title: messages.meta.order,
   robots: { index: false },
 };
 
-const STATUS_COPY: Record<string, { title: string; text: string }> = {
-  pago: {
-    title: 'Pedido confirmado',
-    text: 'Pagamento aprovado. Enviamos os detalhes para o seu e-mail.',
+const STATUS_COPY: Record<OrderStatus, { title: string; text: string }> = {
+  [OrderStatus.Paid]: {
+    title: messages.order.paidTitle,
+    text: messages.order.paidText,
   },
-  pendente: {
-    title: 'Aguardando pagamento',
-    text: 'Pague o Pix abaixo para confirmar o pedido.',
+  [OrderStatus.Pending]: {
+    title: messages.order.pendingTitle,
+    text: messages.order.pendingText,
   },
-  recusado: {
-    title: 'Pagamento recusado',
-    text: 'Nenhum valor foi cobrado. Tente novamente com outra forma de pagamento.',
+  [OrderStatus.Declined]: {
+    title: messages.order.declinedTitle,
+    text: messages.order.declinedText,
   },
-  enviado: { title: 'Pedido enviado', text: 'Sua joia está a caminho.' },
-  entregue: {
-    title: 'Pedido entregue',
-    text: 'Esperamos que você aproveite sua joia.',
+  [OrderStatus.Shipped]: {
+    title: messages.order.shippedTitle,
+    text: messages.order.shippedText,
   },
-  cancelado: {
-    title: 'Pedido cancelado',
-    text: 'Fale com um consultor se tiver dúvidas.',
+  [OrderStatus.Delivered]: {
+    title: messages.order.deliveredTitle,
+    text: messages.order.deliveredText,
+  },
+  [OrderStatus.Cancelled]: {
+    title: messages.order.cancelledTitle,
+    text: messages.order.cancelledText,
   },
 };
 
@@ -66,7 +70,7 @@ async function OrderContent({
   });
   if (!order) notFound();
 
-  const copy = STATUS_COPY[order.status] ?? STATUS_COPY.pendente;
+  const copy = STATUS_COPY[order.status] ?? STATUS_COPY[OrderStatus.Pending];
   const payment = order.payments.at(-1);
   const pix = (payment?.payload as { pix?: { copyPaste: string } } | null)?.pix;
 
@@ -74,12 +78,14 @@ async function OrderContent({
     <div className='flex flex-col items-center pt-14 text-center'>
       <Sparkle className='size-6 animate-glint text-bordo' />
       <h1 className='heading-display mt-5 text-2xl'>{copy.title}</h1>
-      <p className='mt-2 text-sm text-fg-muted'>Pedido #{order.number}</p>
+      <p className='mt-2 text-sm text-fg-muted'>
+        {format(messages.order.number, { number: order.number })}
+      </p>
       <p className='mt-4 max-w-md text-sm text-fg-muted'>{copy.text}</p>
 
-      {order.status === 'pendente' && pix ? (
+      {order.status === OrderStatus.Pending && pix ? (
         <div className='mt-10 w-full border border-line p-8 text-left'>
-          <p className='mb-3 text-sm'>Pix copia e cola</p>
+          <p className='mb-3 text-sm'>{messages.order.pixCopy}</p>
           <code className='block bg-areia p-4 text-xs break-all'>
             {pix.copyPaste}
           </code>
@@ -87,10 +93,10 @@ async function OrderContent({
             <form action={simulatePixPayment} className='mt-6'>
               <input type='hidden' name='orderId' value={order.id} />
               <Button type='submit' variant='dark' size='sm'>
-                Simular pagamento do Pix
+                {messages.order.simulatePix}
               </Button>
               <p className='mt-2 text-xs text-fg-muted'>
-                Disponível apenas no ambiente de teste.
+                {messages.order.simulateNote}
               </p>
             </form>
           ) : null}
@@ -123,27 +129,29 @@ async function OrderContent({
       </ul>
       <dl className='mt-6 w-full space-y-2 text-sm'>
         <div className='flex justify-between'>
-          <dt className='text-fg-muted'>Subtotal</dt>
+          <dt className='text-fg-muted'>{messages.order.subtotal}</dt>
           <dd>{formatPrice(order.subtotalCents)}</dd>
         </div>
         <div className='flex justify-between'>
-          <dt className='text-fg-muted'>Entrega</dt>
+          <dt className='text-fg-muted'>{messages.order.shipping}</dt>
           <dd>
-            {order.shippingCents ? formatPrice(order.shippingCents) : 'Grátis'}
+            {order.shippingCents
+              ? formatPrice(order.shippingCents)
+              : messages.order.free}
           </dd>
         </div>
         <div className='flex justify-between text-base'>
-          <dt>Total</dt>
+          <dt>{messages.order.total}</dt>
           <dd>{formatPrice(order.totalCents)}</dd>
         </div>
       </dl>
       <ButtonLink
-        href={order.status === 'recusado' ? '/sacola' : '/'}
+        href={order.status === OrderStatus.Declined ? '/sacola' : '/'}
         variant='outline'
         className='mt-12'>
-        {order.status === 'recusado'
-          ? 'Voltar para a sacola'
-          : 'Continuar navegando'}
+        {order.status === OrderStatus.Declined
+          ? messages.order.backToCart
+          : messages.order.continue}
       </ButtonLink>
     </div>
   );

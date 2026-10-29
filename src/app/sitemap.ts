@@ -18,7 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/agendamento`, changeFrequency: 'yearly', priority: 0.5 },
     { url: `${base}/concierge`, changeFrequency: 'yearly', priority: 0.4 },
     { url: `${base}/lojas`, changeFrequency: 'monthly', priority: 0.4 },
-    ...[...menu.noivas, ...menu.joias].map((c) => ({
+    ...[...menu.bridal, ...menu.jewelry].map((c) => ({
       url: `${base}/${c.slug}`,
       lastModified: c.updatedAt,
       changeFrequency: 'weekly' as const,

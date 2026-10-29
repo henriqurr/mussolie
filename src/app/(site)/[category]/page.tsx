@@ -9,11 +9,12 @@ import {
   ProductListing,
 } from '@/components/site/catalog/product-listing';
 import { Container } from '@/components/ui/container';
+import { messages } from '@/i18n';
 import { getCategoryBySlug, getMenu } from '@/server/queries/catalog';
 
 export async function generateStaticParams() {
   const menu = await getMenu();
-  const slugs = [...menu.noivas, ...menu.joias].map((c) => ({
+  const slugs = [...menu.bridal, ...menu.jewelry].map((c) => ({
     category: c.slug,
   }));
   return slugs.length ? slugs : [{ category: 'aneis-de-noivado' }];
@@ -68,7 +69,10 @@ async function CategoryContent({
       />
       <Container>
         <Breadcrumbs
-          items={[{ href: '/', label: 'Início' }, { label: category.name }]}
+          items={[
+            { href: '/', label: messages.meta.home },
+            { label: category.name },
+          ]}
         />
         <ProductListing
           basePath={`/${category.slug}`}

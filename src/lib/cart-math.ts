@@ -1,3 +1,4 @@
+import { messages } from '@/i18n';
 import type { SettingsValue } from '@/lib/validators/settings';
 
 export type ShippingMethod = 'padrao' | 'expresso' | 'retirada';
@@ -24,22 +25,22 @@ export function shippingOptions(
   }[] = [
     {
       method: 'padrao',
-      label: 'Entrega segura',
-      detail: '5 a 8 dias úteis, com seguro',
+      label: messages.checkout.standardShipping,
+      detail: messages.checkout.standardShippingDetail,
       cents: free ? 0 : shipping.standardCents,
     },
     {
       method: 'expresso',
-      label: 'Entrega expressa',
-      detail: '2 a 3 dias úteis, com seguro',
+      label: messages.checkout.expressShipping,
+      detail: messages.checkout.expressShippingDetail,
       cents: shipping.expressCents,
     },
   ];
   if (shipping.storePickup) {
     options.push({
       method: 'retirada',
-      label: 'Retirar no ateliê',
-      detail: 'Com hora marcada',
+      label: messages.checkout.pickup,
+      detail: messages.checkout.pickupDetail,
       cents: 0,
     });
   }

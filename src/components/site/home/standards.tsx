@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { Sparkle } from '@/components/brand/sparkle';
 import { ButtonLink } from '@/components/ui/button';
 import { Container, SectionTitle } from '@/components/ui/container';
+import { format, messages } from '@/i18n';
 import { cn } from '@/lib/utils';
 import type { StandardsData } from '@/lib/validators/home';
 
@@ -68,7 +69,7 @@ export function StandardsSection({ data }: { data: StandardsData }) {
                   size='sm'
                   className='mt-2'
                   tabIndex={isActive ? 0 : -1}>
-                  Saiba mais
+                  {messages.home.learnMore}
                 </ButtonLink>
               </div>
               {!isActive && (
@@ -76,7 +77,9 @@ export function StandardsSection({ data }: { data: StandardsData }) {
                   type='button'
                   onClick={() => setActive(i)}
                   className='absolute inset-0 flex items-end justify-center pb-8 text-white'
-                  aria-label={`Ver ${item.title}`}>
+                  aria-label={format(messages.home.viewStandard, {
+                    title: item.title,
+                  })}>
                   <Sparkle className='size-3 opacity-80' />
                 </button>
               )}
@@ -106,7 +109,7 @@ export function StandardsSection({ data }: { data: StandardsData }) {
                 variant='outline-light'
                 size='sm'
                 className='mt-2'>
-                Saiba mais
+                {messages.home.learnMore}
               </ButtonLink>
             </div>
           </li>

@@ -76,7 +76,7 @@ export const CATEGORIES = [
   {
     slug: 'aneis-de-noivado',
     name: 'Anéis de noivado',
-    group: 'noivas',
+    group: 'bridal',
     description:
       'Solitários, halos e três pedras desenhados para marcar o começo de uma história.',
     image: img(PHOTOS.rings[1], 900),
@@ -85,7 +85,7 @@ export const CATEGORIES = [
   {
     slug: 'aliancas',
     name: 'Alianças',
-    group: 'noivas',
+    group: 'bridal',
     description:
       'Alianças lisas, cravejadas e trabalhadas, feitas para o uso de todos os dias.',
     image: img(PHOTOS.bands[3], 900),
@@ -94,7 +94,7 @@ export const CATEGORIES = [
   {
     slug: 'aneis-eternidade',
     name: 'Anéis eternidade',
-    group: 'noivas',
+    group: 'bridal',
     description:
       'Uma volta inteira de diamantes para celebrar datas que merecem brilho.',
     image: img(PHOTOS.rings[5], 900),
@@ -103,7 +103,7 @@ export const CATEGORIES = [
   {
     slug: 'aliancas-masculinas',
     name: 'Masculinos',
-    group: 'noivas',
+    group: 'bridal',
     description:
       'Alianças e anéis masculinos com acabamentos escovados, polidos e texturizados.',
     image: img(PHOTOS.bands[7], 900),
@@ -112,7 +112,7 @@ export const CATEGORIES = [
   {
     slug: 'colares',
     name: 'Colares e pingentes',
-    group: 'joias',
+    group: 'jewelry',
     description:
       'Pingentes delicados e colares de presença, em ouro 18K e diamantes.',
     image: img(PHOTOS.necklaces[0], 900),
@@ -121,7 +121,7 @@ export const CATEGORIES = [
   {
     slug: 'pulseiras',
     name: 'Pulseiras',
-    group: 'joias',
+    group: 'jewelry',
     description:
       'Riviera, elos e braceletes para usar sozinhos ou em composição.',
     image: img(PHOTOS.bracelets[2], 900),
@@ -130,7 +130,7 @@ export const CATEGORIES = [
   {
     slug: 'brincos',
     name: 'Brincos e argolas',
-    group: 'joias',
+    group: 'jewelry',
     description:
       'Pontos de luz, argolas e brincos de festa com lapidação precisa.',
     image: img(PHOTOS.earrings[0], 900),
@@ -139,7 +139,7 @@ export const CATEGORIES = [
   {
     slug: 'aneis',
     name: 'Anéis',
-    group: 'joias',
+    group: 'jewelry',
     description: 'Anéis de pedra, aparadores e peças de coquetel.',
     image: img(PHOTOS.rings[10], 900),
     bannerImage: img(PHOTOS.lifestyle[0], 2000),
@@ -186,7 +186,7 @@ type SeedProduct = {
   style?: string;
   shapes?: string[];
   basePrice: number;
-  priceMode?: 'exibir' | 'sob_consulta';
+  priceMode?: 'display' | 'on-request';
   sellOnline?: boolean;
   featured?: boolean;
   isNew?: boolean;
@@ -205,8 +205,8 @@ export const PRODUCTS: SeedProduct[] = [
     subtitle: 'Anel de noivado oval com basket cravejado, 0,40 ct TW',
     category: 'aneis-de-noivado',
     collection: 'constelacao',
-    style: 'solitario',
-    shapes: ['oval', 'redondo', 'esmeralda'],
+    style: 'solitaire',
+    shapes: ['oval', 'round', 'emerald'],
     basePrice: 1289000,
     featured: true,
     isNew: true,
@@ -223,7 +223,7 @@ export const PRODUCTS: SeedProduct[] = [
     category: 'aneis-de-noivado',
     collection: 'constelacao',
     style: 'pave',
-    shapes: ['redondo', 'oval', 'princesa'],
+    shapes: ['round', 'oval', 'princess'],
     basePrice: 1149000,
     isNew: true,
     photos: [PHOTOS.rings[2], PHOTOS.rings[4]],
@@ -239,7 +239,7 @@ export const PRODUCTS: SeedProduct[] = [
     category: 'aneis-de-noivado',
     collection: 'heranca',
     style: 'halo',
-    shapes: ['redondo', 'gota', 'oval'],
+    shapes: ['round', 'pear', 'oval'],
     basePrice: 1690000,
     featured: true,
     photos: [PHOTOS.rings[3], PHOTOS.rings[5]],
@@ -253,10 +253,10 @@ export const PRODUCTS: SeedProduct[] = [
     subtitle: 'Anel três pedras com laterais em gota, 0,70 ct TW',
     category: 'aneis-de-noivado',
     collection: 'heranca',
-    style: 'tres-pedras',
-    shapes: ['esmeralda', 'oval', 'redondo'],
+    style: 'three-stone',
+    shapes: ['emerald', 'oval', 'round'],
     basePrice: 2180000,
-    priceMode: 'sob_consulta',
+    priceMode: 'on-request',
     isNew: true,
     photos: [PHOTOS.rings[6], PHOTOS.rings[7]],
     description: ringCopy(
@@ -269,7 +269,7 @@ export const PRODUCTS: SeedProduct[] = [
     subtitle: 'Solitário em ouro rosé com garras orgânicas',
     category: 'aneis-de-noivado',
     collection: 'rubra',
-    style: 'solitario',
+    style: 'solitaire',
     shapes: ['oval', 'marquise'],
     basePrice: 980000,
     isNew: true,
@@ -285,7 +285,7 @@ export const PRODUCTS: SeedProduct[] = [
     category: 'aneis-de-noivado',
     collection: 'rubra',
     style: 'vintage',
-    shapes: ['marquise', 'gota'],
+    shapes: ['marquise', 'pear'],
     basePrice: 1320000,
     photos: [PHOTOS.rings[8], PHOTOS.rings[9]],
     description: ringCopy(
@@ -299,9 +299,9 @@ export const PRODUCTS: SeedProduct[] = [
     category: 'aneis-de-noivado',
     collection: 'atelier',
     style: 'halo',
-    shapes: ['princesa', 'esmeralda'],
+    shapes: ['princess', 'emerald'],
     basePrice: 2840000,
-    priceMode: 'sob_consulta',
+    priceMode: 'on-request',
     featured: true,
     photos: [PHOTOS.rings[4], PHOTOS.rings[0]],
     description: ringCopy(
@@ -314,8 +314,8 @@ export const PRODUCTS: SeedProduct[] = [
     subtitle: 'Anel gota com aro fino, 0,20 ct TW',
     category: 'aneis-de-noivado',
     collection: 'atelier',
-    style: 'classico',
-    shapes: ['gota'],
+    style: 'classic',
+    shapes: ['pear'],
     basePrice: 890000,
     photos: [PHOTOS.rings[7], PHOTOS.rings[2]],
     description: ringCopy(
@@ -343,7 +343,7 @@ export const PRODUCTS: SeedProduct[] = [
     subtitle: 'Aliança com milgrain e acabamento polido',
     category: 'aliancas',
     collection: 'heranca',
-    style: 'classico',
+    style: 'classic',
     basePrice: 359000,
     sellOnline: true,
     photos: [PHOTOS.bands[0], PHOTOS.bands[5]],
@@ -356,7 +356,7 @@ export const PRODUCTS: SeedProduct[] = [
     name: 'Aliança Lisa Clássica',
     subtitle: 'Aliança lisa em perfil abaulado',
     category: 'aliancas',
-    style: 'classico',
+    style: 'classic',
     basePrice: 289000,
     sellOnline: true,
     featured: true,
@@ -386,7 +386,7 @@ export const PRODUCTS: SeedProduct[] = [
     category: 'aneis-eternidade',
     collection: 'constelacao',
     style: 'pave',
-    shapes: ['redondo'],
+    shapes: ['round'],
     basePrice: 1590000,
     featured: true,
     photos: [PHOTOS.rings[5], PHOTOS.rings[3]],
@@ -399,10 +399,10 @@ export const PRODUCTS: SeedProduct[] = [
     subtitle: 'Diamantes ovais em posição leste-oeste, 1,40 ct TW',
     category: 'aneis-eternidade',
     collection: 'atelier',
-    style: 'classico',
+    style: 'classic',
     shapes: ['oval'],
     basePrice: 2390000,
-    priceMode: 'sob_consulta',
+    priceMode: 'on-request',
     isNew: true,
     photos: [PHOTOS.rings[9], PHOTOS.rings[6]],
     description:
@@ -414,8 +414,8 @@ export const PRODUCTS: SeedProduct[] = [
     subtitle: 'Lapidação esmeralda em cravação de canal, 0,80 ct TW',
     category: 'aneis-eternidade',
     collection: 'heranca',
-    style: 'classico',
-    shapes: ['esmeralda'],
+    style: 'classic',
+    shapes: ['emerald'],
     basePrice: 1840000,
     photos: [PHOTOS.rings[3], PHOTOS.rings[9]],
     description:
@@ -427,7 +427,7 @@ export const PRODUCTS: SeedProduct[] = [
     subtitle: 'Anel masculino escovado com friso polido',
     category: 'aliancas-masculinas',
     collection: 'atelier',
-    style: 'classico',
+    style: 'classic',
     basePrice: 459000,
     sellOnline: true,
     photos: [PHOTOS.bands[7], PHOTOS.bands[4]],
@@ -440,7 +440,7 @@ export const PRODUCTS: SeedProduct[] = [
     subtitle: 'Aliança masculina com diamante embutido',
     category: 'aliancas-masculinas',
     collection: 'heranca',
-    style: 'classico',
+    style: 'classic',
     basePrice: 529000,
     sellOnline: true,
     isNew: true,
@@ -482,7 +482,7 @@ export const PRODUCTS: SeedProduct[] = [
     category: 'pulseiras',
     collection: 'heranca',
     basePrice: 2490000,
-    priceMode: 'sob_consulta',
+    priceMode: 'on-request',
     featured: true,
     photos: [PHOTOS.bracelets[2], PHOTOS.bracelets[1]],
     description:
@@ -697,13 +697,13 @@ export const HOME_SECTIONS = [
     key: 'novidades',
     type: 'productCarousel',
     title: 'Novidades',
-    data: { title: 'Recém-saídos do ateliê', source: 'novidades', limit: 8 },
+    data: { title: 'Recém-saídos do ateliê', source: 'newest', limit: 8 },
   },
   {
     key: 'noivas',
     type: 'categoryGrid',
     title: 'Categorias de noivas',
-    data: { title: 'Noivas', group: 'noivas' },
+    data: { title: 'Noivas', group: 'bridal' },
   },
   {
     key: 'personalize',
@@ -722,7 +722,7 @@ export const HOME_SECTIONS = [
     key: 'joias',
     type: 'categoryGrid',
     title: 'Categorias de joias',
-    data: { title: 'Joias', group: 'joias' },
+    data: { title: 'Joias', group: 'jewelry' },
   },
   {
     key: 'padrao',

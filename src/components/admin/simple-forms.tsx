@@ -2,6 +2,7 @@
 
 import { useActionState } from 'react';
 
+import { CategoryGroup, PublishStatus } from '@/lib/catalog';
 import { initialFormState } from '@/lib/validators/forms';
 import { saveCategory, saveCollection } from '@/server/actions/admin/catalog';
 import { savePage, saveStore } from '@/server/actions/admin/content';
@@ -22,7 +23,7 @@ type Category = {
   id?: number;
   name: string;
   slug: string;
-  group: 'noivas' | 'joias';
+  group: CategoryGroup;
   description: string | null;
   image: string | null;
   bannerImage: string | null;
@@ -102,8 +103,8 @@ export function CategoryForm({ category }: { category: Category }) {
               <AdminSelect
                 name='group'
                 defaultValue={val('group', category.group)}>
-                <option value='noivas'>Noivas</option>
-                <option value='joias'>Joias</option>
+                <option value={CategoryGroup.Bridal}>Noivas</option>
+                <option value={CategoryGroup.Jewelry}>Joias</option>
               </AdminSelect>
             </AdminField>
             <AdminField
@@ -213,7 +214,7 @@ type Page = {
   excerpt: string | null;
   content: string;
   coverImage: string | null;
-  status: 'rascunho' | 'publicado';
+  status: PublishStatus;
   showInFooter: boolean;
   seoTitle: string | null;
   seoDescription: string | null;
@@ -273,8 +274,8 @@ export function PageForm({ page }: { page: Page }) {
               <AdminSelect
                 name='status'
                 defaultValue={val('status', page.status)}>
-                <option value='publicado'>Publicada</option>
-                <option value='rascunho'>Rascunho</option>
+                <option value={PublishStatus.Published}>Publicada</option>
+                <option value={PublishStatus.Draft}>Rascunho</option>
               </AdminSelect>
             </AdminField>
             <AdminCheckbox

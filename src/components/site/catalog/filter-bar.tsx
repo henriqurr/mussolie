@@ -4,6 +4,7 @@ import { Check, ChevronDown, X } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
+import { format, messages } from '@/i18n';
 import { cn } from '@/lib/utils';
 
 import { ShapeIcon } from '../shape-icon';
@@ -66,7 +67,9 @@ export function FilterBar({
     <div className='border-y border-line'>
       <div className='flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3'>
         <div className='flex flex-wrap items-center gap-x-1 gap-y-1'>
-          <span className='mr-2 text-xs text-fg-muted'>Filtrar por</span>
+          <span className='mr-2 text-xs text-fg-muted'>
+            {messages.catalog.filterBy}
+          </span>
           {groups
             .filter((g) => g.options.length > 0)
             .map((group) => (
@@ -125,9 +128,12 @@ export function FilterBar({
         </div>
         <div className='flex items-center gap-4'>
           <span className='text-xs text-fg-muted'>
-            {total} {total === 1 ? 'peça' : 'peças'}
+            {total}{' '}
+            {total === 1 ? messages.catalog.piece : messages.catalog.pieces}
           </span>
-          <Dropdown label={`Ordenar: ${sortLabel}`} align='right'>
+          <Dropdown
+            label={format(messages.catalog.sort, { label: sortLabel ?? '' })}
+            align='right'>
             <ul className='min-w-48 p-2'>
               {sortOptions.map((option, index) => (
                 <li key={option.value}>
@@ -164,7 +170,7 @@ export function FilterBar({
               <X
                 className='size-3'
                 strokeWidth={1.5}
-                aria-label='Remover filtro'
+                aria-label={messages.catalog.removeFilter}
               />
             </Link>
           ))}
@@ -174,7 +180,7 @@ export function FilterBar({
             }
             scroll={false}
             className='text-xs underline underline-offset-4'>
-            Limpar filtros
+            {messages.catalog.clearFilters}
           </Link>
         </div>
       ) : null}

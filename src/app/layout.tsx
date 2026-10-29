@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import { Jost, Marcellus } from 'next/font/google';
+
+import { messages } from '@/i18n';
+
 import './globals.css';
 
 const marcellus = Marcellus({
@@ -20,15 +23,14 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Mussoi | Joalheria autoral, anéis de noivado e alianças',
-    template: '%s | Mussoi',
+    default: messages.meta.title,
+    template: messages.meta.titleTemplate,
   },
-  description:
-    'Anéis de noivado, alianças e joias em ouro 18K e diamantes, desenhados e feitos à mão no ateliê Mussoi.',
+  description: messages.meta.description,
   openGraph: {
     type: 'website',
     locale: 'pt_BR',
-    siteName: 'Mussoi',
+    siteName: messages.meta.siteName,
   },
 };
 

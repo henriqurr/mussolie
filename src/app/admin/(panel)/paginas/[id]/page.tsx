@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { ConfirmActionButton } from '@/components/admin/form-controls';
 import { PageForm } from '@/components/admin/simple-forms';
 import { AdminLinkButton, AdminPageHeader } from '@/components/admin/ui';
+import { PublishStatus } from '@/lib/catalog';
 import { deletePage } from '@/server/actions/admin/content';
 import { requireAdminPage } from '@/server/auth-guard';
 import { adminGetPage } from '@/server/queries/admin';
@@ -27,7 +28,7 @@ export default async function EditPagePage({
         back={{ href: '/admin/paginas', label: 'Páginas' }}
         actions={
           <>
-            {page.status === 'publicado' ? (
+            {page.status === PublishStatus.Published ? (
               <AdminLinkButton
                 href={`/p/${page.slug}`}
                 target='_blank'

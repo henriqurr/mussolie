@@ -3,6 +3,7 @@ import { asc, eq, sql } from 'drizzle-orm';
 import { cookies } from 'next/headers';
 
 import { subtotalCents } from '@/lib/cart-math';
+import { PriceMode, PublishStatus } from '@/lib/catalog';
 import { db } from '@/server/db/client';
 import { cartItems, carts, productVariants } from '@/server/db/schema';
 
@@ -83,9 +84,9 @@ export async function getCart() {
   const lines = items
     .filter(
       (item) =>
-        item.variant.product.status === 'publicado' &&
+        item.variant.product.status === PublishStatus.Published &&
         item.variant.product.sellOnline &&
-        item.variant.product.priceMode === 'exibir'
+        item.variant.product.priceMode === PriceMode.Display
     )
     .map((item) => ({
       id: item.id,

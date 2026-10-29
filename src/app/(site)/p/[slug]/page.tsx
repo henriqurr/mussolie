@@ -6,6 +6,7 @@ import { Suspense } from 'react';
 import { SparkleDivider } from '@/components/brand/sparkle';
 import { ButtonLink } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
+import { messages } from '@/i18n';
 import { getPage, listPublishedPages } from '@/server/queries/content';
 
 export async function generateStaticParams() {
@@ -71,7 +72,7 @@ async function ContentPageBody({
           dangerouslySetInnerHTML={{ __html: page.content }}
         />
         <ButtonLink href='/agendamento' variant='outline' className='mt-14'>
-          Agendar uma visita
+          {messages.product.bookVisit}
         </ButtonLink>
       </Container>
     </article>

@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { useActionState, useState } from 'react';
 
 import { Button, ButtonLink } from '@/components/ui/button';
-import { METALS, shapeLabel } from '@/lib/catalog';
+import { format, messages } from '@/i18n';
+import { metalOptions, PriceMode, shapeLabel } from '@/lib/catalog';
 import { formatPrice } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import { initialFormState } from '@/lib/validators/forms';
@@ -37,7 +38,7 @@ export function ProductConfigurator({
   name: string;
   variants: Variant[];
   shapes: string[];
-  priceMode: 'exibir' | 'sob_consulta';
+  priceMode: PriceMode;
   sellOnline: boolean;
   /** Engagement settings: price covers the setting only, center stone chosen in store. */
   isSetting: boolean;
@@ -49,7 +50,7 @@ export function ProductConfigurator({
   const [shape, setShape] = useState(shapes[0]);
   const [state, action, pending] = useActionState(addToCart, initialFormState);
 
-  const metals = METALS.filter((m) =>
+  const metals = metalOptions().filter((m) =>
     variants.some((v) => v.metal === m.value)
   );
   const widths = [
@@ -67,20 +68,33 @@ export function ProductConfigurator({
     variants.find((v) => v.metal === metal) ??
     initial;
 
-  const showPrice = priceMode === 'exibir' && selected;
+  const showPrice = priceMode === PriceMode.Display && selected;
   const canBuy =
-    sellOnline && priceMode === 'exibir' && selected && selected.stock > 0;
-  const metalLabel = METALS.find((m) => m.value === metal)?.label;
+    sellOnline &&
+    priceMode === PriceMode.Display &&
+    selected &&
+    selected.stock > 0;
+  const selectedMetalLabel = metals.find((m) => m.value === metal)?.label;
 
   const appointmentHref = `/agendamento?produto=${slug}`;
   const whatsappText = encodeURIComponent(
-    `Olá! Tenho interesse em ${name}${metalLabel ? ` em ${metalLabel}` : ''}${shape ? `, pedra ${shapeLabel(shape)}` : ''}.`
+    format(messages.product.whatsappText, {
+      name,
+      metal: selectedMetalLabel
+        ? format(messages.product.whatsappMetal, { metal: selectedMetalLabel })
+        : '',
+      shape: shape
+        ? format(messages.product.whatsappShape, { shape: shapeLabel(shape) })
+        : '',
+    })
   );
 
   return (
     <div className='flex flex-col gap-7'>
       <p className='text-xl'>
-        {showPrice ? formatPrice(selected.priceCents) : 'Preço sob consulta'}
+        {showPrice
+          ? formatPrice(selected.priceCents)
+          : messages.catalog.priceOnRequest}
         {showPrice && isSetting && (
           <span className='ml-1 align-top text-xs text-fg-muted'>*</span>
         )}
@@ -89,7 +103,7 @@ export function ProductConfigurator({
       {shapes.length && (
         <fieldset>
           <legend className='mb-3 text-xs text-fg-muted'>
-            Formato da pedra central:{' '}
+            {messages.product.stoneShape}{' '}
             <span className='text-fg'>{shapeLabel(shape)}</span>
           </legend>
           <div className='flex flex-wrap gap-2'>
@@ -112,8 +126,7 @@ export function ProductConfigurator({
           </div>
           {isSetting && (
             <p className='mt-2 text-xs text-fg-muted'>
-              Pedra central não inclusa. O aro pode ser feito para qualquer
-              formato.
+              {messages.product.stoneNotIncluded}
             </p>
           )}
         </fieldset>
@@ -121,9 +134,9 @@ export function ProductConfigurator({
 
       <fieldset>
         <legend className='mb-3 text-xs text-fg-muted'>
-          Metal:{' '}
+          {messages.product.metal}{' '}
           <span className='text-fg'>
-            {metalLabel} {selected?.karat}
+            {selectedMetalLabel} {selected?.karat}
           </span>
         </legend>
         <div className='flex gap-3'>
@@ -161,7 +174,9 @@ export function ProductConfigurator({
 
       {widths.length > 1 && (
         <fieldset>
-          <legend className='mb-3 text-xs text-fg-muted'>Largura</legend>
+          <legend className='mb-3 text-xs text-fg-muted'>
+            {messages.product.width}
+          </legend>
           <div className='flex flex-wrap gap-2'>
             {widths.map((w) => (
               <button
@@ -192,7 +207,7 @@ export function ProductConfigurator({
               size='lg'
               disabled={pending}
               className='w-full'>
-              {pending ? 'Adicionando…' : 'Adicionar à sacola'}
+              {pending ? messages.product.adding : messages.product.addToCart}
             </Button>
             {state.status !== 'idle' ? (
               <p
@@ -206,7 +221,7 @@ export function ProductConfigurator({
                   <Link
                     href='/sacola'
                     className='text-fg underline underline-offset-4'>
-                    Ver sacola
+                    {messages.product.viewCart}
                   </Link>
                 ) : null}
               </p>
@@ -218,7 +233,7 @@ export function ProductConfigurator({
           variant={canBuy ? 'outline' : 'dark'}
           size='lg'
           className='w-full'>
-          Agendar visita privada
+          {messages.product.bookPrivateVisit}
         </ButtonLink>
         {whatsapp && (
           <a
@@ -227,15 +242,14 @@ export function ProductConfigurator({
             rel='noreferrer'
             className='inline-flex items-center justify-center gap-2 py-2 text-sm text-fg-muted hover:text-fg'>
             <WhatsappIcon className='size-4' />
-            Tirar dúvidas pelo WhatsApp
+            {messages.product.whatsapp}
           </a>
         )}
       </div>
 
       {showPrice && isSetting && (
         <p className='text-xs text-fg-muted'>
-          * Preço do aro. A pedra central é escolhida com um especialista
-          durante a visita.
+          {messages.product.settingPriceNote}
         </p>
       )}
     </div>

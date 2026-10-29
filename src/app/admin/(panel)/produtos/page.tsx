@@ -14,6 +14,7 @@ import {
   Th,
   adminButton,
 } from '@/components/admin/ui';
+import { PriceMode, PublishStatus } from '@/lib/catalog';
 import { formatPrice } from '@/lib/format';
 import { requireAdminPage } from '@/server/auth-guard';
 import { adminListProducts, adminProductOptions } from '@/server/queries/admin';
@@ -74,8 +75,8 @@ export default async function AdminProductsPage({
           className='max-w-40'
           aria-label='Status'>
           <option value=''>Todos</option>
-          <option value='publicado'>Publicados</option>
-          <option value='rascunho'>Rascunhos</option>
+          <option value={PublishStatus.Published}>Publicados</option>
+          <option value={PublishStatus.Draft}>Rascunhos</option>
         </AdminSelect>
         <button type='submit' className={adminButton('secondary')}>
           Filtrar
@@ -121,7 +122,7 @@ export default async function AdminProductsPage({
                   </Td>
                   <Td>{p.category.name}</Td>
                   <Td>
-                    {p.priceMode === 'sob_consulta' ? (
+                    {p.priceMode === PriceMode.OnRequest ? (
                       <span className='text-fg-muted'>Sob consulta</span>
                     ) : prices.length ? (
                       formatPrice(Math.min(...prices))
@@ -138,8 +139,14 @@ export default async function AdminProductsPage({
                   </Td>
                   <Td>
                     <StatusBadge
-                      tone={p.status === 'publicado' ? 'success' : 'neutral'}>
-                      {p.status === 'publicado' ? 'Publicado' : 'Rascunho'}
+                      tone={
+                        p.status === PublishStatus.Published
+                          ? 'success'
+                          : 'neutral'
+                      }>
+                      {p.status === PublishStatus.Published
+                        ? 'Publicado'
+                        : 'Rascunho'}
                     </StatusBadge>
                   </Td>
                 </tr>

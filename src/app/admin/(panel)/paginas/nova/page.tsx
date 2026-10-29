@@ -1,5 +1,6 @@
 import { PageForm } from '@/components/admin/simple-forms';
 import { AdminPageHeader } from '@/components/admin/ui';
+import { PublishStatus } from '@/lib/catalog';
 import { requireAdminPage } from '@/server/auth-guard';
 
 // Admin pages read the session on every request; they are never prerendered.
@@ -22,7 +23,7 @@ export default async function NewPagePage() {
           excerpt: null,
           content: '',
           coverImage: null,
-          status: 'rascunho',
+          status: PublishStatus.Draft,
           showInFooter: false,
           seoTitle: null,
           seoDescription: null,

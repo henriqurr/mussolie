@@ -1,5 +1,6 @@
 import { CategoryForm } from '@/components/admin/simple-forms';
 import { AdminPageHeader } from '@/components/admin/ui';
+import { CategoryGroup } from '@/lib/catalog';
 import { requireAdminPage } from '@/server/auth-guard';
 
 // Admin pages read the session on every request; they are never prerendered.
@@ -19,7 +20,7 @@ export default async function NewCategoryPage() {
         category={{
           name: '',
           slug: '',
-          group: 'joias',
+          group: CategoryGroup.Jewelry,
           description: null,
           image: null,
           bannerImage: null,

@@ -3,6 +3,7 @@
 import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react';
 import { useActionState, useState } from 'react';
 
+import { CategoryGroup, SortOption } from '@/lib/catalog';
 import { initialFormState } from '@/lib/validators/forms';
 import type { HomeSectionType } from '@/lib/validators/home';
 import { saveHomeSection } from '@/server/actions/admin/content';
@@ -102,8 +103,12 @@ export function HomeSectionEditor({
                   value={text('source')}
                   onChange={(e) => set('source', e.target.value)}
                   className={adminInput}>
-                  <option value='novidades'>Marcados como novidade</option>
-                  <option value='destaques'>Marcados como destaque</option>
+                  <option value={SortOption.Newest}>
+                    Marcados como novidade
+                  </option>
+                  <option value={SortOption.Featured}>
+                    Marcados como destaque
+                  </option>
                 </select>
               </Labeled>
               <Labeled label='Quantidade'>
@@ -137,8 +142,8 @@ export function HomeSectionEditor({
                   value={text('group')}
                   onChange={(e) => set('group', e.target.value)}
                   className={adminInput}>
-                  <option value='noivas'>Noivas</option>
-                  <option value='joias'>Joias</option>
+                  <option value={CategoryGroup.Bridal}>Noivas</option>
+                  <option value={CategoryGroup.Jewelry}>Joias</option>
                 </select>
               </Labeled>
             </div>

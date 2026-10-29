@@ -6,6 +6,7 @@ import { redirect } from 'next/navigation';
 import { after } from 'next/server';
 import { z } from 'zod';
 
+import { format, messages } from '@/i18n';
 import { shippingCents } from '@/lib/cart-math';
 import { metalLabel } from '@/lib/catalog';
 import { formatPrice } from '@/lib/format';
@@ -21,6 +22,7 @@ import { db } from '@/server/db/client';
 import {
   cartItems,
   orderItems,
+  OrderStatus,
   orders,
   payments,
   productVariants,
@@ -29,6 +31,7 @@ import { getSettings } from '@/server/queries/content';
 import { TAGS } from '@/server/queries/tags';
 import { email } from '@/server/services/email';
 import { getPaymentProvider } from '@/server/services/payment';
+import { PaymentStatus } from '@/server/services/payment/types';
 
 export async function placeOrder(
   _prev: FormState,
@@ -51,22 +54,25 @@ export async function placeOrder(
     getSettings('payment'),
   ]);
   if (!cart.id || !cart.lines.length) {
-    return fail('Sua sacola está vazia.');
+    return fail(messages.checkout.emptyCart);
   }
   const outOfStock = cart.lines.find((line) => line.quantity > line.stock);
   if (outOfStock) {
     return fail(
-      `${outOfStock.product.name} tem apenas ${outOfStock.stock} unidade(s) disponível(is). Ajuste a sacola.`
+      format(messages.checkout.stock, {
+        name: outOfStock.product.name,
+        stock: outOfStock.stock,
+      })
     );
   }
   if (input.paymentMethod === 'pix' && !paymentConfig.pixEnabled) {
-    return fail('Pix está indisponível no momento.');
+    return fail(messages.checkout.pixUnavailable);
   }
   if (input.paymentMethod === 'cartao' && !paymentConfig.cardEnabled) {
-    return fail('Cartão está indisponível no momento.');
+    return fail(messages.checkout.cardUnavailable);
   }
   if (input.shippingMethod === 'retirada' && !shippingConfig.storePickup) {
-    return fail('Retirada no ateliê está indisponível.');
+    return fail(messages.checkout.pickupUnavailable);
   }
 
   const shipping = shippingCents(
@@ -148,18 +154,18 @@ export async function placeOrder(
     payload: { ...result.details, pix: result.pix },
   });
 
-  if (result.status === 'recusado') {
+  if (result.status === PaymentStatus.Declined) {
     await db
       .update(orders)
-      .set({ status: 'recusado' })
+      .set({ status: OrderStatus.Declined })
       .where(eq(orders.id, order.id));
-    return fail(result.message ?? 'Pagamento recusado.');
+    return fail(result.message ?? messages.checkout.paymentDeclined);
   }
 
-  if (result.status === 'aprovado') {
+  if (result.status === PaymentStatus.Approved) {
     await db
       .update(orders)
-      .set({ status: 'pago' })
+      .set({ status: OrderStatus.Paid })
       .where(eq(orders.id, order.id));
     await decrementStock(cart.lines);
   }
@@ -168,8 +174,14 @@ export async function placeOrder(
   after(() =>
     email.send({
       to: input.email,
-      subject: `Pedido #${order.number} recebido`,
-      text: `Olá, ${input.name}. Recebemos seu pedido #${order.number} no valor de ${formatPrice(total)}.`,
+      subject: format(messages.checkout.orderEmailSubject, {
+        number: order.number,
+      }),
+      text: format(messages.checkout.orderEmailBody, {
+        name: input.name,
+        number: order.number,
+        total: formatPrice(total),
+      }),
     })
   );
 
@@ -202,15 +214,15 @@ export async function simulatePixPayment(formData: FormData) {
     where: eq(orders.id, orderId.data),
     with: { items: true },
   });
-  if (!order || order.status !== 'pendente') return;
+  if (!order || order.status !== OrderStatus.Pending) return;
 
   await db
     .update(orders)
-    .set({ status: 'pago' })
+    .set({ status: OrderStatus.Paid })
     .where(eq(orders.id, order.id));
   await db
     .update(payments)
-    .set({ status: 'aprovado' })
+    .set({ status: PaymentStatus.Approved })
     .where(eq(payments.orderId, order.id));
   await decrementStock(
     order.items.flatMap((i) =>

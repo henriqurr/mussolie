@@ -4,6 +4,8 @@ import { and, eq, sql } from 'drizzle-orm';
 import { refresh } from 'next/cache';
 import { z } from 'zod';
 
+import { messages } from '@/i18n';
+import { PriceMode, PublishStatus } from '@/lib/catalog';
 import type { FormState } from '@/lib/validators/forms';
 import { ensureCartId, getCartId, getVariantForCart } from '@/server/cart';
 import { db } from '@/server/db/client';
@@ -25,25 +27,24 @@ export async function addToCart(
     quantity: formData.get('quantity') ?? 1,
   });
   if (!parsed.success)
-    return { status: 'error', message: 'Escolha as opções da peça.' };
+    return { status: 'error', message: messages.product.chooseOptions };
 
   const variant = await getVariantForCart(parsed.data.variantId);
   if (
     !variant ||
-    variant.product.status !== 'publicado' ||
+    variant.product.status !== PublishStatus.Published ||
     !variant.product.sellOnline ||
-    variant.product.priceMode !== 'exibir'
+    variant.product.priceMode !== PriceMode.Display
   ) {
     return {
       status: 'error',
-      message: 'Esta peça não está disponível para compra on-line.',
+      message: messages.product.unavailable,
     };
   }
   if (variant.stock < 1) {
     return {
       status: 'error',
-      message:
-        'Esta combinação está sob encomenda. Agende uma visita para encomendar.',
+      message: messages.product.madeToOrder,
     };
   }
 
@@ -59,7 +60,7 @@ export async function addToCart(
     });
 
   refresh();
-  return { status: 'success', message: 'Adicionada à sacola.' };
+  return { status: 'success', message: messages.product.added };
 }
 
 const updateSchema = z.object({

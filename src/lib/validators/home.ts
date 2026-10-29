@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { CategoryGroup, SortOption } from '@/lib/catalog';
+
 const link = z.string().trim().min(1, 'Informe o link');
 const image = z.string().trim().min(1, 'Escolha uma imagem');
 
@@ -21,13 +23,15 @@ export const heroSchema = z.object({
 
 export const productCarouselSchema = z.object({
   title: z.string().trim().min(1),
-  source: z.enum(['novidades', 'destaques']).default('novidades'),
+  source: z
+    .enum([SortOption.Newest, SortOption.Featured])
+    .default(SortOption.Newest),
   limit: z.coerce.number().int().min(4).max(16).default(8),
 });
 
 export const categoryGridSchema = z.object({
   title: z.string().trim().min(1),
-  group: z.enum(['noivas', 'joias']),
+  group: z.enum([CategoryGroup.Bridal, CategoryGroup.Jewelry]),
 });
 
 export const featureBannerSchema = z.object({

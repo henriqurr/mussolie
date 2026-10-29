@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { CategoryGroup, Metal, PriceMode, PublishStatus } from '@/lib/catalog';
+
 const slug = z
   .string()
   .trim()
@@ -34,7 +36,12 @@ const json = <T extends z.ZodType>(schema: T) =>
 export const variantInputSchema = z.object({
   id: z.number().int().optional(),
   sku: z.string().trim().min(1, 'Informe o SKU da variação'),
-  metal: z.enum(['ouro-amarelo', 'ouro-branco', 'ouro-rose', 'platina']),
+  metal: z.enum([
+    Metal.YellowGold,
+    Metal.WhiteGold,
+    Metal.RoseGold,
+    Metal.Platinum,
+  ]),
   karat: z.string().trim().min(1),
   width: z
     .string()
@@ -62,11 +69,11 @@ export const productSchema = z.object({
   ),
   style: optionalText,
   shapes: z.array(z.string()).default([]),
-  priceMode: z.enum(['exibir', 'sob_consulta']),
+  priceMode: z.enum([PriceMode.Display, PriceMode.OnRequest]),
   sellOnline: checkbox,
   featured: checkbox,
   isNew: checkbox,
-  status: z.enum(['rascunho', 'publicado']),
+  status: z.enum([PublishStatus.Draft, PublishStatus.Published]),
   seoTitle: optionalText,
   seoDescription: optionalText,
   images: json(
@@ -84,7 +91,7 @@ export const categorySchema = z.object({
   id: z.coerce.number().int().optional(),
   name: z.string().trim().min(2, 'Informe o nome'),
   slug: slug.optional().or(z.literal('')),
-  group: z.enum(['noivas', 'joias']),
+  group: z.enum([CategoryGroup.Bridal, CategoryGroup.Jewelry]),
   description: optionalText,
   image: optionalText,
   bannerImage: optionalText,
@@ -110,7 +117,7 @@ export const pageSchema = z.object({
   excerpt: optionalText,
   content: z.string().default(''),
   coverImage: optionalText,
-  status: z.enum(['rascunho', 'publicado']),
+  status: z.enum([PublishStatus.Draft, PublishStatus.Published]),
   showInFooter: checkbox,
   seoTitle: optionalText,
   seoDescription: optionalText,

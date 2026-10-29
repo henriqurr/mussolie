@@ -1,12 +1,16 @@
 import Link from 'next/link';
 
 import { ButtonLink } from '@/components/ui/button';
+import { messages } from '@/i18n';
 import {
-  METALS,
-  SHAPES,
-  SORT_OPTIONS,
-  STYLES,
-  type SortOption,
+  metalOptions,
+  parseMetal,
+  parseShape,
+  parseSort,
+  parseStyle,
+  shapeOptions,
+  sortOptions,
+  styleOptions,
 } from '@/lib/catalog';
 import { getFacets, listProducts } from '@/server/queries/catalog';
 
@@ -19,15 +23,12 @@ const first = (value: string | string[] | undefined) =>
   (Array.isArray(value) ? value[0] : value) || undefined;
 
 export function readFilterParams(searchParams: SearchParams) {
-  const ordem = first(searchParams.ordem);
   return {
-    estilo: first(searchParams.estilo),
-    formato: first(searchParams.formato),
-    metal: first(searchParams.metal),
+    estilo: parseStyle(first(searchParams.estilo)),
+    formato: parseShape(first(searchParams.formato)),
+    metal: parseMetal(first(searchParams.metal)),
     colecao: first(searchParams.colecao),
-    ordem: SORT_OPTIONS.some((o) => o.value === ordem)
-      ? (ordem as SortOption)
-      : undefined,
+    ordem: parseSort(first(searchParams.ordem)),
   };
 }
 
@@ -61,19 +62,14 @@ export async function ProductListing({
   const groups: FilterGroup[] = [
     {
       param: 'estilo',
-      label: 'Estilo',
-      options: STYLES.filter((s) => facets.styles.includes(s.value)).map(
-        ({ value, label }) => ({
-          value,
-          label,
-        })
-      ),
+      label: messages.catalog.style,
+      options: styleOptions().filter((s) => facets.styles.includes(s.value)),
     },
     ...(showCollectionFilter
       ? [
           {
             param: 'colecao',
-            label: 'Coleção',
+            label: messages.catalog.collection,
             options: facets.collections.map((c) => ({
               value: c.slug,
               label: c.name,
@@ -83,26 +79,15 @@ export async function ProductListing({
       : []),
     {
       param: 'formato',
-      label: 'Formato',
+      label: messages.catalog.shape,
       kind: 'shape' as const,
-      options: SHAPES.filter((s) => facets.shapes.includes(s.value)).map(
-        ({ value, label }) => ({
-          value,
-          label,
-        })
-      ),
+      options: shapeOptions().filter((s) => facets.shapes.includes(s.value)),
     },
     {
       param: 'metal',
-      label: 'Metal',
+      label: messages.catalog.metal,
       kind: 'metal' as const,
-      options: METALS.filter((m) => facets.metals.includes(m.value)).map(
-        ({ value, label, swatch }) => ({
-          value,
-          label,
-          swatch,
-        })
-      ),
+      options: metalOptions().filter((m) => facets.metals.includes(m.value)),
     },
   ];
 
@@ -111,7 +96,7 @@ export async function ProductListing({
       <FilterBar
         basePath={basePath}
         groups={groups}
-        sortOptions={SORT_OPTIONS.map(({ value, label }) => ({ value, label }))}
+        sortOptions={sortOptions()}
         current={current}
         total={products.length}
       />
@@ -128,11 +113,9 @@ export async function ProductListing({
         </ul>
       ) : (
         <div className='flex flex-col items-center gap-4 py-24 text-center'>
-          <p className='text-sm text-fg-muted'>
-            Nenhuma peça combina com esses filtros.
-          </p>
+          <p className='text-sm text-fg-muted'>{messages.catalog.empty}</p>
           <ButtonLink href={basePath} variant='outline' size='sm'>
-            Limpar filtros
+            {messages.catalog.clearFilters}
           </ButtonLink>
         </div>
       )}
@@ -142,7 +125,7 @@ export async function ProductListing({
 
 export function ListingSkeleton() {
   return (
-    <div aria-busy='true' aria-label='Carregando peças'>
+    <div aria-busy='true' aria-label={messages.catalog.loading}>
       <div className='h-14 border-y border-line' />
       <ul className='grid grid-cols-2 gap-3 py-8 sm:gap-5 lg:grid-cols-3'>
         {Array.from({ length: 6 }, (_, i) => (
@@ -166,7 +149,7 @@ export function Breadcrumbs({
 }) {
   return (
     <nav
-      aria-label='Trilha de navegação'
+      aria-label={messages.catalog.breadcrumbs}
       className='py-5 text-xs text-fg-muted'>
       <ol className='flex flex-wrap items-center gap-2'>
         {items.map((item, index) => (

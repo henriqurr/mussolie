@@ -1,15 +1,21 @@
 import { StatusPage } from '@/components/status-page';
+import { messages } from '@/i18n';
 
 export default function NotFound() {
   return (
     <StatusPage
-      title='Página não encontrada'
-      description='O endereço pode ter mudado ou a peça saiu do catálogo. Volte para a página inicial ou fale com um consultor.'
+      title={messages.errors.notFoundTitle}
+      description={messages.errors.notFoundText}
       actions={[
-        { kind: 'link', label: 'Ir para o início', href: '/', variant: 'dark' },
         {
           kind: 'link',
-          label: 'Falar com um consultor',
+          label: messages.errors.home,
+          href: '/',
+          variant: 'dark',
+        },
+        {
+          kind: 'link',
+          label: messages.errors.concierge,
           href: '/concierge',
           variant: 'outline',
         },

@@ -1,4 +1,11 @@
-import type { PaymentProvider, PaymentRequest, PaymentResult } from './types';
+import { messages } from '@/i18n';
+
+import {
+  PaymentStatus,
+  type PaymentProvider,
+  type PaymentRequest,
+  type PaymentResult,
+} from './types';
 
 /** Card numbers that the mock declines; any other valid-looking number is approved. */
 export const MOCK_DECLINED_CARDS = ['4000000000000002', '4000000000009995'];
@@ -17,7 +24,7 @@ export class MockPaymentProvider implements PaymentProvider {
     if (request.method === 'pix') {
       const expiresAt = new Date(Date.now() + 30 * 60 * 1000).toISOString();
       return {
-        status: 'pendente',
+        status: PaymentStatus.Pending,
         externalId,
         pix: {
           copyPaste: `00020126MOCK.PIX.MUSSOI${request.orderId.replace(/-/g, '').slice(0, 20).toUpperCase()}5204000053039865406${(request.amountCents / 100).toFixed(2)}6304ABCD`,
@@ -37,13 +44,12 @@ export class MockPaymentProvider implements PaymentProvider {
 
     if (!digits || MOCK_DECLINED_CARDS.includes(digits)) {
       return {
-        status: 'recusado',
+        status: PaymentStatus.Declined,
         externalId,
-        message:
-          'Pagamento recusado pelo emissor do cartão. Use outro cartão ou pague com Pix.',
+        message: messages.checkout.cardDeclined,
         details,
       };
     }
-    return { status: 'aprovado', externalId, details };
+    return { status: PaymentStatus.Approved, externalId, details };
   }
 }

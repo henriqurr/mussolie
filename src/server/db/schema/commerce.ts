@@ -37,13 +37,22 @@ export const cartItems = pgTable(
   (t) => [unique('cart_items_cart_variant').on(t.cartId, t.variantId)]
 );
 
+export enum OrderStatus {
+  Pending = 'pending',
+  Paid = 'paid',
+  Declined = 'declined',
+  Shipped = 'shipped',
+  Delivered = 'delivered',
+  Cancelled = 'cancelled',
+}
+
 export const orderStatusEnum = pgEnum('order_status', [
-  'pendente',
-  'pago',
-  'recusado',
-  'enviado',
-  'entregue',
-  'cancelado',
+  OrderStatus.Pending,
+  OrderStatus.Paid,
+  OrderStatus.Declined,
+  OrderStatus.Shipped,
+  OrderStatus.Delivered,
+  OrderStatus.Cancelled,
 ]);
 
 export type OrderAddress = {
@@ -59,7 +68,7 @@ export type OrderAddress = {
 export const orders = pgTable('orders', {
   id: uuid('id').primaryKey().defaultRandom(),
   number: serial('number').notNull(),
-  status: orderStatusEnum('status').notNull().default('pendente'),
+  status: orderStatusEnum('status').notNull().default(OrderStatus.Pending),
   customerName: text('customer_name').notNull(),
   customerEmail: text('customer_email').notNull(),
   customerPhone: text('customer_phone').notNull(),

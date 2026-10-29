@@ -2,7 +2,12 @@ import 'server-only';
 import { and, asc, eq, ilike, inArray, or, sql, type SQL } from 'drizzle-orm';
 import { cacheLife, cacheTag } from 'next/cache';
 
-import type { Metal, SortOption } from '@/lib/catalog';
+import {
+  CategoryGroup,
+  PublishStatus,
+  SortOption,
+  type Metal,
+} from '@/lib/catalog';
 import { db } from '@/server/db/client';
 import {
   categories,
@@ -47,8 +52,8 @@ export async function getMenu() {
   ]);
 
   return {
-    noivas: categoryRows.filter((c) => c.group === 'noivas'),
-    joias: categoryRows.filter((c) => c.group === 'joias'),
+    bridal: categoryRows.filter((c) => c.group === CategoryGroup.Bridal),
+    jewelry: categoryRows.filter((c) => c.group === CategoryGroup.Jewelry),
     collections: collectionRows,
   };
 }
@@ -77,7 +82,7 @@ export async function getCollectionBySlug(slug: string) {
   return row ?? null;
 }
 
-export async function getCategoriesByGroup(group: 'noivas' | 'joias') {
+export async function getCategoriesByGroup(group: CategoryGroup) {
   'use cache';
   cacheLife('hours');
   cacheTag(TAGS.catalog);
@@ -90,7 +95,7 @@ export async function getCategoriesByGroup(group: 'noivas' | 'joias') {
 }
 
 function buildWhere(filters: ProductFilters) {
-  const conditions: SQL[] = [eq(products.status, 'publicado')];
+  const conditions: SQL[] = [eq(products.status, PublishStatus.Published)];
   if (filters.categoryId)
     conditions.push(eq(products.categoryId, filters.categoryId));
   if (filters.collectionId)
@@ -163,14 +168,14 @@ export async function listProducts(filters: ProductFilters = {}) {
     metals: [...new Set(variants.map((v) => v.metal))],
   }));
 
-  const sort = filters.sort ?? 'destaques';
+  const sort = filters.sort ?? SortOption.Featured;
   cards.sort((a, b) => {
     switch (sort) {
-      case 'menor-preco':
+      case SortOption.PriceAsc:
         return (a.minPriceCents ?? Infinity) - (b.minPriceCents ?? Infinity);
-      case 'maior-preco':
+      case SortOption.PriceDesc:
         return (b.minPriceCents ?? 0) - (a.minPriceCents ?? 0);
-      case 'novidades':
+      case SortOption.Newest:
         return (
           Number(b.isNew) - Number(a.isNew) ||
           b.createdAt.getTime() - a.createdAt.getTime()
@@ -237,7 +242,10 @@ export async function getProductBySlug(slug: string) {
   cacheTag(TAGS.products, TAGS.product(slug));
 
   const product = await db.query.products.findFirst({
-    where: and(eq(products.slug, slug), eq(products.status, 'publicado')),
+    where: and(
+      eq(products.slug, slug),
+      eq(products.status, PublishStatus.Published)
+    ),
     with: {
       category: true,
       collection: true,
@@ -292,5 +300,5 @@ export async function listProductSlugs() {
   return db
     .select({ slug: products.slug, updatedAt: products.updatedAt })
     .from(products)
-    .where(eq(products.status, 'publicado'));
+    .where(eq(products.status, PublishStatus.Published));
 }

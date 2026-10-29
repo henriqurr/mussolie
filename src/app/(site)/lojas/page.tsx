@@ -6,11 +6,12 @@ import { WhatsappIcon } from '@/components/site/icons';
 import { PageIntro } from '@/components/site/page-intro';
 import { ButtonLink } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
+import { messages } from '@/i18n';
 import { getStores } from '@/server/queries/content';
 
 export const metadata: Metadata = {
-  title: 'Lojas',
-  description: 'Endereços e horários das lojas e do ateliê Mussoi.',
+  title: messages.meta.stores,
+  description: messages.meta.storesDescription,
 };
 
 export default async function StoresPage() {
@@ -18,8 +19,8 @@ export default async function StoresPage() {
 
   return (
     <Container className='pb-20'>
-      <PageIntro title='Lojas e ateliê'>
-        Todas as visitas são feitas com hora marcada.
+      <PageIntro title={messages.stores.title}>
+        {messages.stores.intro}
       </PageIntro>
       {stores.length ? (
         <ul className='grid gap-10 md:grid-cols-2'>
@@ -70,7 +71,7 @@ export default async function StoresPage() {
                 </ul>
                 <div className='mt-auto flex flex-wrap gap-3 pt-4'>
                   <ButtonLink href='/agendamento' variant='dark' size='sm'>
-                    Agendar visita
+                    {messages.stores.book}
                   </ButtonLink>
                   {store.whatsapp ? (
                     <a
@@ -79,7 +80,7 @@ export default async function StoresPage() {
                       rel='noreferrer'
                       className='inline-flex h-9 items-center gap-2 rounded-full border border-line px-4 text-xs hover:border-ink'>
                       <WhatsappIcon className='size-4' />
-                      WhatsApp
+                      {messages.stores.whatsapp}
                     </a>
                   ) : null}
                   {store.mapUrl ? (
@@ -88,7 +89,7 @@ export default async function StoresPage() {
                       target='_blank'
                       rel='noreferrer'
                       className='inline-flex h-9 items-center px-2 text-xs underline underline-offset-4'>
-                      Ver no mapa
+                      {messages.stores.map}
                     </a>
                   ) : null}
                 </div>
@@ -98,7 +99,7 @@ export default async function StoresPage() {
         </ul>
       ) : (
         <p className='text-center text-sm text-fg-muted'>
-          Nenhuma loja cadastrada ainda.
+          {messages.stores.empty}
         </p>
       )}
     </Container>

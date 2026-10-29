@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { MockPaymentProvider } from './mock';
+import { PaymentStatus } from './types';
 
 const base = {
   orderId: '9ea934c6-2ad7-48e6-baa5-5ca26747967e',
@@ -18,7 +19,7 @@ describe('MockPaymentProvider', () => {
 
   it('returns a pending Pix with a copy-and-paste code', async () => {
     const result = await provider.createPayment({ ...base, method: 'pix' });
-    expect(result.status).toBe('pendente');
+    expect(result.status).toBe(PaymentStatus.Pending);
     expect(result.pix?.copyPaste).toContain('2939.00');
   });
 
@@ -33,7 +34,7 @@ describe('MockPaymentProvider', () => {
         cvv: '123',
       },
     });
-    expect(result.status).toBe('aprovado');
+    expect(result.status).toBe(PaymentStatus.Approved);
     expect(result.details).toEqual({
       method: 'cartao',
       last4: '1111',
@@ -53,7 +54,7 @@ describe('MockPaymentProvider', () => {
         cvv: '123',
       },
     });
-    expect(result.status).toBe('recusado');
+    expect(result.status).toBe(PaymentStatus.Declined);
     expect(result.message).toBeTruthy();
   });
 });

@@ -2,6 +2,7 @@
 
 import { after } from 'next/server';
 
+import { format, messages } from '@/i18n';
 import {
   appointmentSchema,
   contactSchema,
@@ -23,7 +24,7 @@ import { email } from '@/server/services/email';
 
 const SPAM_RESPONSE: FormState = {
   status: 'success',
-  message: 'Recebemos sua mensagem.',
+  message: messages.forms.spam,
 };
 
 function isBot(formData: FormData) {
@@ -38,8 +39,7 @@ export async function requestAppointment(
   if (await isRateLimited('appointment')) {
     return {
       status: 'error',
-      message:
-        'Muitas solicitações seguidas. Tente novamente em alguns minutos.',
+      message: messages.forms.rateLimited,
       values: formValues(formData),
     };
   }
@@ -64,8 +64,11 @@ export async function requestAppointment(
     const general = await getSettings('general');
     await email.send({
       to: data.email,
-      subject: 'Recebemos seu pedido de visita',
-      text: `Olá, ${data.name}. Vamos confirmar sua visita para ${data.preferredDate} pelo telefone ou e-mail informado.`,
+      subject: messages.forms.appointmentEmailSubject,
+      text: format(messages.forms.appointmentEmailBody, {
+        name: data.name,
+        date: data.preferredDate,
+      }),
     });
     if (general.email) {
       await email.send({
@@ -78,8 +81,7 @@ export async function requestAppointment(
 
   return {
     status: 'success',
-    message:
-      'Pedido enviado. Um especialista vai confirmar data e horário em até um dia útil.',
+    message: messages.forms.appointmentSuccess,
   };
 }
 
@@ -91,7 +93,7 @@ export async function sendContactMessage(
   if (await isRateLimited('contact')) {
     return {
       status: 'error',
-      message: 'Muitas mensagens seguidas. Tente novamente em alguns minutos.',
+      message: messages.forms.contactRateLimited,
       values: formValues(formData),
     };
   }
@@ -107,14 +109,14 @@ export async function sendContactMessage(
   after(() =>
     email.send({
       to: parsed.data.email,
-      subject: 'Recebemos sua mensagem',
-      text: `Olá, ${parsed.data.name}. Um consultor Mussoi vai responder em breve.`,
+      subject: messages.forms.contactEmailSubject,
+      text: format(messages.forms.contactEmailBody, { name: parsed.data.name }),
     })
   );
 
   return {
     status: 'success',
-    message: 'Mensagem enviada. Respondemos em até um dia útil.',
+    message: messages.forms.contactSuccess,
   };
 }
 
@@ -124,16 +126,16 @@ export async function subscribeNewsletter(
 ): Promise<FormState> {
   if (isBot(formData)) return SPAM_RESPONSE;
   if (await isRateLimited('newsletter', 10)) {
-    return { status: 'error', message: 'Tente novamente em alguns minutos.' };
+    return { status: 'error', message: messages.forms.newsletterRetry };
   }
 
   const parsed = newsletterSchema.safeParse(formDataToObject(formData));
   if (!parsed.success)
-    return validationError(parsed.error, 'Informe um e-mail válido.');
+    return validationError(parsed.error, messages.forms.newsletterInvalid);
 
   await db
     .insert(newsletterSubscribers)
     .values({ email: parsed.data.email })
     .onConflictDoNothing();
-  return { status: 'success', message: 'Inscrição confirmada.' };
+  return { status: 'success', message: messages.forms.newsletterSuccess };
 }

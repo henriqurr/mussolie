@@ -3,11 +3,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import { Container } from '@/components/ui/container';
+import { messages } from '@/i18n';
 import { getMenu } from '@/server/queries/catalog';
 
 export const metadata: Metadata = {
-  title: 'Coleções',
-  description: 'Conheça as coleções de joias Mussoi.',
+  title: messages.meta.collections,
+  description: messages.meta.collectionsDescription,
 };
 
 export default async function CollectionsPage() {
@@ -16,7 +17,7 @@ export default async function CollectionsPage() {
   return (
     <Container className='py-14'>
       <h1 className='heading-display mb-12 text-center text-2xl sm:text-3xl'>
-        Coleções
+        {messages.meta.collections}
       </h1>
       <ul className='grid gap-px bg-line sm:grid-cols-2'>
         {collections.map((collection, index) => (

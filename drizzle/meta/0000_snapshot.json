@@ -824,7 +824,7 @@
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true,
-          "default": "'exibir'"
+          "default": "'display'"
         },
         "sell_online": {
           "name": "sell_online",
@@ -853,7 +853,7 @@
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true,
-          "default": "'rascunho'"
+          "default": "'draft'"
         },
         "seo_title": {
           "name": "seo_title",
@@ -1027,7 +1027,7 @@
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true,
-          "default": "'novo'"
+          "default": "'new'"
         },
         "created_at": {
           "name": "created_at",
@@ -1281,7 +1281,7 @@
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true,
-          "default": "'rascunho'"
+          "default": "'draft'"
         },
         "show_in_footer": {
           "name": "show_in_footer",
@@ -1716,7 +1716,7 @@
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true,
-          "default": "'pendente'"
+          "default": "'pending'"
         },
         "customer_name": {
           "name": "customer_name",
@@ -1895,34 +1895,34 @@
       "name": "category_group",
       "schema": "public",
       "values": [
-        "noivas",
-        "joias"
+        "bridal",
+        "jewelry"
       ]
     },
     "public.metal": {
       "name": "metal",
       "schema": "public",
       "values": [
-        "ouro-amarelo",
-        "ouro-branco",
-        "ouro-rose",
-        "platina"
+        "yellow-gold",
+        "white-gold",
+        "rose-gold",
+        "platinum"
       ]
     },
     "public.price_mode": {
       "name": "price_mode",
       "schema": "public",
       "values": [
-        "exibir",
-        "sob_consulta"
+        "display",
+        "on-request"
       ]
     },
     "public.publish_status": {
       "name": "publish_status",
       "schema": "public",
       "values": [
-        "rascunho",
-        "publicado"
+        "draft",
+        "published"
       ]
     },
     "public.relation_kind": {
@@ -1938,22 +1938,22 @@
       "name": "appointment_status",
       "schema": "public",
       "values": [
-        "novo",
-        "confirmado",
-        "concluido",
-        "cancelado"
+        "new",
+        "confirmed",
+        "completed",
+        "cancelled"
       ]
     },
     "public.order_status": {
       "name": "order_status",
       "schema": "public",
       "values": [
-        "pendente",
-        "pago",
-        "recusado",
-        "enviado",
-        "entregue",
-        "cancelado"
+        "pending",
+        "paid",
+        "declined",
+        "shipped",
+        "delivered",
+        "cancelled"
       ]
     }
   },

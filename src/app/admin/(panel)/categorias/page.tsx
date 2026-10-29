@@ -9,6 +9,7 @@ import {
   Td,
   Th,
 } from '@/components/admin/ui';
+import { CategoryGroup } from '@/lib/catalog';
 import { requireAdminPage } from '@/server/auth-guard';
 import { adminListCategories } from '@/server/queries/admin';
 
@@ -65,7 +66,7 @@ export default async function AdminCategoriesPage() {
                 </Link>
                 <p className='text-xs text-fg-muted'>/{c.slug}</p>
               </Td>
-              <Td>{c.group === 'noivas' ? 'Noivas' : 'Joias'}</Td>
+              <Td>{c.group === CategoryGroup.Bridal ? 'Noivas' : 'Joias'}</Td>
               <Td>{c.productCount}</Td>
               <Td>
                 {c.showInMenu ? (

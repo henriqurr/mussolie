@@ -9,6 +9,7 @@ import {
   ProductListing,
 } from '@/components/site/catalog/product-listing';
 import { Container } from '@/components/ui/container';
+import { format, messages } from '@/i18n';
 import { getCollectionBySlug, getMenu } from '@/server/queries/catalog';
 
 export async function generateStaticParams() {
@@ -24,7 +25,7 @@ export async function generateMetadata({
   const collection = await getCollectionBySlug(slug);
   if (!collection) return {};
   return {
-    title: `Coleção ${collection.name}`,
+    title: format(messages.meta.collectionTitle, { name: collection.name }),
     description: collection.description ?? undefined,
     alternates: { canonical: `/colecoes/${collection.slug}` },
   };
@@ -57,15 +58,17 @@ async function CollectionContent({
   return (
     <>
       <ListingBanner
-        title={`Coleção ${collection.name}`}
+        title={format(messages.meta.collectionTitle, {
+          name: collection.name,
+        })}
         description={collection.description}
         image={collection.image}
       />
       <Container>
         <Breadcrumbs
           items={[
-            { href: '/', label: 'Início' },
-            { href: '/colecoes', label: 'Coleções' },
+            { href: '/', label: messages.meta.home },
+            { href: '/colecoes', label: messages.meta.collections },
             { label: collection.name },
           ]}
         />

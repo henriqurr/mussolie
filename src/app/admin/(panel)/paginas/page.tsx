@@ -8,6 +8,7 @@ import {
   Td,
   Th,
 } from '@/components/admin/ui';
+import { PublishStatus } from '@/lib/catalog';
 import { formatDateTime } from '@/lib/format';
 import { requireAdminPage } from '@/server/auth-guard';
 import { adminListPages } from '@/server/queries/admin';
@@ -54,8 +55,12 @@ export default async function AdminPagesPage() {
               </Td>
               <Td>
                 <StatusBadge
-                  tone={p.status === 'publicado' ? 'success' : 'neutral'}>
-                  {p.status === 'publicado' ? 'Publicada' : 'Rascunho'}
+                  tone={
+                    p.status === PublishStatus.Published ? 'success' : 'neutral'
+                  }>
+                  {p.status === PublishStatus.Published
+                    ? 'Publicada'
+                    : 'Rascunho'}
                 </StatusBadge>
               </Td>
               <Td>{p.showInFooter ? 'Sim' : 'Não'}</Td>

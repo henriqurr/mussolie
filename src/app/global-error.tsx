@@ -3,6 +3,7 @@
 import { Jost, Marcellus } from 'next/font/google';
 
 import { StatusPage } from '@/components/status-page';
+import { messages } from '@/i18n';
 
 import './globals.css';
 
@@ -32,14 +33,14 @@ export default function GlobalError({
       className={`${marcellus.variable} ${jost.variable} h-full`}>
       <body className='flex min-h-full flex-col'>
         <StatusPage
-          title='Falha crítica na aplicação'
-          description='Ocorreu um erro inesperado. Tente recarregar ou volte para a página inicial.'
+          title={messages.errors.fatalTitle}
+          description={messages.errors.fatalText}
           digest={error.digest}
           actions={[
-            { kind: 'button', label: 'Tentar novamente', onClick: reset },
+            { kind: 'button', label: messages.errors.retry, onClick: reset },
             {
               kind: 'link',
-              label: 'Ir para o início',
+              label: messages.errors.home,
               href: '/',
               variant: 'outline',
             },

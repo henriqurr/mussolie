@@ -11,16 +11,17 @@ import {
   TextArea,
   TextInput,
 } from '@/components/ui/form-field';
+import { messages } from '@/i18n';
 import { initialFormState } from '@/lib/validators/forms';
 import { sendContactMessage } from '@/server/actions/leads';
 
 const SUBJECTS = [
-  'Anel de noivado',
-  'Alianças',
-  'Joias',
-  'Pedido on-line',
-  'Manutenção e garantia',
-  'Outro assunto',
+  messages.forms.subjects.engagement,
+  messages.forms.subjects.bands,
+  messages.forms.subjects.jewelry,
+  messages.forms.subjects.onlineOrder,
+  messages.forms.subjects.care,
+  messages.forms.subjects.other,
 ];
 
 export function ContactForm() {
@@ -34,7 +35,9 @@ export function ContactForm() {
   if (state.status === 'success') {
     return (
       <div className='flex flex-col items-center gap-4 border border-line px-8 py-14 text-center'>
-        <p className='heading-display text-lg'>Mensagem enviada</p>
+        <p className='heading-display text-lg'>
+          {messages.forms.messageReceived}
+        </p>
         <p className='max-w-sm text-sm text-fg-muted'>{state.message}</p>
       </div>
     );
@@ -46,7 +49,7 @@ export function ContactForm() {
       className='relative grid gap-6 sm:grid-cols-2'
       noValidate>
       <Honeypot />
-      <Field label='Nome' name='name' error={errors.name}>
+      <Field label={messages.forms.nameLabel} name='name' error={errors.name}>
         <TextInput
           name='name'
           defaultValue={v.name}
@@ -55,7 +58,10 @@ export function ContactForm() {
           error={errors.name}
         />
       </Field>
-      <Field label='E-mail' name='email' error={errors.email}>
+      <Field
+        label={messages.forms.emailLabel}
+        name='email'
+        error={errors.email}>
         <TextInput
           name='email'
           defaultValue={v.email}
@@ -65,7 +71,7 @@ export function ContactForm() {
           error={errors.email}
         />
       </Field>
-      <Field label='Telefone (opcional)' name='phone'>
+      <Field label={messages.forms.phoneOptional} name='phone'>
         <TextInput
           name='phone'
           defaultValue={v.phone}
@@ -73,7 +79,10 @@ export function ContactForm() {
           autoComplete='tel'
         />
       </Field>
-      <Field label='Assunto' name='subject' error={errors.subject}>
+      <Field
+        label={messages.forms.subjectLabel}
+        name='subject'
+        error={errors.subject}>
         <SelectInput
           name='subject'
           defaultValue={v.subject ?? SUBJECTS[0]}
@@ -84,7 +93,7 @@ export function ContactForm() {
         </SelectInput>
       </Field>
       <Field
-        label='Mensagem'
+        label={messages.forms.messageLabel}
         name='message'
         error={errors.message}
         className='sm:col-span-2'>
@@ -104,7 +113,7 @@ export function ContactForm() {
           size='lg'
           disabled={pending}
           className='w-full sm:w-fit'>
-          {pending ? 'Enviando…' : 'Enviar mensagem'}
+          {pending ? messages.forms.sending : messages.forms.sendMessage}
         </Button>
       </div>
     </form>

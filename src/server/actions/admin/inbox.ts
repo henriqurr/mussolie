@@ -7,26 +7,16 @@ import { z } from 'zod';
 import { requireRole } from '@/server/auth-guard';
 import { db } from '@/server/db/client';
 import {
+  AppointmentStatus,
   appointments,
   contactMessages,
   newsletterSubscribers,
+  OrderStatus,
   orders,
 } from '@/server/db/schema';
 
-const appointmentStatus = z.enum([
-  'novo',
-  'confirmado',
-  'concluido',
-  'cancelado',
-]);
-const orderStatus = z.enum([
-  'pendente',
-  'pago',
-  'recusado',
-  'enviado',
-  'entregue',
-  'cancelado',
-]);
+const appointmentStatus = z.enum(AppointmentStatus);
+const orderStatus = z.enum(OrderStatus);
 
 export async function updateAppointmentStatus(formData: FormData) {
   await requireRole('editor');

@@ -7,20 +7,21 @@ import { CartLineControls } from '@/components/site/cart/cart-line-controls';
 import { PageIntro } from '@/components/site/page-intro';
 import { ButtonLink } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
+import { format, messages } from '@/i18n';
 import { metalLabel } from '@/lib/catalog';
 import { formatPrice } from '@/lib/format';
 import { getCart } from '@/server/cart';
 import { getSettings } from '@/server/queries/content';
 
 export const metadata: Metadata = {
-  title: 'Sacola',
+  title: messages.meta.cart,
   robots: { index: false },
 };
 
 export default function CartPage() {
   return (
     <Container className='pb-20'>
-      <PageIntro title='Sacola' />
+      <PageIntro title={messages.meta.cart} />
       <Suspense fallback={<div className='h-64 animate-pulse bg-areia' />}>
         <CartContent />
       </Suspense>
@@ -37,9 +38,9 @@ async function CartContent() {
   if (!cart.lines.length) {
     return (
       <div className='flex flex-col items-center gap-5 py-10 text-center'>
-        <p className='text-sm text-fg-muted'>Sua sacola está vazia.</p>
+        <p className='text-sm text-fg-muted'>{messages.cart.empty}</p>
         <ButtonLink href='/aliancas' variant='outline'>
-          Ver alianças
+          {messages.cart.viewBands}
         </ButtonLink>
       </div>
     );
@@ -95,24 +96,30 @@ async function CartContent() {
       </ul>
 
       <aside className='h-fit bg-areia p-8 lg:sticky lg:top-40'>
-        <h2 className='heading-display mb-6 text-base'>Resumo</h2>
+        <h2 className='heading-display mb-6 text-base'>
+          {messages.cart.summary}
+        </h2>
         <dl className='space-y-3 text-sm'>
           <div className='flex justify-between'>
-            <dt className='text-fg-muted'>Subtotal</dt>
+            <dt className='text-fg-muted'>{messages.cart.subtotal}</dt>
             <dd>{formatPrice(cart.subtotalCents)}</dd>
           </div>
           <div className='flex justify-between'>
-            <dt className='text-fg-muted'>Entrega</dt>
-            <dd className='text-fg-muted'>Calculada no checkout</dd>
+            <dt className='text-fg-muted'>{messages.cart.shipping}</dt>
+            <dd className='text-fg-muted'>
+              {messages.cart.shippingAtCheckout}
+            </dd>
           </div>
         </dl>
         {missingForFree > 0 ? (
           <p className='mt-5 text-xs text-fg-muted'>
-            Faltam {formatPrice(missingForFree)} para a entrega segura grátis.
+            {format(messages.cart.freeShippingRemaining, {
+              amount: formatPrice(missingForFree),
+            })}
           </p>
         ) : (
           <p className='mt-5 text-xs text-bordo'>
-            Sua compra tem entrega segura grátis.
+            {messages.cart.freeShippingApplied}
           </p>
         )}
         <ButtonLink
@@ -120,10 +127,10 @@ async function CartContent() {
           variant='primary'
           size='lg'
           className='mt-6 w-full'>
-          Finalizar compra
+          {messages.cart.checkout}
         </ButtonLink>
         <p className='mt-4 text-center text-xs text-fg-muted'>
-          Pagamento com Pix ou cartão em até 10x.
+          {messages.cart.paymentNote}
         </p>
       </aside>
     </div>

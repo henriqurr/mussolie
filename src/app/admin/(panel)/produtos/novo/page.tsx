@@ -1,5 +1,6 @@
 import { ProductForm } from '@/components/admin/product-form';
 import { AdminPageHeader } from '@/components/admin/ui';
+import { Metal, PriceMode, PublishStatus } from '@/lib/catalog';
 import { requireAdminPage } from '@/server/auth-guard';
 import { adminProductOptions } from '@/server/queries/admin';
 
@@ -32,18 +33,18 @@ export default async function NewProductPage() {
           collectionId: null,
           style: null,
           shapes: [],
-          priceMode: 'exibir',
+          priceMode: PriceMode.Display,
           sellOnline: false,
           featured: false,
           isNew: true,
-          status: 'rascunho',
+          status: PublishStatus.Draft,
           seoTitle: null,
           seoDescription: null,
           images: [],
           variants: [
             {
               sku: '',
-              metal: 'ouro-amarelo',
+              metal: Metal.YellowGold,
               karat: '18K',
               width: null,
               priceCents: 0,

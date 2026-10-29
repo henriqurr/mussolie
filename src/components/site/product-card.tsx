@@ -2,6 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import { Sparkle } from '@/components/brand/sparkle';
+import { format, messages } from '@/i18n';
+import { PriceMode } from '@/lib/catalog';
 import { formatPrice } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import type { ProductCard as ProductCardData } from '@/server/queries/catalog';
@@ -53,7 +55,7 @@ export function ProductCard({
           )}
           {product.isNew && (
             <span className='absolute top-3 left-3 bg-white/90 px-2 py-1 text-[11px] tracking-wide'>
-              Novo
+              {messages.catalog.newBadge}
             </span>
           )}
         </div>
@@ -63,10 +65,12 @@ export function ProductCard({
           </h3>
           <p className='text-xs text-fg-muted'>{product.sku}</p>
           <p className='mt-auto pt-2 text-sm'>
-            {product.priceMode === 'sob_consulta' ||
+            {product.priceMode === PriceMode.OnRequest ||
             product.minPriceCents === null
-              ? 'Preço sob consulta'
-              : `A partir de ${formatPrice(product.minPriceCents)}`}
+              ? messages.catalog.priceOnRequest
+              : format(messages.catalog.priceFrom, {
+                  price: formatPrice(product.minPriceCents),
+                })}
           </p>
         </div>
       </Link>

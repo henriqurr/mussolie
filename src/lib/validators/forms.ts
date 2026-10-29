@@ -1,16 +1,18 @@
 import { z } from 'zod';
 
+import { messages } from '@/i18n';
+
 const phone = z
   .string()
   .trim()
-  .min(8, 'Informe um telefone com DDD')
-  .max(20, 'Telefone muito longo');
+  .min(8, messages.forms.phone)
+  .max(20, messages.forms.phoneLong);
 
 export const appointmentSchema = z.object({
-  name: z.string().trim().min(2, 'Informe seu nome'),
-  email: z.email('Informe um e-mail válido').trim(),
+  name: z.string().trim().min(2, messages.forms.name),
+  email: z.email(messages.forms.email).trim(),
   phone,
-  preferredDate: z.iso.date('Escolha uma data'),
+  preferredDate: z.iso.date(messages.forms.date),
   preferredTime: z.string().trim().default(''),
   storeId: z.coerce.number().int().positive().optional(),
   productSlug: z.string().trim().optional(),
@@ -18,25 +20,21 @@ export const appointmentSchema = z.object({
 });
 
 export const contactSchema = z.object({
-  name: z.string().trim().min(2, 'Informe seu nome'),
-  email: z.email('Informe um e-mail válido').trim(),
+  name: z.string().trim().min(2, messages.forms.name),
+  email: z.email(messages.forms.email).trim(),
   phone: z.string().trim().default(''),
-  subject: z.string().trim().min(2, 'Escolha um assunto'),
-  message: z
-    .string()
-    .trim()
-    .min(10, 'Conte um pouco mais (mínimo de 10 caracteres)')
-    .max(4000),
+  subject: z.string().trim().min(2, messages.forms.subject),
+  message: z.string().trim().min(10, messages.forms.messageMin).max(4000),
 });
 
 export const newsletterSchema = z.object({
-  email: z.email('Informe um e-mail válido').trim().toLowerCase(),
+  email: z.email(messages.forms.email).trim().toLowerCase(),
 });
 
 export const checkoutSchema = z
   .object({
-    name: z.string().trim().min(3, 'Informe seu nome completo'),
-    email: z.email('Informe um e-mail válido').trim(),
+    name: z.string().trim().min(3, messages.forms.fullName),
+    email: z.email(messages.forms.email).trim(),
     phone,
     document: z
       .string()
@@ -44,19 +42,19 @@ export const checkoutSchema = z
       .transform((v) => v.replace(/\D/g, ''))
       .refine(
         (v) => v.length === 11 || v.length === 14,
-        'Informe um CPF ou CNPJ válido'
+        messages.forms.document
       ),
     zip: z
       .string()
       .trim()
       .transform((v) => v.replace(/\D/g, ''))
-      .refine((v) => v.length === 8, 'Informe um CEP válido'),
-    street: z.string().trim().min(2, 'Informe a rua'),
-    number: z.string().trim().min(1, 'Informe o número'),
+      .refine((v) => v.length === 8, messages.forms.zip),
+    street: z.string().trim().min(2, messages.forms.street),
+    number: z.string().trim().min(1, messages.forms.number),
     complement: z.string().trim().default(''),
-    district: z.string().trim().min(2, 'Informe o bairro'),
-    city: z.string().trim().min(2, 'Informe a cidade'),
-    state: z.string().trim().length(2, 'Use a sigla do estado, ex.: SP'),
+    district: z.string().trim().min(2, messages.forms.district),
+    city: z.string().trim().min(2, messages.forms.city),
+    state: z.string().trim().length(2, messages.forms.state),
     shippingMethod: z.enum(['padrao', 'expresso', 'retirada']),
     paymentMethod: z.enum(['pix', 'cartao']),
     cardNumber: z.string().trim().default(''),
@@ -71,25 +69,25 @@ export const checkoutSchema = z
       ctx.addIssue({
         code: 'custom',
         path: ['cardNumber'],
-        message: 'Informe o número do cartão',
+        message: messages.forms.cardNumber,
       });
     if (value.cardName.length < 3)
       ctx.addIssue({
         code: 'custom',
         path: ['cardName'],
-        message: 'Informe o nome impresso',
+        message: messages.forms.cardName,
       });
     if (!/^\d{2}\/\d{2}$/.test(value.cardExpiry))
       ctx.addIssue({
         code: 'custom',
         path: ['cardExpiry'],
-        message: 'Use o formato MM/AA',
+        message: messages.forms.cardExpiry,
       });
     if (!/^\d{3,4}$/.test(value.cardCvv))
       ctx.addIssue({
         code: 'custom',
         path: ['cardCvv'],
-        message: 'CVV inválido',
+        message: messages.forms.cvv,
       });
   });
 
@@ -137,7 +135,7 @@ export function formValues(formData: FormData, exclude: string[] = []) {
 
 export function validationError(
   error: z.ZodError,
-  message = 'Revise os campos destacados.',
+  message: string = messages.forms.review,
   values?: Record<string, string>
 ): FormState {
   return {

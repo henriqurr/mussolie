@@ -3,7 +3,14 @@
 import { Plus, Trash2 } from 'lucide-react';
 import { useActionState, useState } from 'react';
 
-import { METALS, SHAPES, STYLES } from '@/lib/catalog';
+import {
+  metalOptions,
+  Metal,
+  PriceMode,
+  PublishStatus,
+  shapeOptions,
+  styleOptions,
+} from '@/lib/catalog';
 import { formatPrice, parsePriceToCents } from '@/lib/format';
 import type { VariantInput } from '@/lib/validators/admin';
 import { initialFormState } from '@/lib/validators/forms';
@@ -36,11 +43,11 @@ export type ProductFormValue = {
   collectionId: number | null;
   style: string | null;
   shapes: string[];
-  priceMode: 'exibir' | 'sob_consulta';
+  priceMode: PriceMode;
   sellOnline: boolean;
   featured: boolean;
   isNew: boolean;
-  status: 'rascunho' | 'publicado';
+  status: PublishStatus;
   seoTitle: string | null;
   seoDescription: string | null;
   images: GalleryImage[];
@@ -214,8 +221,10 @@ export function ProductForm({
               <AdminSelect
                 name='status'
                 defaultValue={val('status', product.status)}>
-                <option value='publicado'>Publicado</option>
-                <option value='rascunho'>Rascunho (oculto no site)</option>
+                <option value={PublishStatus.Published}>Publicado</option>
+                <option value={PublishStatus.Draft}>
+                  Rascunho (oculto no site)
+                </option>
               </AdminSelect>
             </AdminField>
             <FormFeedback state={state} />
@@ -263,7 +272,7 @@ export function ProductForm({
                 name='style'
                 defaultValue={val('style', product.style ?? '')}>
                 <option value=''>Nenhum</option>
-                {STYLES.map((s) => (
+                {styleOptions().map((s) => (
                   <option key={s.value} value={s.value}>
                     {s.label}
                   </option>
@@ -275,7 +284,7 @@ export function ProductForm({
                 Formatos de pedra
               </legend>
               <div className='grid grid-cols-2 gap-2'>
-                {SHAPES.map((s) => (
+                {shapeOptions().map((s) => (
                   <AdminCheckbox
                     key={s.value}
                     name='shapes'
@@ -295,8 +304,8 @@ export function ProductForm({
               <AdminSelect
                 name='priceMode'
                 defaultValue={val('priceMode', product.priceMode)}>
-                <option value='exibir'>Exibir preço</option>
-                <option value='sob_consulta'>Sob consulta</option>
+                <option value={PriceMode.Display}>Exibir preço</option>
+                <option value={PriceMode.OnRequest}>Sob consulta</option>
               </AdminSelect>
             </AdminField>
             <AdminCheckbox
@@ -371,7 +380,7 @@ function VariantsEditor({
                       })
                     }
                     className={`${adminInput} h-9`}>
-                    {METALS.map((m) => (
+                    {metalOptions().map((m) => (
                       <option key={m.value} value={m.value}>
                         {m.label}
                       </option>
@@ -461,7 +470,7 @@ function VariantsEditor({
             ...variants,
             {
               sku: `${sku || 'SKU'}-${variants.length + 1}`,
-              metal: last?.metal ?? 'ouro-amarelo',
+              metal: last?.metal ?? Metal.YellowGold,
               karat: last?.karat ?? '18K',
               width: last?.width ?? null,
               priceCents: last?.priceCents ?? 0,

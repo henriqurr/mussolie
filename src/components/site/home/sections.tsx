@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ButtonLink } from '@/components/ui/button';
 import { Carousel } from '@/components/ui/carousel';
 import { Container, SectionTitle } from '@/components/ui/container';
+import { SortOption } from '@/lib/catalog';
 import type {
   CategoryGridData,
   ConciergeData,
@@ -20,9 +21,12 @@ export async function ProductCarouselSection({
   data: ProductCarouselData;
 }) {
   const products = await listProducts({
-    onlyNew: data.source === 'novidades',
-    onlyFeatured: data.source === 'destaques',
-    sort: data.source === 'novidades' ? 'novidades' : 'destaques',
+    onlyNew: data.source === SortOption.Newest,
+    onlyFeatured: data.source === SortOption.Featured,
+    sort:
+      data.source === SortOption.Newest
+        ? SortOption.Newest
+        : SortOption.Featured,
     limit: data.limit,
   });
   if (!products.length) return null;

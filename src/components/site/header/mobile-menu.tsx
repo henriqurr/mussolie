@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useEffect } from 'react';
 
 import { Logo } from '@/components/brand/logo';
+import { messages } from '@/i18n';
 import { cn } from '@/lib/utils';
 
 import type { HeaderMenu } from './header-client';
@@ -32,15 +33,15 @@ export function MobileMenu({
 
   const groups = [
     {
-      label: 'Noivas',
-      links: menu.noivas.map((c) => ({ href: `/${c.slug}`, label: c.name })),
+      label: messages.nav.bridal,
+      links: menu.bridal.map((c) => ({ href: `/${c.slug}`, label: c.name })),
     },
     {
-      label: 'Joias',
-      links: menu.joias.map((c) => ({ href: `/${c.slug}`, label: c.name })),
+      label: messages.nav.jewelry,
+      links: menu.jewelry.map((c) => ({ href: `/${c.slug}`, label: c.name })),
     },
     {
-      label: 'Coleções',
+      label: messages.nav.collections,
       links: menu.collections.map((c) => ({
         href: `/colecoes/${c.slug}`,
         label: c.name,
@@ -65,7 +66,7 @@ export function MobileMenu({
       <div
         role='dialog'
         aria-modal='true'
-        aria-label='Menu'
+        aria-label={messages.nav.menu}
         className={cn(
           'absolute inset-y-0 left-0 flex w-[min(88vw,380px)] flex-col bg-white transition-transform duration-400 ease-(--ease-luxe)',
           open ? 'translate-x-0' : '-translate-x-full'
@@ -75,13 +76,13 @@ export function MobileMenu({
           <button
             type='button'
             onClick={onClose}
-            aria-label='Fechar menu'
+            aria-label={messages.nav.closeMenu}
             className='-mr-2 p-2'>
             <X className='size-5' strokeWidth={1.25} />
           </button>
         </div>
         <nav
-          aria-label='Menu móvel'
+          aria-label={messages.nav.mobileMenu}
           className='flex-1 overflow-y-auto px-5'
           onClick={(event) => {
             if ((event.target as HTMLElement).closest('a')) onClose();
@@ -113,16 +114,16 @@ export function MobileMenu({
           ))}
           <ul className='space-y-4 py-6 text-sm'>
             <li>
-              <Link href='/agendamento'>Agendar visita</Link>
+              <Link href='/agendamento'>{messages.nav.bookVisit}</Link>
             </li>
             <li>
-              <Link href='/concierge'>Falar com um consultor</Link>
+              <Link href='/concierge'>{messages.nav.talkToAdvisor}</Link>
             </li>
             <li>
-              <Link href='/lojas'>Lojas</Link>
+              <Link href='/lojas'>{messages.nav.stores}</Link>
             </li>
             <li>
-              <Link href='/favoritos'>Favoritos</Link>
+              <Link href='/favoritos'>{messages.nav.favorites}</Link>
             </li>
           </ul>
         </nav>

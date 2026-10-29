@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 
 import { ButtonLink } from '@/components/ui/button';
+import { messages } from '@/i18n';
 import { getFavoriteProducts } from '@/server/actions/catalog';
 import type { ProductCard as ProductCardData } from '@/server/queries/catalog';
 
@@ -38,12 +39,9 @@ export function FavoritesList() {
   if (!visible.length) {
     return (
       <div className='flex flex-col items-center gap-5 py-16 text-center'>
-        <p className='text-sm text-fg-muted'>
-          Toque no coração de uma peça para guardá-la aqui. Seus favoritos ficam
-          salvos neste navegador.
-        </p>
+        <p className='text-sm text-fg-muted'>{messages.favorites.empty}</p>
         <ButtonLink href='/aneis-de-noivado' variant='outline'>
-          Ver anéis de noivado
+          {messages.favorites.viewEngagement}
         </ButtonLink>
       </div>
     );

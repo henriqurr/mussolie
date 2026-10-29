@@ -1,6 +1,7 @@
 'use client';
 
 import { StatusPage } from '@/components/status-page';
+import { messages } from '@/i18n';
 
 export default function SiteError({
   error,
@@ -11,14 +12,14 @@ export default function SiteError({
 }) {
   return (
     <StatusPage
-      title='Erro ao carregar a página'
-      description='Ocorreu uma falha inesperada. Tente novamente ou volte para a vitrine.'
+      title={messages.errors.pageTitle}
+      description={messages.errors.pageText}
       digest={error.digest}
       actions={[
-        { kind: 'button', label: 'Tentar novamente', onClick: reset },
+        { kind: 'button', label: messages.errors.retry, onClick: reset },
         {
           kind: 'link',
-          label: 'Ir para o início',
+          label: messages.errors.home,
           href: '/',
           variant: 'outline',
         },

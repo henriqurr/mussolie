@@ -1,6 +1,14 @@
 import { config } from 'dotenv';
 import { sql } from 'drizzle-orm';
 
+import {
+  type CategoryGroup,
+  type Metal,
+  PriceMode,
+  PublishStatus,
+  type Shape,
+  type Style,
+} from '../src/lib/catalog';
 import { createDatabase } from '../src/server/db/create';
 import * as schema from '../src/server/db/schema';
 import { createCredentialUser } from '../src/server/db/users';
@@ -18,10 +26,10 @@ import {
 config({ path: ['.env.local', '.env'] });
 
 const METAL_PRICE_FACTOR = {
-  'ouro-amarelo': 1,
-  'ouro-branco': 1.04,
-  'ouro-rose': 1,
-  'platina': 1.35,
+  'yellow-gold': 1,
+  'white-gold': 1.04,
+  'rose-gold': 1,
+  'platinum': 1.35,
 } as const;
 
 async function main() {
@@ -69,7 +77,13 @@ async function main() {
 async function seedContent(db: ReturnType<typeof createDatabase>) {
   const categoryRows = await db
     .insert(schema.categories)
-    .values(CATEGORIES.map((c, index) => ({ ...c, sortOrder: index })))
+    .values(
+      CATEGORIES.map((c, index) => ({
+        ...c,
+        group: c.group as CategoryGroup,
+        sortOrder: index,
+      }))
+    )
     .returning({ id: schema.categories.id, slug: schema.categories.slug });
   const categoryId = Object.fromEntries(
     categoryRows.map((c) => [c.slug, c.id])
@@ -100,13 +114,13 @@ async function seedContent(db: ReturnType<typeof createDatabase>) {
         description: p.description,
         categoryId: categoryId[p.category],
         collectionId: p.collection ? collectionId[p.collection] : null,
-        style: p.style ?? null,
-        shapes: p.shapes ?? [],
-        priceMode: p.priceMode ?? 'exibir',
+        style: (p.style ?? null) as Style | null,
+        shapes: (p.shapes ?? []) as Shape[],
+        priceMode: (p.priceMode ?? PriceMode.Display) as PriceMode,
         sellOnline: p.sellOnline ?? false,
         featured: p.featured ?? false,
         isNew: p.isNew ?? false,
-        status: 'publicado',
+        status: PublishStatus.Published,
       })
       .returning({ id: schema.products.id });
     productIds[p.sku] = row.id;
@@ -121,8 +135,8 @@ async function seedContent(db: ReturnType<typeof createDatabase>) {
         widths.map((width, wIndex) => ({
           productId: row.id,
           sku: `${p.sku}-${metal.slice(0, 2).toUpperCase()}${width ? `-${wIndex + 1}` : ''}`,
-          metal,
-          karat: metal === 'platina' ? 'PT950' : '18K',
+          metal: metal as Metal,
+          karat: metal === 'platinum' ? 'PT950' : '18K',
           width,
           priceCents:
             Math.round(
@@ -130,7 +144,7 @@ async function seedContent(db: ReturnType<typeof createDatabase>) {
                 1000
             ) * 1000,
           stock: p.sellOnline ? 5 : 0,
-          isDefault: metal === 'ouro-amarelo' && wIndex === 0,
+          isDefault: metal === 'yellow-gold' && wIndex === 0,
           sortOrder: order++,
         }))
       )
@@ -175,7 +189,7 @@ async function seedContent(db: ReturnType<typeof createDatabase>) {
         p.collection &&
         other.collection === p.collection &&
         other.category !== p.category &&
-        CATEGORIES.find((c) => c.slug === other.category)?.group === 'joias'
+        CATEGORIES.find((c) => c.slug === other.category)?.group === 'jewelry'
       ) {
         relationRows.push({
           productId: source,
@@ -204,7 +218,7 @@ async function seedContent(db: ReturnType<typeof createDatabase>) {
       content: page.content,
       coverImage: 'cover' in page ? page.cover : null,
       showInFooter: 'footer' in page ? Boolean(page.footer) : false,
-      status: 'publicado' as const,
+      status: PublishStatus.Published,
     }))
   );
 

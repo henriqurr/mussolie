@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Logo } from '@/components/brand/logo';
 import { Sparkle } from '@/components/brand/sparkle';
 import { Container } from '@/components/ui/container';
+import { format, messages } from '@/i18n';
 import { getFooterPages, getSettings } from '@/server/queries/content';
 import { TAGS } from '@/server/queries/tags';
 
@@ -33,30 +34,42 @@ export async function SiteFooter() {
     'trocas-e-devolucoes',
   ]);
   const careLinks = [
-    { href: '/concierge', label: 'Fale com um consultor' },
-    { href: '/agendamento', label: 'Agendar visita' },
-    { href: '/lojas', label: 'Lojas' },
+    { href: '/concierge', label: messages.footer.talk },
+    { href: '/agendamento', label: messages.footer.book },
+    { href: '/lojas', label: messages.footer.stores },
     ...pages
       .filter((p) => !legalSlugs.has(p.slug) && p.slug !== 'sobre')
       .map((p) => ({ href: `/p/${p.slug}`, label: p.title })),
   ];
   const houseLinks = [
-    { href: '/p/sobre', label: 'Sobre a Mussoi' },
-    { href: '/p/nosso-atelie', label: 'Nosso ateliê' },
-    { href: '/p/filosofia', label: 'Filosofia de design' },
-    { href: '/p/origem-responsavel', label: 'Origem responsável' },
-    { href: '/colecoes', label: 'Coleções' },
+    { href: '/p/sobre', label: messages.footer.about },
+    { href: '/p/nosso-atelie', label: messages.footer.atelier },
+    { href: '/p/filosofia', label: messages.footer.philosophy },
+    { href: '/p/origem-responsavel', label: messages.footer.origin },
+    { href: '/colecoes', label: messages.footer.collections },
   ];
   const legalLinks = pages
     .filter((p) => legalSlugs.has(p.slug))
     .map((p) => ({ href: `/p/${p.slug}`, label: p.title }));
 
   const socials = [
-    { href: social.instagram, label: 'Instagram', Icon: InstagramIcon },
-    { href: social.facebook, label: 'Facebook', Icon: FacebookIcon },
-    { href: social.pinterest, label: 'Pinterest', Icon: PinterestIcon },
-    { href: social.youtube, label: 'YouTube', Icon: YoutubeIcon },
-    { href: social.tiktok, label: 'TikTok', Icon: TiktokIcon },
+    {
+      href: social.instagram,
+      label: messages.footer.instagram,
+      Icon: InstagramIcon,
+    },
+    {
+      href: social.facebook,
+      label: messages.footer.facebook,
+      Icon: FacebookIcon,
+    },
+    {
+      href: social.pinterest,
+      label: messages.footer.pinterest,
+      Icon: PinterestIcon,
+    },
+    { href: social.youtube, label: messages.footer.youtube, Icon: YoutubeIcon },
+    { href: social.tiktok, label: messages.footer.tiktok, Icon: TiktokIcon },
   ].filter((s) => s.href);
 
   return (
@@ -68,13 +81,15 @@ export async function SiteFooter() {
             <p className='text-sm text-white/60'>{general.tagline}</p>
           ) : null}
         </div>
-        <FooterColumn title='Atendimento' links={careLinks} />
-        <FooterColumn title='A Mussoi' links={houseLinks} />
-        <FooterColumn title='Legal' links={legalLinks} />
+        <FooterColumn title={messages.footer.care} links={careLinks} />
+        <FooterColumn title={messages.footer.house} links={houseLinks} />
+        <FooterColumn title={messages.footer.legal} links={legalLinks} />
         <div className='flex flex-col gap-8'>
           {socials.length ? (
             <div>
-              <h2 className='nav-caps mb-4 text-white'>Acompanhe</h2>
+              <h2 className='nav-caps mb-4 text-white'>
+                {messages.footer.follow}
+              </h2>
               <ul className='flex items-center gap-4'>
                 {socials.map(({ href, label, Icon }) => (
                   <li key={label}>
@@ -92,9 +107,11 @@ export async function SiteFooter() {
             </div>
           ) : null}
           <div>
-            <h2 className='nav-caps mb-2 text-white'>Receba novidades</h2>
+            <h2 className='nav-caps mb-2 text-white'>
+              {messages.footer.newsletterTitle}
+            </h2>
             <p className='mb-2 text-sm text-white/60'>
-              Lançamentos e convites para eventos no ateliê.
+              {messages.footer.newsletterText}
             </p>
             <NewsletterForm />
           </div>
@@ -103,7 +120,9 @@ export async function SiteFooter() {
       <div className='border-t border-white/10'>
         <Container className='flex flex-col items-center justify-between gap-3 py-6 text-xs text-white/50 sm:flex-row'>
           <p>
-            © {new Date().getFullYear()} Mussoi. Todos os direitos reservados.
+            {format(messages.footer.rights, {
+              year: new Date().getFullYear(),
+            })}
           </p>
           <Sparkle className='size-2.5 text-white/40' />
           <p>{general.address}</p>

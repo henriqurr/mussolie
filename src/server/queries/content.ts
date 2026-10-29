@@ -2,6 +2,7 @@ import 'server-only';
 import { and, asc, eq } from 'drizzle-orm';
 import { cacheLife, cacheTag } from 'next/cache';
 
+import { PublishStatus } from '@/lib/catalog';
 import {
   homeSectionSchemas,
   isHomeSectionType,
@@ -58,7 +59,9 @@ export async function getPage(slug: string) {
   const [row] = await db
     .select()
     .from(pages)
-    .where(and(eq(pages.slug, slug), eq(pages.status, 'publicado')));
+    .where(
+      and(eq(pages.slug, slug), eq(pages.status, PublishStatus.Published))
+    );
   return row ?? null;
 }
 
@@ -70,7 +73,12 @@ export async function getFooterPages() {
   return db
     .select({ slug: pages.slug, title: pages.title })
     .from(pages)
-    .where(and(eq(pages.showInFooter, true), eq(pages.status, 'publicado')))
+    .where(
+      and(
+        eq(pages.showInFooter, true),
+        eq(pages.status, PublishStatus.Published)
+      )
+    )
     .orderBy(asc(pages.id));
 }
 
@@ -82,7 +90,7 @@ export async function listPublishedPages() {
   return db
     .select({ slug: pages.slug, updatedAt: pages.updatedAt })
     .from(pages)
-    .where(eq(pages.status, 'publicado'));
+    .where(eq(pages.status, PublishStatus.Published));
 }
 
 export async function getStores() {

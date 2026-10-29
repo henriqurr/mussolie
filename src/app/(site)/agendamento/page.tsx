@@ -6,13 +6,13 @@ import { Suspense } from 'react';
 import { AppointmentForm } from '@/components/site/forms/appointment-form';
 import { PageIntro } from '@/components/site/page-intro';
 import { Container } from '@/components/ui/container';
+import { messages } from '@/i18n';
 import { getProductBySlug } from '@/server/queries/catalog';
 import { getStores } from '@/server/queries/content';
 
 export const metadata: Metadata = {
-  title: 'Agendar visita privada',
-  description:
-    'Agende uma visita privada ao ateliê Mussoi para conhecer as peças com um especialista.',
+  title: messages.meta.appointment,
+  description: messages.meta.appointmentDescription,
 };
 
 export default function AppointmentPage({
@@ -20,15 +20,14 @@ export default function AppointmentPage({
 }: PageProps<'/agendamento'>) {
   return (
     <Container className='pb-20'>
-      <PageIntro title='Agendar visita privada'>
-        Atendimento individual, com tempo para experimentar, comparar pedras e
-        desenhar detalhes. Confirmamos o horário em até um dia útil.
+      <PageIntro title={messages.meta.appointment}>
+        {messages.forms.appointmentIntro}
       </PageIntro>
       <div className='grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20'>
         <div className='relative hidden aspect-[4/5] overflow-hidden bg-areia lg:block'>
           <Image
             src='https://images.unsplash.com/photo-1772442125263-c9dd28bbd938?auto=format&fit=crop&w=1400&q=80'
-            alt='Especialista analisando uma joia na bancada'
+            alt={messages.forms.appointmentImageAlt}
             fill
             sizes='45vw'
             className='object-cover'
@@ -63,9 +62,7 @@ async function AppointmentFormLoader({
       productSlug={product?.slug}
       productName={product ? `${product.name} (${product.sku})` : undefined}
       defaultMessage={
-        reason === 'personalizar'
-          ? 'Quero personalizar um anel de noivado.'
-          : undefined
+        reason === 'personalizar' ? messages.forms.customizeDefault : undefined
       }
       minDate={tomorrow}
     />

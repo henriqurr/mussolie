@@ -5,19 +5,20 @@ import { Suspense } from 'react';
 import { CheckoutForm } from '@/components/site/cart/checkout-form';
 import { PageIntro } from '@/components/site/page-intro';
 import { Container } from '@/components/ui/container';
+import { messages } from '@/i18n';
 import { shippingOptions } from '@/lib/cart-math';
 import { getCart } from '@/server/cart';
 import { getSettings } from '@/server/queries/content';
 
 export const metadata: Metadata = {
-  title: 'Finalizar compra',
+  title: messages.meta.checkout,
   robots: { index: false },
 };
 
 export default function CheckoutPage() {
   return (
     <Container className='pb-20'>
-      <PageIntro title='Finalizar compra' />
+      <PageIntro title={messages.meta.checkout} />
       <Suspense fallback={<div className='h-96 animate-pulse bg-areia' />}>
         <CheckoutContent />
       </Suspense>

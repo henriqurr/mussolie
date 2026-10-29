@@ -7,7 +7,8 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 import { Logo } from '@/components/brand/logo';
 import { Sparkle } from '@/components/brand/sparkle';
-import { SHAPES, STYLES } from '@/lib/catalog';
+import { messages } from '@/i18n';
+import { shapeOptions, styleOptions } from '@/lib/catalog';
 import { cn } from '@/lib/utils';
 
 import { ShapeIcon } from '../shape-icon';
@@ -27,8 +28,8 @@ type MenuCollection = {
 };
 
 export type HeaderMenu = {
-  noivas: MenuCategory[];
-  joias: MenuCategory[];
+  bridal: MenuCategory[];
+  jewelry: MenuCategory[];
   collections: MenuCollection[];
 };
 
@@ -36,29 +37,29 @@ type NavItem = {
   key: string;
   label: string;
   href: string;
-  panel?: 'noivado' | 'joias' | 'colecoes';
+  panel?: 'engagement' | 'jewelry' | 'collections';
 };
 
 export function buildNav(menu: HeaderMenu): NavItem[] {
-  const items: NavItem[] = menu.noivas.map((c) => ({
+  const items: NavItem[] = menu.bridal.map((c) => ({
     key: c.slug,
     label: c.name,
     href: `/${c.slug}`,
-    panel: c.slug === 'aneis-de-noivado' ? 'noivado' : undefined,
+    panel: c.slug === 'aneis-de-noivado' ? 'engagement' : undefined,
   }));
-  if (menu.joias.length)
+  if (menu.jewelry.length)
     items.push({
-      key: 'joias',
-      label: 'Joias',
-      href: `/${menu.joias[0].slug}`,
-      panel: 'joias',
+      key: 'jewelry',
+      label: messages.nav.jewelry,
+      href: `/${menu.jewelry[0].slug}`,
+      panel: 'jewelry',
     });
   if (menu.collections.length)
     items.push({
-      key: 'colecoes',
-      label: 'Coleções',
+      key: 'collections',
+      label: messages.nav.collections,
       href: '/colecoes',
-      panel: 'colecoes',
+      panel: 'collections',
     });
   return items;
 }
@@ -124,7 +125,7 @@ export function HeaderClient({
             <button
               type='button'
               className='-ml-2 p-2 lg:hidden'
-              aria-label='Abrir menu'
+              aria-label={messages.nav.openMenu}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen(true)}>
               <Menu className='size-5' strokeWidth={1.25} />
@@ -133,18 +134,18 @@ export function HeaderClient({
               href='/lojas'
               className='hidden items-center gap-1.5 hover:text-bordo lg:inline-flex'>
               <MapPin className='size-3.5' strokeWidth={1.25} />
-              Lojas
+              {messages.nav.stores}
             </Link>
             <Link
               href='/agendamento'
               className='hidden hover:text-bordo lg:inline'>
-              Agendar visita
+              {messages.nav.bookVisit}
             </Link>
           </div>
 
           <Link
             href='/'
-            aria-label='Mussoi, página inicial'
+            aria-label={messages.nav.home}
             className={cn(
               'block transition-[padding] duration-500',
               scrolled ? 'py-3' : 'py-4 lg:py-5'
@@ -161,13 +162,13 @@ export function HeaderClient({
           <div className='flex items-center justify-end gap-1 sm:gap-2'>
             <Link
               href='/busca'
-              aria-label='Buscar'
+              aria-label={messages.nav.search}
               className='p-2 hover:text-bordo'>
               <Search className='size-[18px]' strokeWidth={1.25} />
             </Link>
             <Link
               href='/favoritos'
-              aria-label='Favoritos'
+              aria-label={messages.nav.favorites}
               className='hidden p-2 hover:text-bordo sm:block'>
               <Heart className='size-[18px]' strokeWidth={1.25} />
             </Link>
@@ -176,7 +177,7 @@ export function HeaderClient({
         </div>
 
         <nav
-          aria-label='Principal'
+          aria-label={messages.nav.primary}
           className={cn(
             'hidden justify-center lg:flex',
             scrolled ? 'pb-2' : 'pb-3'
@@ -210,13 +211,13 @@ export function HeaderClient({
               ? 'visible translate-y-0 opacity-100'
               : 'invisible -translate-y-1 opacity-0'
           )}>
-          {active?.panel === 'noivado' && <EngagementPanel menu={menu} />}
-          {active?.panel === 'joias' && (
+          {active?.panel === 'engagement' && <EngagementPanel menu={menu} />}
+          {active?.panel === 'jewelry' && (
             <ImageGridPanel
-              items={menu.joias.map((c) => ({ ...c, href: `/${c.slug}` }))}
+              items={menu.jewelry.map((c) => ({ ...c, href: `/${c.slug}` }))}
             />
           )}
-          {active?.panel === 'colecoes' && (
+          {active?.panel === 'collections' && (
             <ImageGridPanel
               items={menu.collections.map((c) => ({
                 ...c,
@@ -237,7 +238,7 @@ export function HeaderClient({
 }
 
 function EngagementPanel({ menu }: { menu: HeaderMenu }) {
-  const category = menu.noivas.find((c) => c.slug === 'aneis-de-noivado');
+  const category = menu.bridal.find((c) => c.slug === 'aneis-de-noivado');
   return (
     <div className='mx-auto grid max-w-6xl grid-cols-[1.1fr_1fr_1fr] gap-12 px-8 py-10'>
       <Link href='/aneis-de-noivado' className='group block'>
@@ -253,13 +254,13 @@ function EngagementPanel({ menu }: { menu: HeaderMenu }) {
           ) : null}
         </div>
         <p className='mt-3 text-center text-sm'>
-          Ver todos os anéis de noivado
+          {messages.nav.viewAllEngagement}
         </p>
       </Link>
       <div>
-        <p className='heading-display mb-5 text-sm'>Estilos</p>
+        <p className='heading-display mb-5 text-sm'>{messages.nav.styles}</p>
         <ul className='grid grid-cols-2 gap-x-6 gap-y-3 text-sm'>
-          {STYLES.map((style) => (
+          {styleOptions().map((style) => (
             <li key={style.value}>
               <Link
                 href={`/aneis-de-noivado?estilo=${style.value}`}
@@ -273,13 +274,15 @@ function EngagementPanel({ menu }: { menu: HeaderMenu }) {
           href='/agendamento?motivo=personalizar'
           className='mt-8 inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm hover:border-ink'>
           <Sparkle className='size-2.5 text-bordo' />
-          Personalize seu anel
+          {messages.nav.customizeRing}
         </Link>
       </div>
       <div>
-        <p className='heading-display mb-5 text-sm'>Formatos da pedra</p>
+        <p className='heading-display mb-5 text-sm'>
+          {messages.nav.stoneShapes}
+        </p>
         <ul className='grid grid-cols-3 gap-4'>
-          {SHAPES.map((shape) => (
+          {shapeOptions().map((shape) => (
             <li key={shape.value}>
               <Link
                 href={`/aneis-de-noivado?formato=${shape.value}`}

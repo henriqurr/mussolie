@@ -6,12 +6,12 @@ import { WhatsappIcon } from '@/components/site/icons';
 import { PageIntro } from '@/components/site/page-intro';
 import { ButtonLink } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
+import { messages } from '@/i18n';
 import { getSettings } from '@/server/queries/content';
 
 export const metadata: Metadata = {
-  title: 'Fale com um consultor',
-  description:
-    'Tire dúvidas sobre anéis de noivado, alianças e joias com um consultor Mussoi.',
+  title: messages.meta.concierge,
+  description: messages.meta.conciergeDescription,
 };
 
 export default async function ConciergePage() {
@@ -20,19 +20,19 @@ export default async function ConciergePage() {
   const channels = [
     general.whatsapp && {
       icon: <WhatsappIcon className='size-5' />,
-      label: 'WhatsApp',
-      value: 'Resposta no horário comercial',
+      label: messages.concierge.whatsapp,
+      value: messages.concierge.whatsappHours,
       href: `https://wa.me/${general.whatsapp}`,
     },
     general.phone && {
       icon: <Phone className='size-5' strokeWidth={1.25} />,
-      label: 'Telefone',
+      label: messages.concierge.phone,
       value: general.phone,
       href: `tel:${general.phone.replace(/\D/g, '')}`,
     },
     general.email && {
       icon: <Mail className='size-5' strokeWidth={1.25} />,
-      label: 'E-mail',
+      label: messages.concierge.email,
       value: general.email,
       href: `mailto:${general.email}`,
     },
@@ -45,9 +45,8 @@ export default async function ConciergePage() {
 
   return (
     <Container className='pb-20'>
-      <PageIntro title='Fale com um consultor'>
-        Ajudamos a escolher a pedra, entender medidas e prazos, ou acompanhar um
-        pedido.
+      <PageIntro title={messages.meta.concierge}>
+        {messages.concierge.intro}
       </PageIntro>
       <div className='grid gap-14 lg:grid-cols-[1fr_1.4fr] lg:gap-20'>
         <aside className='flex flex-col gap-8'>
@@ -69,16 +68,18 @@ export default async function ConciergePage() {
             ))}
           </ul>
           <div className='bg-areia p-8'>
-            <p className='heading-display text-sm'>Prefere ver de perto?</p>
+            <p className='heading-display text-sm'>
+              {messages.concierge.preferInPerson}
+            </p>
             <p className='mt-2 text-sm text-fg-muted'>
-              Agende uma visita privada ao ateliê.
+              {messages.concierge.preferInPersonText}
             </p>
             <ButtonLink
               href='/agendamento'
               variant='dark'
               size='sm'
               className='mt-5'>
-              Agendar visita
+              {messages.concierge.book}
             </ButtonLink>
           </div>
         </aside>

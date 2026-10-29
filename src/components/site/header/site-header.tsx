@@ -2,6 +2,7 @@ import { ShoppingBag } from 'lucide-react';
 import Link from 'next/link';
 import { Suspense } from 'react';
 
+import { messages } from '@/i18n';
 import { getCartCount } from '@/server/cart';
 import { getMenu } from '@/server/queries/catalog';
 import { getSettings } from '@/server/queries/content';
@@ -17,13 +18,13 @@ export async function SiteHeader() {
   return (
     <HeaderClient
       menu={{
-        noivas: menu.noivas.map(({ id, slug, name, image }) => ({
+        bridal: menu.bridal.map(({ id, slug, name, image }) => ({
           id,
           slug,
           name,
           image,
         })),
-        joias: menu.joias.map(({ id, slug, name, image }) => ({
+        jewelry: menu.jewelry.map(({ id, slug, name, image }) => ({
           id,
           slug,
           name,
@@ -52,7 +53,7 @@ export async function SiteHeader() {
       cartSlot={
         <Link
           href='/sacola'
-          aria-label='Sacola'
+          aria-label={messages.nav.cart}
           className='relative p-2 hover:text-bordo'>
           <ShoppingBag className='size-[18px]' strokeWidth={1.25} />
           <Suspense fallback={null}>
@@ -69,7 +70,7 @@ async function CartBadge() {
   if (!count) return null;
   return (
     <span className='absolute top-0.5 right-0 flex size-4 items-center justify-center rounded-full bg-bordo text-[10px] text-white'>
-      <span className='sr-only'>Itens na sacola: </span>
+      <span className='sr-only'>{messages.nav.cartCount}</span>
       {count}
     </span>
   );

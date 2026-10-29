@@ -12,14 +12,17 @@ import {
   type SQL,
 } from 'drizzle-orm';
 
+import { PublishStatus } from '@/lib/catalog';
 import { db } from '@/server/db/client';
 import {
+  AppointmentStatus,
   appointments,
   categories,
   collections,
   contactMessages,
   homeSections,
   newsletterSubscribers,
+  OrderStatus,
   orders,
   pages,
   productRelations,
@@ -45,7 +48,7 @@ export async function getDashboardStats() {
     db
       .select({ value: count() })
       .from(appointments)
-      .where(eq(appointments.status, 'novo')),
+      .where(eq(appointments.status, AppointmentStatus.New)),
     db
       .select({ value: count() })
       .from(contactMessages)
@@ -56,7 +59,9 @@ export async function getDashboardStats() {
         total: sql<number>`coalesce(sum(${orders.totalCents}), 0)::int`,
       })
       .from(orders)
-      .where(and(eq(orders.status, 'pago'), gte(orders.createdAt, since))),
+      .where(
+        and(eq(orders.status, OrderStatus.Paid), gte(orders.createdAt, since))
+      ),
     db
       .select()
       .from(appointments)
@@ -86,7 +91,10 @@ export async function adminListProducts(filters: {
     const search = or(ilike(products.name, term), ilike(products.sku, term));
     if (search) conditions.push(search);
   }
-  if (filters.status === 'publicado' || filters.status === 'rascunho')
+  if (
+    filters.status === PublishStatus.Published ||
+    filters.status === PublishStatus.Draft
+  )
     conditions.push(eq(products.status, filters.status));
   if (filters.categoryId)
     conditions.push(eq(products.categoryId, filters.categoryId));
@@ -228,7 +236,7 @@ export async function adminGetStore(id: number) {
 }
 
 export async function adminListAppointments(status?: string) {
-  const valid = ['novo', 'confirmado', 'concluido', 'cancelado'] as const;
+  const valid = Object.values(AppointmentStatus);
   const where = valid.includes(status as (typeof valid)[number])
     ? eq(appointments.status, status as (typeof valid)[number])
     : undefined;
@@ -248,14 +256,7 @@ export async function adminListMessages() {
 }
 
 export async function adminListOrders(status?: string) {
-  const valid = [
-    'pendente',
-    'pago',
-    'recusado',
-    'enviado',
-    'entregue',
-    'cancelado',
-  ] as const;
+  const valid = Object.values(OrderStatus);
   const where = valid.includes(status as (typeof valid)[number])
     ? eq(orders.status, status as (typeof valid)[number])
     : undefined;

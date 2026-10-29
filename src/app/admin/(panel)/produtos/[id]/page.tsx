@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { ConfirmActionButton } from '@/components/admin/form-controls';
 import { ProductForm } from '@/components/admin/product-form';
 import { AdminLinkButton, AdminPageHeader } from '@/components/admin/ui';
+import { PublishStatus } from '@/lib/catalog';
 import { deleteProduct } from '@/server/actions/admin/products';
 import { requireAdminPage } from '@/server/auth-guard';
 import { adminGetProduct, adminProductOptions } from '@/server/queries/admin';
@@ -34,7 +35,7 @@ export default async function EditProductPage({
         back={{ href: '/admin/produtos', label: 'Produtos' }}
         actions={
           <>
-            {product.status === 'publicado' ? (
+            {product.status === PublishStatus.Published ? (
               <AdminLinkButton
                 href={`/produtos/${product.slug}`}
                 target='_blank'

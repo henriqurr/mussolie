@@ -10,7 +10,7 @@ export type PaymentRequest = {
 };
 
 export type PaymentResult = {
-  status: 'aprovado' | 'recusado' | 'pendente';
+  status: PaymentStatus;
   externalId: string;
   message?: string;
   pix?: { copyPaste: string; expiresAt: string };
@@ -21,4 +21,10 @@ export type PaymentResult = {
 export interface PaymentProvider {
   readonly id: string;
   createPayment(request: PaymentRequest): Promise<PaymentResult>;
+}
+
+export enum PaymentStatus {
+  Approved = 'approved',
+  Declined = 'declined',
+  Pending = 'pending',
 }

@@ -1,20 +1,20 @@
 type Tone = 'neutral' | 'success' | 'warning' | 'danger';
 
 export const ORDER_STATUS: Record<string, { label: string; tone: Tone }> = {
-  pendente: { label: 'Aguardando pagamento', tone: 'warning' },
-  pago: { label: 'Pago', tone: 'success' },
-  recusado: { label: 'Recusado', tone: 'danger' },
-  enviado: { label: 'Enviado', tone: 'neutral' },
-  entregue: { label: 'Entregue', tone: 'success' },
-  cancelado: { label: 'Cancelado', tone: 'danger' },
+  pending: { label: 'Aguardando pagamento', tone: 'warning' },
+  paid: { label: 'Pago', tone: 'success' },
+  declined: { label: 'Recusado', tone: 'danger' },
+  shipped: { label: 'Enviado', tone: 'neutral' },
+  delivered: { label: 'Entregue', tone: 'success' },
+  cancelled: { label: 'Cancelado', tone: 'danger' },
 };
 
 export const APPOINTMENT_STATUS: Record<string, { label: string; tone: Tone }> =
   {
-    novo: { label: 'Novo', tone: 'warning' },
-    confirmado: { label: 'Confirmado', tone: 'success' },
-    concluido: { label: 'Concluído', tone: 'neutral' },
-    cancelado: { label: 'Cancelado', tone: 'danger' },
+    new: { label: 'Novo', tone: 'warning' },
+    confirmed: { label: 'Confirmado', tone: 'success' },
+    completed: { label: 'Concluído', tone: 'neutral' },
+    cancelled: { label: 'Cancelado', tone: 'danger' },
   };
 
 export const toOptions = (map: Record<string, { label: string }>) =>

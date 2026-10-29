@@ -1,10 +1,10 @@
-CREATE TYPE "public"."category_group" AS ENUM('noivas', 'joias');--> statement-breakpoint
-CREATE TYPE "public"."metal" AS ENUM('ouro-amarelo', 'ouro-branco', 'ouro-rose', 'platina');--> statement-breakpoint
-CREATE TYPE "public"."price_mode" AS ENUM('exibir', 'sob_consulta');--> statement-breakpoint
-CREATE TYPE "public"."publish_status" AS ENUM('rascunho', 'publicado');--> statement-breakpoint
+CREATE TYPE "public"."category_group" AS ENUM('bridal', 'jewelry');--> statement-breakpoint
+CREATE TYPE "public"."metal" AS ENUM('yellow-gold', 'white-gold', 'rose-gold', 'platinum');--> statement-breakpoint
+CREATE TYPE "public"."price_mode" AS ENUM('display', 'on-request');--> statement-breakpoint
+CREATE TYPE "public"."publish_status" AS ENUM('draft', 'published');--> statement-breakpoint
 CREATE TYPE "public"."relation_kind" AS ENUM('matching', 'complete_look', 'related');--> statement-breakpoint
-CREATE TYPE "public"."appointment_status" AS ENUM('novo', 'confirmado', 'concluido', 'cancelado');--> statement-breakpoint
-CREATE TYPE "public"."order_status" AS ENUM('pendente', 'pago', 'recusado', 'enviado', 'entregue', 'cancelado');--> statement-breakpoint
+CREATE TYPE "public"."appointment_status" AS ENUM('new', 'confirmed', 'completed', 'cancelled');--> statement-breakpoint
+CREATE TYPE "public"."order_status" AS ENUM('pending', 'paid', 'declined', 'shipped', 'delivered', 'cancelled');--> statement-breakpoint
 CREATE TABLE "account" (
 	"id" text PRIMARY KEY NOT NULL,
 	"account_id" text NOT NULL,
@@ -123,11 +123,11 @@ CREATE TABLE "products" (
 	"collection_id" integer,
 	"style" text,
 	"shapes" text[] DEFAULT '{}' NOT NULL,
-	"price_mode" "price_mode" DEFAULT 'exibir' NOT NULL,
+	"price_mode" "price_mode" DEFAULT 'display' NOT NULL,
 	"sell_online" boolean DEFAULT false NOT NULL,
 	"featured" boolean DEFAULT false NOT NULL,
 	"is_new" boolean DEFAULT false NOT NULL,
-	"status" "publish_status" DEFAULT 'rascunho' NOT NULL,
+	"status" "publish_status" DEFAULT 'draft' NOT NULL,
 	"seo_title" text,
 	"seo_description" text,
 	"created_at" timestamp DEFAULT now() NOT NULL,
@@ -146,7 +146,7 @@ CREATE TABLE "appointments" (
 	"store_id" integer,
 	"product_slug" text,
 	"message" text,
-	"status" "appointment_status" DEFAULT 'novo' NOT NULL,
+	"status" "appointment_status" DEFAULT 'new' NOT NULL,
 	"created_at" timestamp DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
@@ -187,7 +187,7 @@ CREATE TABLE "pages" (
 	"excerpt" text,
 	"content" text DEFAULT '' NOT NULL,
 	"cover_image" text,
-	"status" "publish_status" DEFAULT 'rascunho' NOT NULL,
+	"status" "publish_status" DEFAULT 'draft' NOT NULL,
 	"show_in_footer" boolean DEFAULT false NOT NULL,
 	"seo_title" text,
 	"seo_description" text,
@@ -250,7 +250,7 @@ CREATE TABLE "order_items" (
 CREATE TABLE "orders" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"number" serial NOT NULL,
-	"status" "order_status" DEFAULT 'pendente' NOT NULL,
+	"status" "order_status" DEFAULT 'pending' NOT NULL,
 	"customer_name" text NOT NULL,
 	"customer_email" text NOT NULL,
 	"customer_phone" text NOT NULL,

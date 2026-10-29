@@ -11,17 +11,25 @@ import {
   timestamp,
 } from 'drizzle-orm/pg-core';
 
-export const categoryGroupEnum = pgEnum('category_group', ['noivas', 'joias']);
-export const metalEnum = pgEnum('metal', [
-  'ouro-amarelo',
-  'ouro-branco',
-  'ouro-rose',
-  'platina',
+import { CategoryGroup, Metal, PriceMode, PublishStatus } from '@/lib/catalog';
+
+export const categoryGroupEnum = pgEnum('category_group', [
+  CategoryGroup.Bridal,
+  CategoryGroup.Jewelry,
 ]);
-export const priceModeEnum = pgEnum('price_mode', ['exibir', 'sob_consulta']);
+export const metalEnum = pgEnum('metal', [
+  Metal.YellowGold,
+  Metal.WhiteGold,
+  Metal.RoseGold,
+  Metal.Platinum,
+]);
+export const priceModeEnum = pgEnum('price_mode', [
+  PriceMode.Display,
+  PriceMode.OnRequest,
+]);
 export const publishStatusEnum = pgEnum('publish_status', [
-  'rascunho',
-  'publicado',
+  PublishStatus.Draft,
+  PublishStatus.Published,
 ]);
 export const relationKindEnum = pgEnum('relation_kind', [
   'matching',
@@ -80,11 +88,11 @@ export const products = pgTable(
     }),
     style: text('style'),
     shapes: text('shapes').array().notNull().default([]),
-    priceMode: priceModeEnum('price_mode').notNull().default('exibir'),
+    priceMode: priceModeEnum('price_mode').notNull().default(PriceMode.Display),
     sellOnline: boolean('sell_online').notNull().default(false),
     featured: boolean('featured').notNull().default(false),
     isNew: boolean('is_new').notNull().default(false),
-    status: publishStatusEnum('status').notNull().default('rascunho'),
+    status: publishStatusEnum('status').notNull().default(PublishStatus.Draft),
     seoTitle: text('seo_title'),
     seoDescription: text('seo_description'),
     ...timestamps,

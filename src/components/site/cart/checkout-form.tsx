@@ -9,6 +9,7 @@ import {
   SelectInput,
   TextInput,
 } from '@/components/ui/form-field';
+import { format, messages } from '@/i18n';
 import { installmentOptions, type ShippingMethod } from '@/lib/cart-math';
 import { formatPrice } from '@/lib/format';
 import { cn } from '@/lib/utils';
@@ -57,9 +58,9 @@ export function CheckoutForm({
       noValidate
       className='grid gap-12 lg:grid-cols-[1fr_380px]'>
       <div className='flex flex-col gap-12'>
-        <Section title='Seus dados'>
+        <Section title={messages.checkout.yourDetails}>
           <Field
-            label='Nome completo'
+            label={messages.checkout.fullName}
             name='name'
             error={errors.name}
             className='sm:col-span-2'>
@@ -71,7 +72,10 @@ export function CheckoutForm({
               error={errors.name}
             />
           </Field>
-          <Field label='E-mail' name='email' error={errors.email}>
+          <Field
+            label={messages.checkout.email}
+            name='email'
+            error={errors.email}>
             <TextInput
               name='email'
               defaultValue={v.email}
@@ -81,7 +85,10 @@ export function CheckoutForm({
               error={errors.email}
             />
           </Field>
-          <Field label='Telefone' name='phone' error={errors.phone}>
+          <Field
+            label={messages.checkout.phone}
+            name='phone'
+            error={errors.phone}>
             <TextInput
               name='phone'
               defaultValue={v.phone}
@@ -91,7 +98,10 @@ export function CheckoutForm({
               error={errors.phone}
             />
           </Field>
-          <Field label='CPF ou CNPJ' name='document' error={errors.document}>
+          <Field
+            label={messages.checkout.document}
+            name='document'
+            error={errors.document}>
             <TextInput
               name='document'
               defaultValue={v.document}
@@ -102,8 +112,8 @@ export function CheckoutForm({
           </Field>
         </Section>
 
-        <Section title='Endereço de entrega'>
-          <Field label='CEP' name='zip' error={errors.zip}>
+        <Section title={messages.checkout.address}>
+          <Field label={messages.checkout.zip} name='zip' error={errors.zip}>
             <TextInput
               name='zip'
               defaultValue={v.zip}
@@ -114,7 +124,7 @@ export function CheckoutForm({
             />
           </Field>
           <Field
-            label='Rua'
+            label={messages.checkout.street}
             name='street'
             error={errors.street}
             className='sm:col-span-2'>
@@ -126,7 +136,10 @@ export function CheckoutForm({
               error={errors.street}
             />
           </Field>
-          <Field label='Número' name='number' error={errors.number}>
+          <Field
+            label={messages.checkout.number}
+            name='number'
+            error={errors.number}>
             <TextInput
               name='number'
               defaultValue={v.number}
@@ -134,14 +147,17 @@ export function CheckoutForm({
               error={errors.number}
             />
           </Field>
-          <Field label='Complemento' name='complement'>
+          <Field label={messages.checkout.complement} name='complement'>
             <TextInput
               name='complement'
               defaultValue={v.complement}
               autoComplete='address-line2'
             />
           </Field>
-          <Field label='Bairro' name='district' error={errors.district}>
+          <Field
+            label={messages.checkout.district}
+            name='district'
+            error={errors.district}>
             <TextInput
               name='district'
               defaultValue={v.district}
@@ -149,7 +165,7 @@ export function CheckoutForm({
               error={errors.district}
             />
           </Field>
-          <Field label='Cidade' name='city' error={errors.city}>
+          <Field label={messages.checkout.city} name='city' error={errors.city}>
             <TextInput
               name='city'
               defaultValue={v.city}
@@ -158,7 +174,10 @@ export function CheckoutForm({
               error={errors.city}
             />
           </Field>
-          <Field label='Estado (UF)' name='state' error={errors.state}>
+          <Field
+            label={messages.checkout.state}
+            name='state'
+            error={errors.state}>
             <TextInput
               name='state'
               defaultValue={v.state}
@@ -171,7 +190,9 @@ export function CheckoutForm({
         </Section>
 
         <fieldset>
-          <legend className='heading-display mb-6 text-base'>Entrega</legend>
+          <legend className='heading-display mb-6 text-base'>
+            {messages.checkout.shipping}
+          </legend>
           <div className='grid gap-3'>
             {shippingOptions.map((option) => (
               <label
@@ -197,7 +218,9 @@ export function CheckoutForm({
                   </span>
                 </span>
                 <span className='text-sm'>
-                  {option.cents ? formatPrice(option.cents) : 'Grátis'}
+                  {option.cents
+                    ? formatPrice(option.cents)
+                    : messages.checkout.free}
                 </span>
               </label>
             ))}
@@ -205,32 +228,34 @@ export function CheckoutForm({
         </fieldset>
 
         <fieldset>
-          <legend className='heading-display mb-6 text-base'>Pagamento</legend>
+          <legend className='heading-display mb-6 text-base'>
+            {messages.checkout.payment}
+          </legend>
           <div className='mb-6 flex gap-2'>
             {pixEnabled ? (
               <PaymentTab
                 active={payment === 'pix'}
                 onClick={() => setPayment('pix')}>
-                Pix
+                {messages.checkout.pix}
               </PaymentTab>
             ) : null}
             {cardEnabled ? (
               <PaymentTab
                 active={payment === 'cartao'}
                 onClick={() => setPayment('cartao')}>
-                Cartão de crédito
+                {messages.checkout.card}
               </PaymentTab>
             ) : null}
           </div>
           <input type='hidden' name='paymentMethod' value={payment} />
           {payment === 'pix' ? (
             <p className='bg-areia px-5 py-4 text-sm text-fg-muted'>
-              O código Pix aparece na próxima tela e vale por 30 minutos.
+              {messages.checkout.pixNote}
             </p>
           ) : (
             <div className='grid gap-6 sm:grid-cols-2'>
               <Field
-                label='Número do cartão'
+                label={messages.checkout.cardNumber}
                 name='cardNumber'
                 error={errors.cardNumber}
                 className='sm:col-span-2'>
@@ -243,7 +268,7 @@ export function CheckoutForm({
                 />
               </Field>
               <Field
-                label='Nome impresso'
+                label={messages.checkout.cardName}
                 name='cardName'
                 error={errors.cardName}
                 className='sm:col-span-2'>
@@ -255,18 +280,21 @@ export function CheckoutForm({
                 />
               </Field>
               <Field
-                label='Validade (MM/AA)'
+                label={messages.checkout.cardExpiry}
                 name='cardExpiry'
                 error={errors.cardExpiry}>
                 <TextInput
                   name='cardExpiry'
                   defaultValue={v.cardExpiry}
-                  placeholder='MM/AA'
+                  placeholder={messages.checkout.cardExpiryPlaceholder}
                   autoComplete='cc-exp'
                   error={errors.cardExpiry}
                 />
               </Field>
-              <Field label='CVV' name='cardCvv' error={errors.cardCvv}>
+              <Field
+                label={messages.checkout.cvv}
+                name='cardCvv'
+                error={errors.cardCvv}>
                 <TextInput
                   name='cardCvv'
                   defaultValue={v.cardCvv}
@@ -276,7 +304,7 @@ export function CheckoutForm({
                 />
               </Field>
               <Field
-                label='Parcelas'
+                label={messages.checkout.installments}
                 name='installments'
                 className='sm:col-span-2'>
                 <SelectInput
@@ -284,15 +312,17 @@ export function CheckoutForm({
                   defaultValue={v.installments ?? '1'}>
                   {installmentOptions(total, maxInstallments).map((o) => (
                     <option key={o.count} value={o.count}>
-                      {o.count}x de {formatPrice(o.valueCents)} sem juros
+                      {format(messages.checkout.installment, {
+                        count: o.count,
+                        price: formatPrice(o.valueCents),
+                      })}
                     </option>
                   ))}
                 </SelectInput>
               </Field>
               {isMock ? (
                 <p className='text-xs text-fg-muted sm:col-span-2'>
-                  Ambiente de teste: qualquer cartão é aprovado, exceto 4000
-                  0000 0000 0002 (recusado).
+                  {messages.checkout.mockNote}
                 </p>
               ) : null}
             </div>
@@ -301,18 +331,24 @@ export function CheckoutForm({
       </div>
 
       <aside className='h-fit bg-areia p-8 lg:sticky lg:top-40'>
-        <h2 className='heading-display mb-6 text-base'>Resumo</h2>
+        <h2 className='heading-display mb-6 text-base'>
+          {messages.checkout.summary}
+        </h2>
         <dl className='space-y-3 text-sm'>
           <div className='flex justify-between'>
-            <dt className='text-fg-muted'>Subtotal</dt>
+            <dt className='text-fg-muted'>{messages.checkout.subtotal}</dt>
             <dd>{formatPrice(subtotalCents)}</dd>
           </div>
           <div className='flex justify-between'>
-            <dt className='text-fg-muted'>Entrega</dt>
-            <dd>{shippingCents ? formatPrice(shippingCents) : 'Grátis'}</dd>
+            <dt className='text-fg-muted'>{messages.checkout.shipping}</dt>
+            <dd>
+              {shippingCents
+                ? formatPrice(shippingCents)
+                : messages.checkout.free}
+            </dd>
           </div>
           <div className='flex justify-between border-t border-line pt-3 text-base'>
-            <dt>Total</dt>
+            <dt>{messages.checkout.total}</dt>
             <dd>{formatPrice(total)}</dd>
           </div>
         </dl>
@@ -325,10 +361,10 @@ export function CheckoutForm({
             disabled={pending}
             className='w-full'>
             {pending
-              ? 'Processando…'
+              ? messages.checkout.processing
               : payment === 'pix'
-                ? 'Gerar Pix'
-                : 'Pagar com cartão'}
+                ? messages.checkout.payPix
+                : messages.checkout.payCard}
           </Button>
         </div>
       </aside>

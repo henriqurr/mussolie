@@ -14,6 +14,8 @@ import { AccordionItem } from '@/components/ui/accordion';
 import { ButtonLink } from '@/components/ui/button';
 import { Carousel } from '@/components/ui/carousel';
 import { Container, SectionTitle } from '@/components/ui/container';
+import { format, messages } from '@/i18n';
+import { PriceMode } from '@/lib/catalog';
 import {
   getProductBySlug,
   getRelatedProducts,
@@ -73,8 +75,8 @@ async function ProductContent({
     'sku': product.sku,
     'description': product.subtitle,
     'image': product.images.map((i) => i.url),
-    'brand': { '@type': 'Brand', 'name': 'Mussoi' },
-    ...(product.priceMode === 'exibir' && prices.length
+    'brand': { '@type': 'Brand', 'name': messages.meta.siteName },
+    ...(product.priceMode === PriceMode.Display && prices.length
       ? {
           offers: {
             '@type': 'AggregateOffer',
@@ -89,10 +91,16 @@ async function ProductContent({
   const tabs = [
     {
       key: 'matching',
-      label: isSetting ? 'Alianças combinando' : 'Combina com',
+      label: isSetting
+        ? messages.product.matchingBands
+        : messages.product.pairsWith,
       items: related.matching,
     },
-    { key: 'look', label: 'Complete o look', items: related.complete_look },
+    {
+      key: 'look',
+      label: messages.product.completeLook,
+      items: related.complete_look,
+    },
   ]
     .filter((t) => t.items.length)
     .map((t) => ({
@@ -123,11 +131,11 @@ async function ProductContent({
             href={`/${product.category.slug}`}
             className='inline-flex items-center gap-1 text-xs text-fg-muted hover:text-fg'>
             <ChevronLeft className='size-3.5' strokeWidth={1.25} />
-            Voltar
+            {messages.product.back}
           </Link>
           <Breadcrumbs
             items={[
-              { href: '/', label: 'Início' },
+              { href: '/', label: messages.meta.home },
               {
                 href: `/${product.category.slug}`,
                 label: product.category.name,
@@ -161,7 +169,9 @@ async function ProductContent({
               <Link
                 href={`/colecoes/${product.collection.slug}`}
                 className='mt-1 inline-block text-xs text-fg-muted underline-offset-4 hover:underline'>
-                Coleção {product.collection.name}
+                {format(messages.product.collection, {
+                  name: product.collection.name,
+                })}
               </Link>
             ) : null}
 
@@ -179,57 +189,55 @@ async function ProductContent({
             </div>
 
             <div className='mt-8 flex flex-col items-center gap-3 bg-areia px-6 py-6 text-center'>
-              <p className='heading-display text-sm'>Encontre uma loja</p>
+              <p className='heading-display text-sm'>
+                {messages.product.findStore}
+              </p>
               <p className='text-xs text-fg-muted'>
-                Veja a peça pessoalmente com um especialista.
+                {messages.product.findStoreText}
               </p>
               <ButtonLink href='/lojas' variant='outline' size='sm'>
                 <MapPin className='size-3.5' strokeWidth={1.25} />
-                Ver lojas
+                {messages.product.viewStores}
               </ButtonLink>
             </div>
 
             <div className='mt-6'>
               {product.description ? (
-                <AccordionItem title='Descrição' defaultOpen>
+                <AccordionItem title={messages.product.description} defaultOpen>
                   <div
                     className='prose-mussoi text-sm'
                     dangerouslySetInnerHTML={{ __html: product.description }}
                   />
                 </AccordionItem>
               ) : null}
-              <AccordionItem title='Como funciona a experiência Mussoi'>
+              <AccordionItem title={messages.product.experience}>
                 <ol className='space-y-4'>
                   <li>
                     <strong className='font-medium text-fg'>
-                      1. Escolha on-line.
+                      {messages.product.step1Title}
                     </strong>{' '}
-                    Explore estilos, metais e acabamentos. Alianças e joias
-                    disponíveis podem ser compradas pelo site.
+                    {messages.product.step1Text}
                   </li>
                   <li>
                     <strong className='font-medium text-fg'>
-                      2. Personalize com um especialista.
+                      {messages.product.step2Title}
                     </strong>{' '}
-                    Na visita escolhemos juntos a pedra central, a medida e os
-                    detalhes finais.
+                    {messages.product.step2Text}
                   </li>
                   <li>
                     <strong className='font-medium text-fg'>
-                      3. Feito à mão no ateliê.
+                      {messages.product.step3Title}
                     </strong>{' '}
-                    Sua peça é produzida pelos nossos ourives e entregue com
-                    certificado de garantia.
+                    {messages.product.step3Text}
                   </li>
                 </ol>
               </AccordionItem>
-              <AccordionItem title='Garantia e cuidados'>
-                Garantia vitalícia contra defeitos de fabricação, limpeza
-                gratuita no primeiro ano e estojo Mussoi.{' '}
+              <AccordionItem title={messages.product.care}>
+                {messages.product.careText}{' '}
                 <Link
                   href='/p/cuidados'
                   className='text-fg underline underline-offset-4'>
-                  Como cuidar da sua joia
+                  {messages.product.careLink}
                 </Link>
               </AccordionItem>
             </div>
@@ -248,7 +256,10 @@ async function ProductContent({
       {related.related.length ? (
         <section className='border-t border-line py-16'>
           <Container>
-            <Carousel title={<SectionTitle>Estilos relacionados</SectionTitle>}>
+            <Carousel
+              title={
+                <SectionTitle>{messages.product.relatedStyles}</SectionTitle>
+              }>
               {related.related.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}

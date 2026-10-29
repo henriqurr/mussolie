@@ -4,6 +4,7 @@ import { and, eq, inArray, notInArray } from 'drizzle-orm';
 import { updateTag } from 'next/cache';
 import { redirect } from 'next/navigation';
 
+import { PublishStatus } from '@/lib/catalog';
 import { slugify } from '@/lib/utils';
 import { productSchema } from '@/lib/validators/admin';
 import {
@@ -189,7 +190,9 @@ export async function setProductsStatus(formData: FormData) {
   await requireRole('editor');
   const ids = formData.getAll('ids').map(Number).filter(Number.isInteger);
   const status =
-    formData.get('status') === 'publicado' ? 'publicado' : 'rascunho';
+    formData.get('status') === PublishStatus.Published
+      ? PublishStatus.Published
+      : PublishStatus.Draft;
   if (!ids.length) return;
   await db.update(products).set({ status }).where(inArray(products.id, ids));
   invalidateProduct();

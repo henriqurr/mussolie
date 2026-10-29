@@ -8,6 +8,7 @@ import { formatDateTime, formatPrice } from '@/lib/format';
 import { updateOrderStatus } from '@/server/actions/admin/inbox';
 import { requireAdminPage } from '@/server/auth-guard';
 import { adminGetOrder } from '@/server/queries/admin';
+import { PaymentStatus } from '@/server/services/payment/types';
 
 // Admin pages read the session on every request; they are never prerendered.
 export const instant = false;
@@ -131,9 +132,9 @@ export default async function OrderDetailPage({
                   </span>
                   <StatusBadge
                     tone={
-                      p.status === 'aprovado'
+                      p.status === PaymentStatus.Approved
                         ? 'success'
-                        : p.status === 'recusado'
+                        : p.status === PaymentStatus.Declined
                           ? 'danger'
                           : 'warning'
                     }>
