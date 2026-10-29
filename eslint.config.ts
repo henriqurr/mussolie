@@ -15,6 +15,8 @@ const config = [
       'build/**',
       '.data/**',
       '.agents/**',
+      '.claude/**',
+      '.cursor/**',
     ],
   },
   eslint.configs.recommended,
@@ -94,6 +96,12 @@ const config = [
     files: ['**/*.test.ts', '**/*.test.tsx'],
     rules: {
       '@typescript-eslint/no-non-null-assertion': 'off',
+    },
+  },
+  {
+    files: ['**/opengraph-image.tsx', '**/twitter-image.tsx', '**/icon.tsx'],
+    rules: {
+      '@next/next/no-img-element': 'off',
     },
   },
   prettierConfig,
