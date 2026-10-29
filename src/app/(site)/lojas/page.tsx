@@ -26,7 +26,7 @@ export default async function StoresPage() {
         <ul className='grid gap-10 md:grid-cols-2'>
           {stores.map((store) => (
             <li key={store.id} className='flex flex-col border border-line'>
-              <div className='relative aspect-[16/9] bg-areia'>
+              <div className='relative aspect-video bg-areia'>
                 {store.image ? (
                   <Image
                     src={store.image}
@@ -73,7 +73,7 @@ export default async function StoresPage() {
                   <ButtonLink href='/agendamento' variant='dark' size='sm'>
                     {messages.stores.book}
                   </ButtonLink>
-                  {store.whatsapp ? (
+                  {store.whatsapp && (
                     <a
                       href={`https://wa.me/${store.whatsapp}`}
                       target='_blank'
@@ -82,8 +82,8 @@ export default async function StoresPage() {
                       <WhatsappIcon className='size-4' />
                       {messages.stores.whatsapp}
                     </a>
-                  ) : null}
-                  {store.mapUrl ? (
+                  )}
+                  {store.mapUrl && (
                     <a
                       href={store.mapUrl}
                       target='_blank'
@@ -91,7 +91,7 @@ export default async function StoresPage() {
                       className='inline-flex h-9 items-center px-2 text-xs underline underline-offset-4'>
                       {messages.stores.map}
                     </a>
-                  ) : null}
+                  )}
                 </div>
               </div>
             </li>

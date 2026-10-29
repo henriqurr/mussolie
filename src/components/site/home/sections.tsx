@@ -1,3 +1,4 @@
+import type { Route } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -101,7 +102,10 @@ export function FeatureBannerSection({ data }: { data: FeatureBannerData }) {
         {data.text && (
           <p className='max-w-xs text-sm text-white/70'>{data.text}</p>
         )}
-        <ButtonLink href={data.ctaHref} variant='light' className='mt-2'>
+        <ButtonLink
+          href={data.ctaHref as Route}
+          variant='light'
+          className='mt-2'>
           {data.ctaLabel}
         </ButtonLink>
       </div>
@@ -125,10 +129,12 @@ export function ConciergeSection({ data }: { data: ConciergeData }) {
           {data.title}
         </h2>
         <div className='flex flex-wrap gap-3'>
-          <ButtonLink href={data.primaryHref} variant='light'>
+          <ButtonLink href={data.primaryHref as Route} variant='light'>
             {data.primaryLabel}
           </ButtonLink>
-          <ButtonLink href={data.secondaryHref} variant='outline-light'>
+          <ButtonLink
+            href={data.secondaryHref as Route}
+            variant='outline-light'>
             {data.secondaryLabel}
           </ButtonLink>
         </div>

@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Route } from 'next';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
@@ -73,7 +73,7 @@ async function CollectionContent({
           ]}
         />
         <ProductListing
-          basePath={`/colecoes/${collection.slug}`}
+          basePath={`/colecoes/${collection.slug}` as Route}
           scope={{ collectionId: collection.id }}
           searchParams={await searchParams}
           showCollectionFilter={false}

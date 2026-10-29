@@ -1,3 +1,4 @@
+import type { Route } from 'next';
 import { cacheLife, cacheTag } from 'next/cache';
 import Link from 'next/link';
 
@@ -5,6 +6,7 @@ import { Logo } from '@/components/brand/logo';
 import { Sparkle } from '@/components/brand/sparkle';
 import { Container } from '@/components/ui/container';
 import { format, messages } from '@/i18n';
+import { route } from '@/lib/route';
 import { getFooterPages, getSettings } from '@/server/queries/content';
 import { TAGS } from '@/server/queries/tags';
 
@@ -33,24 +35,24 @@ export async function SiteFooter() {
     'termos-de-uso',
     'trocas-e-devolucoes',
   ]);
-  const careLinks = [
+  const careLinks: { href: Route; label: string }[] = [
     { href: '/concierge', label: messages.footer.talk },
     { href: '/agendamento', label: messages.footer.book },
     { href: '/lojas', label: messages.footer.stores },
     ...pages
       .filter((p) => !legalSlugs.has(p.slug) && p.slug !== 'sobre')
-      .map((p) => ({ href: `/p/${p.slug}`, label: p.title })),
+      .map((p) => ({ href: `/p/${p.slug}` as Route, label: p.title })),
   ];
-  const houseLinks = [
-    { href: '/p/sobre', label: messages.footer.about },
-    { href: '/p/nosso-atelie', label: messages.footer.atelier },
-    { href: '/p/filosofia', label: messages.footer.philosophy },
-    { href: '/p/origem-responsavel', label: messages.footer.origin },
+  const houseLinks: { href: Route; label: string }[] = [
+    { href: route('/p/sobre'), label: messages.footer.about },
+    { href: route('/p/nosso-atelie'), label: messages.footer.atelier },
+    { href: route('/p/filosofia'), label: messages.footer.philosophy },
+    { href: route('/p/origem-responsavel'), label: messages.footer.origin },
     { href: '/colecoes', label: messages.footer.collections },
   ];
-  const legalLinks = pages
+  const legalLinks: { href: Route; label: string }[] = pages
     .filter((p) => legalSlugs.has(p.slug))
-    .map((p) => ({ href: `/p/${p.slug}`, label: p.title }));
+    .map((p) => ({ href: `/p/${p.slug}` as Route, label: p.title }));
 
   const socials = [
     {
@@ -137,7 +139,7 @@ function FooterColumn({
   links,
 }: {
   title: string;
-  links: { href: string; label: string }[];
+  links: { href: Route; label: string }[];
 }) {
   return (
     <div>

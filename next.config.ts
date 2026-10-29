@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   reactStrictMode: true,
   poweredByHeader: false,
-  typedRoutes: false,
+  typedRoutes: true,
   images: {
     qualities: [75, 90],
     remotePatterns: [

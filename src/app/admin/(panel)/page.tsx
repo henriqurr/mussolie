@@ -1,3 +1,4 @@
+import type { Route } from 'next';
 import Link from 'next/link';
 
 import { ORDER_STATUS, APPOINTMENT_STATUS } from '@/components/admin/status';
@@ -13,7 +14,7 @@ export default async function DashboardPage() {
   const session = await requireAdminPage();
   const stats = await getDashboardStats();
 
-  const tiles = [
+  const tiles: { label: string; value: string | number; href: Route }[] = [
     {
       label: 'Agendamentos novos',
       value: stats.newAppointments,

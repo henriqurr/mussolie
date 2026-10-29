@@ -17,6 +17,8 @@ import {
   Users,
   X,
 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import type { Route } from 'next';
 import Link from 'next/link';
 import { useState } from 'react';
 
@@ -24,7 +26,11 @@ import { Logo } from '@/components/brand/logo';
 import { cn } from '@/lib/utils';
 import { signOut } from '@/server/actions/admin/auth';
 
-const groups = [
+const groups: {
+  label: string;
+  adminOnly?: boolean;
+  items: { href: Route; label: string; icon: LucideIcon }[];
+}[] = [
   {
     label: 'Conteúdo',
     items: [

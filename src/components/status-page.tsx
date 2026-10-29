@@ -1,3 +1,5 @@
+import type { Route } from 'next';
+
 import { SparkleDivider } from '@/components/brand/sparkle';
 import { Button, ButtonLink } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
@@ -6,7 +8,7 @@ type StatusAction =
   | {
       kind: 'link';
       label: string;
-      href: string;
+      href: Route;
       variant?: 'dark' | 'outline';
     }
   | {

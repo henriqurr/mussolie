@@ -47,7 +47,7 @@ async function ContentPageBody({
 
   return (
     <article>
-      {page.coverImage ? (
+      {page.coverImage && (
         <div className='relative h-[42vh] min-h-72 bg-areia'>
           <Image
             src={page.coverImage}
@@ -58,14 +58,14 @@ async function ContentPageBody({
             className='object-cover'
           />
         </div>
-      ) : null}
+      )}
       <Container className='flex flex-col items-center py-16'>
         <header className='flex flex-col items-center gap-4 text-center'>
           <h1 className='heading-display text-2xl sm:text-3xl'>{page.title}</h1>
           <SparkleDivider />
-          {page.excerpt ? (
+          {page.excerpt && (
             <p className='max-w-xl text-fg-muted'>{page.excerpt}</p>
-          ) : null}
+          )}
         </header>
         <div
           className='prose-mussoi mt-12 w-full'

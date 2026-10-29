@@ -1,3 +1,4 @@
+import type { Route } from 'next';
 import Link from 'next/link';
 
 import { cn } from '@/lib/utils';
@@ -7,7 +8,7 @@ export function StatusTabs({
   current,
   options,
 }: {
-  base: string;
+  base: Route;
   current: string;
   options: { value: string; label: string }[];
 }) {
@@ -16,7 +17,7 @@ export function StatusTabs({
       {[{ value: '', label: 'Todos' }, ...options].map((o) => (
         <Link
           key={o.value}
-          href={o.value ? `${base}?status=${o.value}` : base}
+          href={(o.value ? `${base}?status=${o.value}` : base) as Route}
           className={cn(
             'rounded-full px-3 py-1.5 text-xs',
             current === o.value

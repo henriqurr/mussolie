@@ -1,4 +1,5 @@
 import { ShoppingBag } from 'lucide-react';
+import type { Route } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
 
@@ -41,7 +42,9 @@ export async function SiteHeader() {
         announcement.enabled && announcement.text ? (
           <div className='bg-espresso px-4 py-2 text-center text-xs tracking-wide text-white/90'>
             {announcement.href ? (
-              <Link href={announcement.href} className='hover:text-white'>
+              <Link
+                href={announcement.href as Route}
+                className='hover:text-white'>
                 {announcement.text}
               </Link>
             ) : (

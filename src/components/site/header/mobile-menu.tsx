@@ -1,6 +1,7 @@
 'use client';
 
 import { ChevronDown, X } from 'lucide-react';
+import type { Route } from 'next';
 import Link from 'next/link';
 import { useEffect } from 'react';
 
@@ -34,16 +35,22 @@ export function MobileMenu({
   const groups = [
     {
       label: messages.nav.bridal,
-      links: menu.bridal.map((c) => ({ href: `/${c.slug}`, label: c.name })),
+      links: menu.bridal.map((c) => ({
+        href: `/${c.slug}` as Route,
+        label: c.name,
+      })),
     },
     {
       label: messages.nav.jewelry,
-      links: menu.jewelry.map((c) => ({ href: `/${c.slug}`, label: c.name })),
+      links: menu.jewelry.map((c) => ({
+        href: `/${c.slug}` as Route,
+        label: c.name,
+      })),
     },
     {
       label: messages.nav.collections,
       links: menu.collections.map((c) => ({
-        href: `/colecoes/${c.slug}`,
+        href: `/colecoes/${c.slug}` as Route,
         label: c.name,
       })),
     },

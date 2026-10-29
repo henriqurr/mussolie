@@ -1,6 +1,7 @@
 'use server';
 
 import { APIError } from 'better-auth/api';
+import type { Route } from 'next';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
@@ -56,7 +57,7 @@ export async function signIn(
   const next = parsed.data.next;
   redirect(
     next && next.startsWith('/admin') && !next.startsWith('//')
-      ? next
+      ? (next as Route)
       : '/admin'
   );
 }

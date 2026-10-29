@@ -1,5 +1,5 @@
 import { ChevronLeft, MapPin } from 'lucide-react';
-import type { Metadata } from 'next';
+import type { Metadata, Route } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
@@ -137,7 +137,7 @@ async function ProductContent({
             items={[
               { href: '/', label: messages.meta.home },
               {
-                href: `/${product.category.slug}`,
+                href: `/${product.category.slug}` as Route,
                 label: product.category.name,
               },
               { label: product.sku },

@@ -1,3 +1,4 @@
+import type { Route } from 'next';
 import Link from 'next/link';
 import type { ComponentProps, ReactNode } from 'react';
 
@@ -17,7 +18,7 @@ export function AdminPageHeader({
   title: string;
   description?: ReactNode;
   actions?: ReactNode;
-  back?: { href: string; label: string };
+  back?: { href: Route; label: string };
 }) {
   return (
     <div className='mb-8 flex flex-wrap items-end justify-between gap-4'>
@@ -65,12 +66,18 @@ export function AdminButton({
   return <button className={adminButton(variant, className)} {...props} />;
 }
 
-export function AdminLinkButton({
+export function AdminLinkButton<T extends string>({
   variant,
   className,
+  href,
   ...props
-}: ComponentProps<typeof Link> & { variant?: keyof typeof buttonVariants }) {
-  return <Link className={adminButton(variant, className)} {...props} />;
+}: Omit<ComponentProps<typeof Link>, 'href'> & {
+  variant?: keyof typeof buttonVariants;
+  href: Route<T>;
+}) {
+  return (
+    <Link href={href} className={adminButton(variant, className)} {...props} />
+  );
 }
 
 export function Card({

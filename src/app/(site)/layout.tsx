@@ -7,7 +7,7 @@ export default function SiteLayout({ children }: LayoutProps<'/'>) {
     <>
       <a
         href='#conteudo'
-        className='sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:px-4 focus:py-2'>
+        className='sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-60 focus:bg-white focus:px-4 focus:py-2'>
         Pular para o conteúdo
       </a>
       <SiteHeader />

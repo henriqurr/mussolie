@@ -1,6 +1,7 @@
 'use client';
 
 import { Heart, MapPin, Menu, Search } from 'lucide-react';
+import type { Route } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
@@ -36,7 +37,7 @@ export type HeaderMenu = {
 type NavItem = {
   key: string;
   label: string;
-  href: string;
+  href: Route;
   panel?: 'engagement' | 'jewelry' | 'collections';
 };
 
@@ -44,14 +45,14 @@ export function buildNav(menu: HeaderMenu): NavItem[] {
   const items: NavItem[] = menu.bridal.map((c) => ({
     key: c.slug,
     label: c.name,
-    href: `/${c.slug}`,
+    href: `/${c.slug}` as Route,
     panel: c.slug === 'aneis-de-noivado' ? 'engagement' : undefined,
   }));
   if (menu.jewelry.length)
     items.push({
       key: 'jewelry',
       label: messages.nav.jewelry,
-      href: `/${menu.jewelry[0].slug}`,
+      href: `/${menu.jewelry[0].slug}` as Route,
       panel: 'jewelry',
     });
   if (menu.collections.length)
@@ -214,14 +215,17 @@ export function HeaderClient({
           {active?.panel === 'engagement' && <EngagementPanel menu={menu} />}
           {active?.panel === 'jewelry' && (
             <ImageGridPanel
-              items={menu.jewelry.map((c) => ({ ...c, href: `/${c.slug}` }))}
+              items={menu.jewelry.map((c) => ({
+                ...c,
+                href: `/${c.slug}` as Route,
+              }))}
             />
           )}
           {active?.panel === 'collections' && (
             <ImageGridPanel
               items={menu.collections.map((c) => ({
                 ...c,
-                href: `/colecoes/${c.slug}`,
+                href: `/colecoes/${c.slug}` as Route,
               }))}
             />
           )}
@@ -303,7 +307,7 @@ function EngagementPanel({ menu }: { menu: HeaderMenu }) {
 function ImageGridPanel({
   items,
 }: {
-  items: { slug: string; name: string; image: string | null; href: string }[];
+  items: { slug: string; name: string; image: string | null; href: Route }[];
 }) {
   return (
     <ul className='mx-auto grid max-w-6xl grid-cols-4 gap-6 px-8 py-10'>

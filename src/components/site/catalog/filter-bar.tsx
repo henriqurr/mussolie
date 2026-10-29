@@ -1,6 +1,7 @@
 'use client';
 
 import { Check, ChevronDown, X } from 'lucide-react';
+import type { Route } from 'next';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
@@ -20,7 +21,7 @@ export type FilterGroup = {
 type Current = Record<string, string | undefined>;
 
 function hrefWith(
-  basePath: string,
+  basePath: Route,
   current: Current,
   param: string,
   value: string | undefined
@@ -30,7 +31,7 @@ function hrefWith(
   if (value) params.set(param, value);
   else params.delete(param);
   const query = params.toString();
-  return query ? `${basePath}?${query}` : basePath;
+  return (query ? `${basePath}?${query}` : basePath) as Route;
 }
 
 /** Filter + sort bar. State lives in the URL so filtered listings are shareable and cacheable. */
@@ -41,7 +42,7 @@ export function FilterBar({
   current,
   total,
 }: {
-  basePath: string;
+  basePath: Route;
   groups: FilterGroup[];
   sortOptions: FilterOption[];
   current: Current;
@@ -176,7 +177,9 @@ export function FilterBar({
           ))}
           <Link
             href={
-              current.ordem ? `${basePath}?ordem=${current.ordem}` : basePath
+              (current.ordem
+                ? `${basePath}?ordem=${current.ordem}`
+                : basePath) as Route
             }
             scroll={false}
             className='text-xs underline underline-offset-4'>

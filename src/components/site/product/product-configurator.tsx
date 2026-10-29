@@ -1,5 +1,6 @@
 'use client';
 
+import type { Route } from 'next';
 import Link from 'next/link';
 import { useActionState, useState } from 'react';
 
@@ -76,7 +77,7 @@ export function ProductConfigurator({
     selected.stock > 0;
   const selectedMetalLabel = metals.find((m) => m.value === metal)?.label;
 
-  const appointmentHref = `/agendamento?produto=${slug}`;
+  const appointmentHref = `/agendamento?produto=${slug}` as Route;
   const whatsappText = encodeURIComponent(
     format(messages.product.whatsappText, {
       name,

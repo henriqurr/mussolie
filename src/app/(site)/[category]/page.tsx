@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Route } from 'next';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
@@ -75,7 +75,7 @@ async function CategoryContent({
           ]}
         />
         <ProductListing
-          basePath={`/${category.slug}`}
+          basePath={`/${category.slug}` as Route}
           scope={{ categoryId: category.id }}
           searchParams={await searchParams}
         />

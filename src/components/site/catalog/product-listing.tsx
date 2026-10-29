@@ -1,3 +1,4 @@
+import type { Route } from 'next';
 import Link from 'next/link';
 
 import { ButtonLink } from '@/components/ui/button';
@@ -39,7 +40,7 @@ export async function ProductListing({
   searchParams,
   showCollectionFilter = true,
 }: {
-  basePath: string;
+  basePath: Route;
   scope: { categoryId?: number; collectionId?: number };
   searchParams: SearchParams;
   showCollectionFilter?: boolean;
@@ -145,7 +146,7 @@ export function ListingSkeleton() {
 export function Breadcrumbs({
   items,
 }: {
-  items: { href?: string; label: string }[];
+  items: { href?: Route; label: string }[];
 }) {
   return (
     <nav

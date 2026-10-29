@@ -5,6 +5,7 @@ Complete catalog of shadcn/ui components with usage patterns and installation.
 ## Installation
 
 **Add specific components:**
+
 ```bash
 npx shadcn@latest add button
 npx shadcn@latest add button card dialog  # Multiple
@@ -16,6 +17,7 @@ Components install to `components/ui/` with automatic dependency management.
 ## Form & Input Components
 
 ### Button
+
 ```tsx
 import { Button } from "@/components/ui/button"
 
@@ -30,118 +32,143 @@ Variants: `default | destructive | outline | secondary | ghost | link`
 Sizes: `default | sm | lg | icon`
 
 ### Input
-```tsx
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
 
-<div className="space-y-2">
-  <Label htmlFor="email">Email</Label>
-  <Input id="email" type="email" placeholder="you@example.com" />
-</div>
+```tsx
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+
+<div className='space-y-2'>
+  <Label htmlFor='email'>Email</Label>
+  <Input id='email' type='email' placeholder='you@example.com' />
+</div>;
 ```
 
 ### Form (with React Hook Form + Zod)
+
 ```tsx
-import { useForm } from "react-hook-form"
-import { zodResolver } from "@hookform/resolvers/zod"
-import * as z from "zod"
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
-import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
 
 const schema = z.object({
   username: z.string().min(2).max(50),
-  email: z.string().email()
-})
+  email: z.string().email(),
+});
 
 function ProfileForm() {
   const form = useForm({
     resolver: zodResolver(schema),
-    defaultValues: { username: "", email: "" }
-  })
+    defaultValues: { username: '', email: '' },
+  });
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(console.log)} className="space-y-8">
-        <FormField control={form.control} name="username" render={({ field }) => (
-          <FormItem>
-            <FormLabel>Username</FormLabel>
-            <FormControl>
-              <Input placeholder="shadcn" {...field} />
-            </FormControl>
-            <FormMessage />
-          </FormItem>
-        )} />
-        <Button type="submit">Submit</Button>
+      <form onSubmit={form.handleSubmit(console.log)} className='space-y-8'>
+        <FormField
+          control={form.control}
+          name='username'
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Username</FormLabel>
+              <FormControl>
+                <Input placeholder='shadcn' {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <Button type='submit'>Submit</Button>
       </form>
     </Form>
-  )
+  );
 }
 ```
 
 ### Select
+
 ```tsx
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 
 <Select>
-  <SelectTrigger className="w-[180px]">
-    <SelectValue placeholder="Theme" />
+  <SelectTrigger className='w-[180px]'>
+    <SelectValue placeholder='Theme' />
   </SelectTrigger>
   <SelectContent>
-    <SelectItem value="light">Light</SelectItem>
-    <SelectItem value="dark">Dark</SelectItem>
-    <SelectItem value="system">System</SelectItem>
+    <SelectItem value='light'>Light</SelectItem>
+    <SelectItem value='dark'>Dark</SelectItem>
+    <SelectItem value='system'>System</SelectItem>
   </SelectContent>
-</Select>
+</Select>;
 ```
 
 ### Checkbox
-```tsx
-import { Checkbox } from "@/components/ui/checkbox"
-import { Label } from "@/components/ui/label"
 
-<div className="flex items-center space-x-2">
-  <Checkbox id="terms" />
-  <Label htmlFor="terms">Accept terms</Label>
-</div>
+```tsx
+import { Checkbox } from '@/components/ui/checkbox';
+import { Label } from '@/components/ui/label';
+
+<div className='flex items-center space-x-2'>
+  <Checkbox id='terms' />
+  <Label htmlFor='terms'>Accept terms</Label>
+</div>;
 ```
 
 ### Radio Group
-```tsx
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
-import { Label } from "@/components/ui/label"
 
-<RadioGroup defaultValue="option-one">
-  <div className="flex items-center space-x-2">
-    <RadioGroupItem value="option-one" id="option-one" />
-    <Label htmlFor="option-one">Option One</Label>
+```tsx
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Label } from '@/components/ui/label';
+
+<RadioGroup defaultValue='option-one'>
+  <div className='flex items-center space-x-2'>
+    <RadioGroupItem value='option-one' id='option-one' />
+    <Label htmlFor='option-one'>Option One</Label>
   </div>
-  <div className="flex items-center space-x-2">
-    <RadioGroupItem value="option-two" id="option-two" />
-    <Label htmlFor="option-two">Option Two</Label>
+  <div className='flex items-center space-x-2'>
+    <RadioGroupItem value='option-two' id='option-two' />
+    <Label htmlFor='option-two'>Option Two</Label>
   </div>
-</RadioGroup>
+</RadioGroup>;
 ```
 
 ### Textarea
-```tsx
-import { Textarea } from "@/components/ui/textarea"
 
-<Textarea placeholder="Type your message here." />
+```tsx
+import { Textarea } from '@/components/ui/textarea';
+
+<Textarea placeholder='Type your message here.' />;
 ```
 
 ### Switch
-```tsx
-import { Switch } from "@/components/ui/switch"
-import { Label } from "@/components/ui/label"
 
-<div className="flex items-center space-x-2">
-  <Switch id="airplane-mode" />
-  <Label htmlFor="airplane-mode">Airplane Mode</Label>
-</div>
+```tsx
+import { Switch } from '@/components/ui/switch';
+import { Label } from '@/components/ui/label';
+
+<div className='flex items-center space-x-2'>
+  <Switch id='airplane-mode' />
+  <Label htmlFor='airplane-mode'>Airplane Mode</Label>
+</div>;
 ```
 
 ### Date Picker
+
 ```tsx
 import { Calendar } from "@/components/ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
@@ -168,8 +195,16 @@ const [date, setDate] = useState<Date>()
 ## Layout & Navigation
 
 ### Card
+
 ```tsx
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 
 <Card>
   <CardHeader>
@@ -182,46 +217,61 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
   <CardFooter>
     <Button>Action</Button>
   </CardFooter>
-</Card>
+</Card>;
 ```
 
 ### Tabs
-```tsx
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
-<Tabs defaultValue="account">
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+
+<Tabs defaultValue='account'>
   <TabsList>
-    <TabsTrigger value="account">Account</TabsTrigger>
-    <TabsTrigger value="password">Password</TabsTrigger>
+    <TabsTrigger value='account'>Account</TabsTrigger>
+    <TabsTrigger value='password'>Password</TabsTrigger>
   </TabsList>
-  <TabsContent value="account">Account settings</TabsContent>
-  <TabsContent value="password">Password settings</TabsContent>
-</Tabs>
+  <TabsContent value='account'>Account settings</TabsContent>
+  <TabsContent value='password'>Password settings</TabsContent>
+</Tabs>;
 ```
 
 ### Accordion
-```tsx
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 
-<Accordion type="single" collapsible>
-  <AccordionItem value="item-1">
+```tsx
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
+
+<Accordion type='single' collapsible>
+  <AccordionItem value='item-1'>
     <AccordionTrigger>Is it accessible?</AccordionTrigger>
     <AccordionContent>
       Yes. It adheres to WAI-ARIA design pattern.
     </AccordionContent>
   </AccordionItem>
-  <AccordionItem value="item-2">
+  <AccordionItem value='item-2'>
     <AccordionTrigger>Is it styled?</AccordionTrigger>
     <AccordionContent>
       Yes. Comes with default styles customizable with Tailwind.
     </AccordionContent>
   </AccordionItem>
-</Accordion>
+</Accordion>;
 ```
 
 ### Navigation Menu
+
 ```tsx
-import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu"
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from '@/components/ui/navigation-menu';
 
 <NavigationMenu>
   <NavigationMenuList>
@@ -233,14 +283,22 @@ import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMe
       </NavigationMenuContent>
     </NavigationMenuItem>
   </NavigationMenuList>
-</NavigationMenu>
+</NavigationMenu>;
 ```
 
 ## Overlays & Dialogs
 
 ### Dialog
+
 ```tsx
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
 
 <Dialog>
   <DialogTrigger asChild>
@@ -252,12 +310,22 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
       <DialogDescription>This action cannot be undone.</DialogDescription>
     </DialogHeader>
   </DialogContent>
-</Dialog>
+</Dialog>;
 ```
 
 ### Drawer
+
 ```tsx
-import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer"
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from '@/components/ui/drawer';
 
 <Drawer>
   <DrawerTrigger>Open</DrawerTrigger>
@@ -271,20 +339,26 @@ import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, Dr
       <DrawerClose>Cancel</DrawerClose>
     </DrawerFooter>
   </DrawerContent>
-</Drawer>
+</Drawer>;
 ```
 
 ### Popover
+
 ```tsx
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover';
 
 <Popover>
   <PopoverTrigger>Open</PopoverTrigger>
   <PopoverContent>Content here</PopoverContent>
-</Popover>
+</Popover>;
 ```
 
 ### Toast
+
 ```tsx
 import { useToast } from "@/hooks/use-toast"
 import { Button } from "@/components/ui/button"
@@ -302,29 +376,48 @@ const { toast } = useToast()
 ```
 
 ### Command
+
 ```tsx
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from '@/components/ui/command';
 
 <Command>
-  <CommandInput placeholder="Type a command or search..." />
+  <CommandInput placeholder='Type a command or search...' />
   <CommandList>
     <CommandEmpty>No results found.</CommandEmpty>
-    <CommandGroup heading="Suggestions">
+    <CommandGroup heading='Suggestions'>
       <CommandItem>Calendar</CommandItem>
       <CommandItem>Search Emoji</CommandItem>
       <CommandItem>Calculator</CommandItem>
     </CommandGroup>
   </CommandList>
-</Command>
+</Command>;
 ```
 
 ### Alert Dialog
+
 ```tsx
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 
 <AlertDialog>
   <AlertDialogTrigger asChild>
-    <Button variant="destructive">Delete</Button>
+    <Button variant='destructive'>Delete</Button>
   </AlertDialogTrigger>
   <AlertDialogContent>
     <AlertDialogHeader>
@@ -338,12 +431,13 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
       <AlertDialogAction>Continue</AlertDialogAction>
     </AlertDialogFooter>
   </AlertDialogContent>
-</AlertDialog>
+</AlertDialog>;
 ```
 
 ## Feedback & Status
 
 ### Alert
+
 ```tsx
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 
@@ -359,30 +453,41 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 ```
 
 ### Progress
-```tsx
-import { Progress } from "@/components/ui/progress"
 
-<Progress value={33} />
+```tsx
+import { Progress } from '@/components/ui/progress';
+
+<Progress value={33} />;
 ```
 
 ### Skeleton
-```tsx
-import { Skeleton } from "@/components/ui/skeleton"
 
-<div className="flex items-center space-x-4">
-  <Skeleton className="h-12 w-12 rounded-full" />
-  <div className="space-y-2">
-    <Skeleton className="h-4 w-[250px]" />
-    <Skeleton className="h-4 w-[200px]" />
+```tsx
+import { Skeleton } from '@/components/ui/skeleton';
+
+<div className='flex items-center space-x-4'>
+  <Skeleton className='h-12 w-12 rounded-full' />
+  <div className='space-y-2'>
+    <Skeleton className='h-4 w-[250px]' />
+    <Skeleton className='h-4 w-[200px]' />
   </div>
-</div>
+</div>;
 ```
 
 ## Display Components
 
 ### Table
+
 ```tsx
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
 
 <Table>
   <TableCaption>Recent invoices</TableCaption>
@@ -400,20 +505,22 @@ import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, Tabl
       <TableCell>$250.00</TableCell>
     </TableRow>
   </TableBody>
-</Table>
+</Table>;
 ```
 
 ### Avatar
+
 ```tsx
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 <Avatar>
-  <AvatarImage src="https://github.com/shadcn.png" />
+  <AvatarImage src='https://github.com/shadcn.png' />
   <AvatarFallback>CN</AvatarFallback>
-</Avatar>
+</Avatar>;
 ```
 
 ### Badge
+
 ```tsx
 import { Badge } from "@/components/ui/badge"
 

@@ -1,5 +1,6 @@
 'use client';
 
+import type { Route } from 'next';
 import Image from 'next/image';
 import { useState } from 'react';
 
@@ -64,7 +65,7 @@ export function StandardsSection({ data }: { data: StandardsData }) {
                 <h3 className='heading-display text-lg'>{item.title}</h3>
                 <p className='max-w-sm text-sm text-white/80'>{item.text}</p>
                 <ButtonLink
-                  href={item.href}
+                  href={item.href as Route}
                   variant='outline-light'
                   size='sm'
                   className='mt-2'
@@ -105,7 +106,7 @@ export function StandardsSection({ data }: { data: StandardsData }) {
               <h3 className='heading-display text-base'>{item.title}</h3>
               <p className='text-sm text-white/80'>{item.text}</p>
               <ButtonLink
-                href={item.href}
+                href={item.href as Route}
                 variant='outline-light'
                 size='sm'
                 className='mt-2'>

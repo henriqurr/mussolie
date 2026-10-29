@@ -1,3 +1,4 @@
+import type { Route } from 'next';
 import Link from 'next/link';
 import type { ComponentProps } from 'react';
 
@@ -55,13 +56,18 @@ export function Button({
   );
 }
 
-export function ButtonLink({
+export function ButtonLink<T extends string>({
   variant,
   size,
   className,
+  href,
   ...props
-}: ComponentProps<typeof Link> & Variants) {
+}: Omit<ComponentProps<typeof Link>, 'href'> & Variants & { href: Route<T> }) {
   return (
-    <Link className={buttonClasses({ variant, size, className })} {...props} />
+    <Link
+      href={href}
+      className={buttonClasses({ variant, size, className })}
+      {...props}
+    />
   );
 }

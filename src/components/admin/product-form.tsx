@@ -4,8 +4,8 @@ import { Plus, Trash2 } from 'lucide-react';
 import { useActionState, useState } from 'react';
 
 import {
-  metalOptions,
   Metal,
+  metalOptions,
   PriceMode,
   PublishStatus,
   shapeOptions,
@@ -20,13 +20,13 @@ import { FormFeedback, SubmitButton, submittedValues } from './form-controls';
 import { GalleryField, type GalleryImage } from './image-field';
 import { RichTextEditor } from './rich-text-editor';
 import {
+  adminButton,
   AdminCheckbox,
   AdminField,
   AdminInput,
+  adminInput,
   AdminSelect,
   AdminTextarea,
-  adminButton,
-  adminInput,
   Card,
 } from './ui';
 
@@ -354,7 +354,7 @@ function VariantsEditor({
   return (
     <div className='flex flex-col gap-3'>
       <div className='overflow-x-auto'>
-        <table className='w-full min-w-[720px] text-sm'>
+        <table className='w-full min-w-180 text-sm'>
           <thead>
             <tr className='text-left text-xs text-fg-muted'>
               <th className='pb-2 font-medium'>Metal</th>

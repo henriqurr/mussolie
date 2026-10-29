@@ -1,5 +1,6 @@
 'use client';
 
+import type { Route } from 'next';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 
@@ -72,7 +73,10 @@ export function Hero({ data }: { data: HeroData }) {
           {slide.text && (
             <p className='max-w-xs text-sm text-fg-muted'>{slide.text}</p>
           )}
-          <ButtonLink href={slide.ctaHref} variant='outline' className='mt-2'>
+          <ButtonLink
+            href={slide.ctaHref as Route}
+            variant='outline'
+            className='mt-2'>
             {slide.ctaLabel}
           </ButtonLink>
         </div>
