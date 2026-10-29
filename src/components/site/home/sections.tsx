@@ -56,15 +56,15 @@ export async function CategoryGridSection({
           <li key={category.id} className='bg-white'>
             <Link href={`/${category.slug}`} className='group block'>
               <div className='relative aspect-[4/3.4] overflow-hidden bg-areia'>
-                {category.image ? (
+                {category.image && (
                   <Image
                     src={category.image}
                     alt=''
                     fill
                     sizes='(min-width: 1024px) 25vw, 50vw'
-                    className='object-cover transition-transform duration-[1200ms] ease-(--ease-luxe) group-hover:scale-105'
+                    className='object-cover transition-transform duration-1200 ease-luxe group-hover:scale-105'
                   />
-                ) : null}
+                )}
               </div>
               <p className='nav-caps px-3 py-5 text-center transition-colors group-hover:text-bordo'>
                 {category.name}
@@ -81,7 +81,7 @@ export async function CategoryGridSection({
 export function FeatureBannerSection({ data }: { data: FeatureBannerData }) {
   return (
     <section className='grid bg-ink text-white lg:grid-cols-[2fr_1fr]'>
-      <div className='relative aspect-[16/10] lg:aspect-auto lg:min-h-[560px]'>
+      <div className='relative aspect-16/10 lg:aspect-auto lg:min-h-140'>
         <Image
           src={data.image}
           alt={data.imageAlt}
@@ -94,9 +94,9 @@ export function FeatureBannerSection({ data }: { data: FeatureBannerData }) {
         <h2 className='heading-display max-w-xs text-2xl leading-snug'>
           {data.title}
         </h2>
-        {data.text ? (
+        {data.text && (
           <p className='max-w-xs text-sm text-white/70'>{data.text}</p>
-        ) : null}
+        )}
         <ButtonLink href={data.ctaHref} variant='light' className='mt-2'>
           {data.ctaLabel}
         </ButtonLink>
@@ -115,8 +115,8 @@ export function ConciergeSection({ data }: { data: ConciergeData }) {
         sizes='100vw'
         className='-z-10 object-cover'
       />
-      <div className='absolute inset-0 -z-10 bg-gradient-to-r from-espresso/85 via-espresso/50 to-transparent' />
-      <Container className='flex min-h-[440px] flex-col justify-center gap-8 py-20 text-white'>
+      <div className='absolute inset-0 -z-10 bg-linear-to-r from-espresso/85 via-espresso/50 to-transparent' />
+      <Container className='flex min-h-110 flex-col justify-center gap-8 py-20 text-white'>
         <h2 className='heading-display max-w-md text-2xl leading-snug sm:text-3xl'>
           {data.title}
         </h2>

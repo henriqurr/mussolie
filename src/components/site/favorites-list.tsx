@@ -28,7 +28,7 @@ export function FavoritesList() {
     return (
       <div className='grid grid-cols-2 gap-5 lg:grid-cols-4'>
         {[0, 1, 2, 3].map((i) => (
-          <div key={i} className='aspect-[3/4] animate-pulse bg-areia' />
+          <div key={i} className='aspect-3/4 animate-pulse bg-areia' />
         ))}
       </div>
     );

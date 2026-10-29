@@ -81,12 +81,12 @@ export function ProductConfigurator({
     <div className='flex flex-col gap-7'>
       <p className='text-xl'>
         {showPrice ? formatPrice(selected.priceCents) : 'Preço sob consulta'}
-        {showPrice && isSetting ? (
+        {showPrice && isSetting && (
           <span className='ml-1 align-top text-xs text-fg-muted'>*</span>
-        ) : null}
+        )}
       </p>
 
-      {shapes.length ? (
+      {shapes.length && (
         <fieldset>
           <legend className='mb-3 text-xs text-fg-muted'>
             Formato da pedra central:{' '}
@@ -100,7 +100,7 @@ export function ProductConfigurator({
                 aria-pressed={shape === s}
                 onClick={() => setShape(s)}
                 className={cn(
-                  'flex w-[72px] flex-col items-center gap-1 border px-2 py-2 text-[11px] transition-colors',
+                  'flex w-18 flex-col items-center gap-1 border px-2 py-2 text-[11px] transition-colors',
                   shape === s
                     ? 'border-ink'
                     : 'border-line text-fg-muted hover:border-fg-muted'
@@ -110,14 +110,14 @@ export function ProductConfigurator({
               </button>
             ))}
           </div>
-          {isSetting ? (
+          {isSetting && (
             <p className='mt-2 text-xs text-fg-muted'>
               Pedra central não inclusa. O aro pode ser feito para qualquer
               formato.
             </p>
-          ) : null}
+          )}
         </fieldset>
-      ) : null}
+      )}
 
       <fieldset>
         <legend className='mb-3 text-xs text-fg-muted'>
@@ -159,7 +159,7 @@ export function ProductConfigurator({
         </div>
       </fieldset>
 
-      {widths.length > 1 ? (
+      {widths.length > 1 && (
         <fieldset>
           <legend className='mb-3 text-xs text-fg-muted'>Largura</legend>
           <div className='flex flex-wrap gap-2'>
@@ -180,10 +180,10 @@ export function ProductConfigurator({
             ))}
           </div>
         </fieldset>
-      ) : null}
+      )}
 
       <div className='flex flex-col gap-3'>
-        {canBuy ? (
+        {canBuy && (
           <form action={action} className='flex flex-col gap-2'>
             <input type='hidden' name='variantId' value={selected.id} />
             <Button
@@ -212,7 +212,7 @@ export function ProductConfigurator({
               </p>
             ) : null}
           </form>
-        ) : null}
+        )}
         <ButtonLink
           href={appointmentHref}
           variant={canBuy ? 'outline' : 'dark'}
@@ -220,7 +220,7 @@ export function ProductConfigurator({
           className='w-full'>
           Agendar visita privada
         </ButtonLink>
-        {whatsapp ? (
+        {whatsapp && (
           <a
             href={`https://wa.me/${whatsapp}?text=${whatsappText}`}
             target='_blank'
@@ -229,15 +229,15 @@ export function ProductConfigurator({
             <WhatsappIcon className='size-4' />
             Tirar dúvidas pelo WhatsApp
           </a>
-        ) : null}
+        )}
       </div>
 
-      {showPrice && isSetting ? (
+      {showPrice && isSetting && (
         <p className='text-xs text-fg-muted'>
           * Preço do aro. A pedra central é escolhida com um especialista
           durante a visita.
         </p>
-      ) : null}
+      )}
     </div>
   );
 }

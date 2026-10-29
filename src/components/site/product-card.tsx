@@ -33,7 +33,7 @@ export function ProductCard({
               fill
               sizes={sizes}
               className={cn(
-                'object-cover transition-[opacity,transform] duration-700 ease-(--ease-luxe) group-hover:scale-[1.03]',
+                'object-cover transition-[opacity,transform] duration-700 ease-luxe group-hover:scale-[1.03]',
                 secondary && 'group-hover:opacity-0'
               )}
             />
@@ -42,20 +42,20 @@ export function ProductCard({
               <Sparkle className='size-8' />
             </div>
           )}
-          {secondary ? (
+          {secondary && (
             <Image
               src={secondary.url}
               alt=''
               fill
               sizes={sizes}
-              className='object-cover opacity-0 transition-opacity duration-700 ease-(--ease-luxe) group-hover:opacity-100'
+              className='object-cover opacity-0 transition-opacity duration-700 ease-luxe group-hover:opacity-100'
             />
-          ) : null}
-          {product.isNew ? (
+          )}
+          {product.isNew && (
             <span className='absolute top-3 left-3 bg-white/90 px-2 py-1 text-[11px] tracking-wide'>
               Novo
             </span>
-          ) : null}
+          )}
         </div>
         <div className='flex flex-1 flex-col gap-1 px-4 pt-4 pb-5'>
           <h3 className='nav-caps text-[0.8rem] leading-snug'>

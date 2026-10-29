@@ -41,7 +41,7 @@ export function Hero({ data }: { data: HeroData }) {
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}>
-      <div className='relative aspect-[4/3] overflow-hidden bg-areia lg:aspect-auto'>
+      <div className='relative aspect-4/3 overflow-hidden bg-areia lg:aspect-auto'>
         {slides.map((s, i) => (
           <Image
             key={s.image + i}
@@ -53,7 +53,7 @@ export function Hero({ data }: { data: HeroData }) {
             fetchPriority={i === 0 ? 'high' : undefined}
             quality={90}
             className={cn(
-              'object-cover transition-[opacity,transform] duration-[1800ms] ease-(--ease-luxe)',
+              'object-cover transition-[opacity,transform] duration-1800 ease-luxe',
               i === index ? 'scale-100 opacity-100' : 'scale-105 opacity-0'
             )}
           />
@@ -68,14 +68,14 @@ export function Hero({ data }: { data: HeroData }) {
           <h1 className='heading-display max-w-sm text-2xl leading-snug sm:text-[1.75rem]'>
             {slide.title}
           </h1>
-          {slide.text ? (
+          {slide.text && (
             <p className='max-w-xs text-sm text-fg-muted'>{slide.text}</p>
-          ) : null}
+          )}
           <ButtonLink href={slide.ctaHref} variant='outline' className='mt-2'>
             {slide.ctaLabel}
           </ButtonLink>
         </div>
-        {slides.length > 1 ? (
+        {slides.length > 1 && (
           <div
             className='mt-6 flex gap-3'
             role='tablist'
@@ -100,7 +100,7 @@ export function Hero({ data }: { data: HeroData }) {
               </button>
             ))}
           </div>
-        ) : null}
+        )}
       </div>
     </section>
   );

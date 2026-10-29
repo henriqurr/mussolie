@@ -3,7 +3,6 @@ import type { ReactNode } from 'react';
 
 import { cn } from '@/lib/utils';
 
-/** Native <details> accordion: accessible and works without JavaScript. */
 export function AccordionItem({
   title,
   children,

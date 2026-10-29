@@ -41,7 +41,8 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html
       lang='pt-BR'
       data-scroll-behavior='smooth'
-      className={`${marcellus.variable} ${jost.variable} h-full`}>
+      className={`${marcellus.variable} ${jost.variable} h-full`}
+      suppressHydrationWarning>
       <body className='flex min-h-full flex-col'>{children}</body>
     </html>
   );

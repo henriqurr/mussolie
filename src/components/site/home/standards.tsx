@@ -22,7 +22,7 @@ export function StandardsSection({ data }: { data: StandardsData }) {
         <SectionTitle className='mb-8'>{data.title}</SectionTitle>
       </Container>
 
-      <ul className='hidden h-[560px] gap-px lg:flex'>
+      <ul className='hidden h-140 gap-px lg:flex'>
         {data.items.map((item, i) => {
           const isActive = i === active;
           return (
@@ -31,8 +31,8 @@ export function StandardsSection({ data }: { data: StandardsData }) {
               onMouseEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
               className={cn(
-                'relative overflow-hidden transition-[flex-grow] duration-700 ease-(--ease-luxe)',
-                isActive ? 'grow-[5]' : 'grow'
+                'relative overflow-hidden transition-[flex-grow] duration-700 ease-luxe',
+                isActive ? 'grow-5' : 'grow'
               )}
               style={{ flexBasis: 0 }}>
               <Image
@@ -42,14 +42,14 @@ export function StandardsSection({ data }: { data: StandardsData }) {
                 sizes='(min-width: 1024px) 60vw, 100vw'
                 className={cn(
                   'object-cover transition-[filter] duration-700',
-                  isActive ? 'grayscale-0' : 'grayscale-[60%]'
+                  isActive ? 'grayscale-0' : 'grayscale-60'
                 )}
               />
               <div
                 className={cn(
                   'absolute inset-0 transition-opacity duration-700',
                   isActive
-                    ? 'bg-gradient-to-t from-espresso/80 via-espresso/10 to-transparent'
+                    ? 'bg-linear-to-t from-espresso/80 via-espresso/10 to-transparent'
                     : 'bg-espresso/25'
                 )}
               />
@@ -71,7 +71,7 @@ export function StandardsSection({ data }: { data: StandardsData }) {
                   Saiba mais
                 </ButtonLink>
               </div>
-              {!isActive ? (
+              {!isActive && (
                 <button
                   type='button'
                   onClick={() => setActive(i)}
@@ -79,7 +79,7 @@ export function StandardsSection({ data }: { data: StandardsData }) {
                   aria-label={`Ver ${item.title}`}>
                   <Sparkle className='size-3 opacity-80' />
                 </button>
-              ) : null}
+              )}
             </li>
           );
         })}
@@ -89,7 +89,7 @@ export function StandardsSection({ data }: { data: StandardsData }) {
         {data.items.map((item) => (
           <li
             key={item.title}
-            className='relative aspect-[3/4] w-[78%] shrink-0 snap-start overflow-hidden sm:w-[45%]'>
+            className='relative aspect-3/4 w-[78%] shrink-0 snap-start overflow-hidden sm:w-[45%]'>
             <Image
               src={item.image}
               alt=''
@@ -97,7 +97,7 @@ export function StandardsSection({ data }: { data: StandardsData }) {
               sizes='80vw'
               className='object-cover'
             />
-            <div className='absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/10 to-transparent' />
+            <div className='absolute inset-0 bg-linear-to-t from-espresso/85 via-espresso/10 to-transparent' />
             <div className='absolute inset-x-0 bottom-0 flex flex-col items-start gap-2 p-6 text-white'>
               <h3 className='heading-display text-base'>{item.title}</h3>
               <p className='text-sm text-white/80'>{item.text}</p>
