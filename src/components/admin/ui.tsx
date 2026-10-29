@@ -1,6 +1,11 @@
 import type { Route } from 'next';
 import Link from 'next/link';
-import type { ComponentProps, ReactNode } from 'react';
+import {
+  cloneElement,
+  isValidElement,
+  type ComponentProps,
+  type ReactNode,
+} from 'react';
 
 import { cn } from '@/lib/utils';
 
@@ -122,19 +127,66 @@ export function AdminField({
   className?: string;
   children: ReactNode;
 }) {
+  const invalid = Boolean(error?.length);
+  const describedBy = invalid
+    ? `${name}-error`
+    : hint
+      ? `${name}-hint`
+      : undefined;
+  const { required, control } = withFieldControl(
+    children,
+    describedBy,
+    invalid
+  );
   return (
     <div className={cn('flex flex-col gap-1.5', className)}>
-      <label htmlFor={name} className='text-xs font-medium text-fg'>
+      <label
+        htmlFor={name}
+        className={cn(
+          'text-xs font-medium',
+          invalid ? 'text-bordo' : 'text-fg'
+        )}>
         {label}
+        {required && (
+          <>
+            <span aria-hidden='true' className='text-bordo'>
+              {' *'}
+            </span>
+            <span className='sr-only'> (obrigatório)</span>
+          </>
+        )}
       </label>
-      {children}
-      {error?.length ? (
-        <p className='text-xs text-bordo'>{error[0]}</p>
-      ) : hint ? (
-        <p className='text-xs text-fg-muted'>{hint}</p>
-      ) : null}
+      {control}
+      {invalid ? (
+        <p id={`${name}-error`} className='text-xs text-bordo'>
+          {error?.[0]}
+        </p>
+      ) : (
+        hint && (
+          <p id={`${name}-hint`} className='text-xs text-fg-muted'>
+            {hint}
+          </p>
+        )
+      )}
     </div>
   );
+}
+
+function withFieldControl(
+  children: ReactNode,
+  describedBy: string | undefined,
+  invalid: boolean
+) {
+  if (!isValidElement<FieldControlProps>(children)) {
+    return { required: false, control: children };
+  }
+  const patch: FieldControlProps = {};
+  if (describedBy) patch['aria-describedby'] = describedBy;
+  if (invalid) patch['aria-invalid'] = true;
+  return {
+    required: Boolean(children.props.required),
+    control: cloneElement(children, patch),
+  };
 }
 
 export function AdminInput({
@@ -276,3 +328,9 @@ export function EmptyState({ children }: { children: ReactNode }) {
     </div>
   );
 }
+
+type FieldControlProps = {
+  'required'?: boolean;
+  'aria-describedby'?: string;
+  'aria-invalid'?: boolean;
+};

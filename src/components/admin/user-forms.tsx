@@ -5,7 +5,12 @@ import { useActionState, useState } from 'react';
 import { initialFormState } from '@/lib/validators/forms';
 import { createUser, resetUserPassword } from '@/server/actions/admin/users';
 
-import { FormFeedback, SubmitButton, submittedValues } from './form-controls';
+import {
+  AdminForm,
+  FormFeedback,
+  SubmitButton,
+  submittedValues,
+} from './form-controls';
 import { AdminField, AdminInput, AdminSelect, adminButton } from './ui';
 
 export function CreateUserForm() {
@@ -14,7 +19,7 @@ export function CreateUserForm() {
   const { val } = submittedValues(state);
 
   return (
-    <form action={action} className='grid gap-4 sm:grid-cols-2'>
+    <AdminForm action={action} className='grid gap-4 sm:grid-cols-2'>
       <AdminField label='Nome' name='name' error={errors.name}>
         <AdminInput
           name='name'
@@ -42,6 +47,7 @@ export function CreateUserForm() {
           type='password'
           autoComplete='new-password'
           required
+          minLength={8}
           error={errors.password}
         />
       </AdminField>
@@ -59,7 +65,7 @@ export function CreateUserForm() {
           <SubmitButton pendingLabel='Criando…'>Criar usuário</SubmitButton>
         </div>
       </div>
-    </form>
+    </AdminForm>
   );
 }
 
@@ -78,7 +84,7 @@ export function ResetPasswordForm({ userId }: { userId: string }) {
     );
   }
   return (
-    <form action={action} className='flex flex-wrap items-center gap-2'>
+    <AdminForm action={action} className='flex flex-wrap items-center gap-2'>
       <input type='hidden' name='id' value={userId} />
       <AdminInput
         name='password'
@@ -88,6 +94,7 @@ export function ResetPasswordForm({ userId }: { userId: string }) {
         aria-label='Nova senha'
         className='h-9 w-44'
         required
+        minLength={8}
       />
       <SubmitButton pendingLabel='Salvando…'>Salvar</SubmitButton>
       <button
@@ -99,6 +106,6 @@ export function ResetPasswordForm({ userId }: { userId: string }) {
       <div className='basis-full'>
         <FormFeedback state={state} />
       </div>
-    </form>
+    </AdminForm>
   );
 }

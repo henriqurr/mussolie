@@ -101,7 +101,7 @@ export function ProductConfigurator({
         )}
       </p>
 
-      {shapes.length && (
+      {shapes.length > 0 && (
         <fieldset>
           <legend className='mb-3 text-xs text-fg-muted'>
             {messages.product.stoneShape}{' '}

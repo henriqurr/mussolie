@@ -5,7 +5,12 @@ import { useActionState } from 'react';
 import { initialFormState } from '@/lib/validators/forms';
 import { saveSettings } from '@/server/actions/admin/content';
 
-import { FormFeedback, SubmitButton, submittedValues } from './form-controls';
+import {
+  AdminForm,
+  FormFeedback,
+  SubmitButton,
+  submittedValues,
+} from './form-controls';
 import { AdminCheckbox, AdminField, AdminInput, AdminSelect, Card } from './ui';
 
 export type SettingsField =
@@ -49,7 +54,7 @@ export function SettingsForm({
 
   return (
     <Card title={title} description={description}>
-      <form action={action} className='grid gap-4 sm:grid-cols-2'>
+      <AdminForm action={action} className='grid gap-4 sm:grid-cols-2'>
         <input type='hidden' name='key' value={settingsKey} />
         <input type='hidden' name='_booleans' value={booleans.join(',')} />
         {fields.map((field) => {
@@ -139,7 +144,7 @@ export function SettingsForm({
             <SubmitButton>Salvar</SubmitButton>
           </div>
         </div>
-      </form>
+      </AdminForm>
     </Card>
   );
 }

@@ -8,7 +8,7 @@ import { initialFormState } from '@/lib/validators/forms';
 import type { HomeSectionType } from '@/lib/validators/home';
 import { saveHomeSection } from '@/server/actions/admin/content';
 
-import { FormFeedback, SubmitButton } from './form-controls';
+import { AdminForm, FormFeedback, SubmitButton } from './form-controls';
 import { ImageField } from './image-field';
 import { AdminCheckbox, adminButton, adminInput, Card } from './ui';
 
@@ -37,7 +37,7 @@ export function HomeSectionEditor({
   const text = (key: string) => (data[key] as string | undefined) ?? '';
 
   return (
-    <form action={action} className='grid gap-6 lg:grid-cols-[1fr_280px]'>
+    <AdminForm action={action} className='grid gap-6 lg:grid-cols-[1fr_280px]'>
       <input type='hidden' name='id' value={id} />
       <input type='hidden' name='data' value={JSON.stringify(data)} />
 
@@ -281,7 +281,7 @@ export function HomeSectionEditor({
           </div>
         </Card>
       </div>
-    </form>
+    </AdminForm>
   );
 }
 

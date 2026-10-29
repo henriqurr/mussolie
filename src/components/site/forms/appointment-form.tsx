@@ -52,15 +52,15 @@ export function AppointmentForm({
       className='relative grid gap-6 sm:grid-cols-2'
       noValidate>
       <Honeypot />
-      {productSlug ? (
+      {productSlug && (
         <input type='hidden' name='productSlug' value={productSlug} />
-      ) : null}
-      {productName ? (
+      )}
+      {productName && (
         <p className='bg-areia px-4 py-3 text-sm sm:col-span-2'>
           {messages.forms.pieceOfInterest}{' '}
           <strong className='font-medium'>{productName}</strong>
         </p>
-      ) : null}
+      )}
       <Field
         label={messages.forms.fullNameLabel}
         name='name'
@@ -125,7 +125,7 @@ export function AppointmentForm({
           ))}
         </SelectInput>
       </Field>
-      {stores.length ? (
+      {stores.length > 0 && (
         <Field
           label={messages.forms.place}
           name='storeId'
@@ -138,7 +138,7 @@ export function AppointmentForm({
             ))}
           </SelectInput>
         </Field>
-      ) : null}
+      )}
       <Field
         label={messages.forms.messageOptional}
         name='message'

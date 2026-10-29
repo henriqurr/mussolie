@@ -22,7 +22,7 @@ export function ListingBanner({
     );
   }
   return (
-    <section className='relative isolate flex min-h-[260px] items-end overflow-hidden sm:min-h-[340px]'>
+    <section className='relative isolate flex min-h-65 items-end overflow-hidden sm:min-h-85'>
       <Image
         src={image}
         alt=''
@@ -31,7 +31,7 @@ export function ListingBanner({
         sizes='100vw'
         className='-z-10 object-cover'
       />
-      <div className='absolute inset-0 -z-10 bg-gradient-to-t from-espresso/75 via-espresso/25 to-transparent' />
+      <div className='absolute inset-0 -z-10 bg-linear-to-t from-espresso/75 via-espresso/25 to-transparent' />
       <Container className='flex flex-col items-center gap-3 pb-10 text-center text-white'>
         <h1 className='heading-display text-2xl sm:text-3xl'>{title}</h1>
         {description ? (

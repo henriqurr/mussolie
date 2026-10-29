@@ -121,7 +121,7 @@ export function HeaderClient({
           scrolled && 'shadow-[0_1px_0_0_var(--color-line)]'
         )}>
         <div className='h-0.5 bg-bordo' aria-hidden />
-        <div className='mx-auto grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6 lg:px-8'>
+        <div className='mx-auto grid max-w-360 grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6 lg:px-8'>
           <div className='flex items-center gap-5 text-xs'>
             <button
               type='button'
@@ -165,13 +165,13 @@ export function HeaderClient({
               href='/busca'
               aria-label={messages.nav.search}
               className='p-2 hover:text-bordo'>
-              <Search className='size-[18px]' strokeWidth={1.25} />
+              <Search className='size-4.5' strokeWidth={1.25} />
             </Link>
             <Link
               href='/favoritos'
               aria-label={messages.nav.favorites}
               className='hidden p-2 hover:text-bordo sm:block'>
-              <Heart className='size-[18px]' strokeWidth={1.25} />
+              <Heart className='size-4.5' strokeWidth={1.25} />
             </Link>
             {cartSlot}
           </div>
@@ -207,7 +207,7 @@ export function HeaderClient({
         <div
           onMouseEnter={() => clearTimeout(closeTimer.current)}
           className={cn(
-            'absolute inset-x-0 top-full hidden origin-top border-b border-line bg-white transition-all duration-300 ease-(--ease-luxe) lg:block',
+            'absolute inset-x-0 top-full hidden origin-top border-b border-line bg-white transition-all duration-300 ease-luxe lg:block',
             active?.panel
               ? 'visible translate-y-0 opacity-100'
               : 'invisible -translate-y-1 opacity-0'
@@ -246,7 +246,7 @@ function EngagementPanel({ menu }: { menu: HeaderMenu }) {
   return (
     <div className='mx-auto grid max-w-6xl grid-cols-[1.1fr_1fr_1fr] gap-12 px-8 py-10'>
       <Link href='/aneis-de-noivado' className='group block'>
-        <div className='relative aspect-[4/3] overflow-hidden bg-areia'>
+        <div className='relative aspect-4/3 overflow-hidden bg-areia'>
           {category?.image ? (
             <Image
               src={category.image}

@@ -102,23 +102,23 @@ export function FilterBar({
                             group.kind === 'shape' && 'flex-col gap-1 text-xs',
                             selected && 'text-bordo'
                           )}>
-                          {group.kind === 'shape' ? (
+                          {group.kind === 'shape' && (
                             <ShapeIcon
                               shape={option.value}
                               className='size-7'
                             />
-                          ) : null}
-                          {group.kind === 'metal' ? (
+                          )}
+                          {group.kind === 'metal' && (
                             <span
                               className='size-4 rounded-full border border-line'
                               style={{ background: option.swatch }}
                               aria-hidden
                             />
-                          ) : null}
+                          )}
                           <span className='flex-1'>{option.label}</span>
-                          {selected && group.kind !== 'shape' ? (
+                          {selected && group.kind !== 'shape' && (
                             <Check className='size-3.5' strokeWidth={1.5} />
-                          ) : null}
+                          )}
                         </Link>
                       </li>
                     );
@@ -159,7 +159,7 @@ export function FilterBar({
           </Dropdown>
         </div>
       </div>
-      {active.length ? (
+      {active.length > 0 && (
         <div className='flex flex-wrap items-center gap-2 pb-3'>
           {active.map((a) => (
             <Link
@@ -186,7 +186,7 @@ export function FilterBar({
             {messages.catalog.clearFilters}
           </Link>
         </div>
-      ) : null}
+      )}
     </div>
   );
 }
@@ -236,7 +236,7 @@ function Dropdown({
           strokeWidth={1.25}
         />
       </button>
-      {open ? (
+      {open && (
         <div
           onClick={(event) =>
             (event.target as HTMLElement).closest('a') && setOpen(false)
@@ -247,7 +247,7 @@ function Dropdown({
           )}>
           {children}
         </div>
-      ) : null}
+      )}
     </div>
   );
 }

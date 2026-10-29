@@ -7,7 +7,12 @@ import { initialFormState } from '@/lib/validators/forms';
 import { saveCategory, saveCollection } from '@/server/actions/admin/catalog';
 import { savePage, saveStore } from '@/server/actions/admin/content';
 
-import { FormFeedback, SubmitButton, submittedValues } from './form-controls';
+import {
+  AdminForm,
+  FormFeedback,
+  SubmitButton,
+  submittedValues,
+} from './form-controls';
 import { ImageField } from './image-field';
 import { RichTextEditor } from './rich-text-editor';
 import {
@@ -39,7 +44,7 @@ export function CategoryForm({ category }: { category: Category }) {
   const { val, checked } = submittedValues(state);
 
   return (
-    <form action={action} className='grid gap-6 lg:grid-cols-[1fr_300px]'>
+    <AdminForm action={action} className='grid gap-6 lg:grid-cols-[1fr_300px]'>
       {category.id ? (
         <input type='hidden' name='id' value={category.id} />
       ) : null}
@@ -129,7 +134,7 @@ export function CategoryForm({ category }: { category: Category }) {
           </div>
         </Card>
       </div>
-    </form>
+    </AdminForm>
   );
 }
 
@@ -148,7 +153,7 @@ export function CollectionForm({ collection }: { collection: Collection }) {
   const { val } = submittedValues(state);
 
   return (
-    <form action={action} className='grid gap-6 lg:grid-cols-[1fr_300px]'>
+    <AdminForm action={action} className='grid gap-6 lg:grid-cols-[1fr_300px]'>
       {collection.id ? (
         <input type='hidden' name='id' value={collection.id} />
       ) : null}
@@ -203,7 +208,7 @@ export function CollectionForm({ collection }: { collection: Collection }) {
           </SubmitButton>
         </div>
       </Card>
-    </form>
+    </AdminForm>
   );
 }
 
@@ -226,7 +231,7 @@ export function PageForm({ page }: { page: Page }) {
   const { val, checked } = submittedValues(state);
 
   return (
-    <form action={action} className='grid gap-6 lg:grid-cols-[1fr_300px]'>
+    <AdminForm action={action} className='grid gap-6 lg:grid-cols-[1fr_300px]'>
       {page.id ? <input type='hidden' name='id' value={page.id} /> : null}
       <div className='flex min-w-0 flex-col gap-6'>
         <Card>
@@ -297,7 +302,7 @@ export function PageForm({ page }: { page: Page }) {
           />
         </Card>
       </div>
-    </form>
+    </AdminForm>
   );
 }
 
@@ -321,6 +326,12 @@ export function StoreForm({ store }: { store: StoreValue }) {
   const [state, action] = useActionState(saveStore, initialFormState);
   const errors = state.fieldErrors ?? {};
   const { val, checked } = submittedValues(state);
+  const required = new Set<keyof StoreValue>([
+    'name',
+    'address',
+    'city',
+    'state',
+  ]);
   const text = (
     name: keyof StoreValue,
     label: string,
@@ -336,13 +347,14 @@ export function StoreForm({ store }: { store: StoreValue }) {
       <AdminInput
         name={name}
         defaultValue={val(name, (store[name] as string | null) ?? '')}
+        required={required.has(name)}
         error={errors[name]}
       />
     </AdminField>
   );
 
   return (
-    <form action={action} className='grid gap-6 lg:grid-cols-[1fr_300px]'>
+    <AdminForm action={action} className='grid gap-6 lg:grid-cols-[1fr_300px]'>
       {store.id ? <input type='hidden' name='id' value={store.id} /> : null}
       <Card title='Loja'>
         <div className='grid gap-4 sm:grid-cols-2'>
@@ -385,7 +397,7 @@ export function StoreForm({ store }: { store: StoreValue }) {
           </SubmitButton>
         </div>
       </Card>
-    </form>
+    </AdminForm>
   );
 }
 

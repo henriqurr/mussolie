@@ -16,7 +16,12 @@ import type { VariantInput } from '@/lib/validators/admin';
 import { initialFormState } from '@/lib/validators/forms';
 import { saveProduct } from '@/server/actions/admin/products';
 
-import { FormFeedback, SubmitButton, submittedValues } from './form-controls';
+import {
+  AdminForm,
+  FormFeedback,
+  SubmitButton,
+  submittedValues,
+} from './form-controls';
 import { GalleryField, type GalleryImage } from './image-field';
 import { RichTextEditor } from './rich-text-editor';
 import {
@@ -82,7 +87,7 @@ export function ProductForm({
   const others = products.filter((p) => p.id !== product.id);
 
   return (
-    <form action={action} className='grid gap-6 lg:grid-cols-[1fr_320px]'>
+    <AdminForm action={action} className='grid gap-6 lg:grid-cols-[1fr_320px]'>
       {product.id ? <input type='hidden' name='id' value={product.id} /> : null}
       <input type='hidden' name='variants' value={JSON.stringify(variants)} />
 
@@ -146,9 +151,9 @@ export function ProductForm({
         <Card
           title='Variações e preços'
           description='Cada combinação de metal e largura tem seu próprio preço e estoque.'>
-          {errors.variants ? (
+          {errors.variants && (
             <p className='mb-3 text-xs text-bordo'>{errors.variants[0]}</p>
-          ) : null}
+          )}
           <VariantsEditor
             variants={variants}
             onChange={setVariants}
@@ -329,7 +334,7 @@ export function ProductForm({
           </div>
         </Card>
       </div>
-    </form>
+    </AdminForm>
   );
 }
 

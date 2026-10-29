@@ -58,7 +58,7 @@ export async function SiteHeader() {
           href='/sacola'
           aria-label={messages.nav.cart}
           className='relative p-2 hover:text-bordo'>
-          <ShoppingBag className='size-[18px]' strokeWidth={1.25} />
+          <ShoppingBag className='size-4.5' strokeWidth={1.25} />
           <Suspense fallback={null}>
             <CartBadge />
           </Suspense>

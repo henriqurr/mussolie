@@ -5,6 +5,7 @@ import {
   useRef,
   useState,
   useTransition,
+  type ComponentProps,
   type ReactNode,
 } from 'react';
 import { useFormStatus } from 'react-dom';
@@ -13,6 +14,41 @@ import { cn } from '@/lib/utils';
 import type { FormState } from '@/lib/validators/forms';
 
 import { adminButton } from './ui';
+
+/** CMS form. Fields lock while the server action runs; layout classes sit on the fieldset. */
+export function AdminForm({
+  action,
+  className,
+  children,
+}: {
+  action: NonNullable<ComponentProps<'form'>['action']>;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <form action={action}>
+      <AdminFormFields className={className}>{children}</AdminFormFields>
+    </form>
+  );
+}
+
+function AdminFormFields({
+  className,
+  children,
+}: {
+  className?: string;
+  children: ReactNode;
+}) {
+  const { pending } = useFormStatus();
+  return (
+    <fieldset
+      disabled={pending}
+      aria-busy={pending || undefined}
+      className={cn('m-0 min-w-0 border-0 p-0 [min-inline-size:0]', className)}>
+      {children}
+    </fieldset>
+  );
+}
 
 export function SubmitButton({
   children,
@@ -25,14 +61,22 @@ export function SubmitButton({
 }) {
   const { pending } = useFormStatus();
   return (
-    <button type='submit' disabled={pending} className={adminButton(variant)}>
-      {pending ? pendingLabel : children}
-    </button>
+    <span className='inline-flex flex-wrap items-center gap-3'>
+      <button type='submit' disabled={pending} className={adminButton(variant)}>
+        {pending ? pendingLabel : children}
+      </button>
+      {pending && (
+        <span role='status' className='text-sm text-fg-muted'>
+          Salvando…
+        </span>
+      )}
+    </span>
   );
 }
 
 /** Inline result of a form action; success messages fade after a few seconds. */
 export function FormFeedback({ state }: { state: FormState }) {
+  const alertRef = useRef<HTMLParagraphElement>(null);
   const [visible, setVisible] = useState(true);
   const [last, setLast] = useState(state);
   if (state !== last) {
@@ -44,10 +88,20 @@ export function FormFeedback({ state }: { state: FormState }) {
     const id = setTimeout(() => setVisible(false), 4000);
     return () => clearTimeout(id);
   }, [state]);
+  useEffect(() => {
+    if (state.status !== 'error') return;
+    const field = alertRef.current
+      ?.closest('form')
+      ?.querySelector<HTMLElement>('[aria-invalid="true"]');
+    if (!field) return;
+    field.focus();
+    field.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }, [state]);
 
   if (!visible || state.status === 'idle' || !state.message) return null;
   return (
     <p
+      ref={alertRef}
       role={state.status === 'error' ? 'alert' : 'status'}
       className={cn(
         'rounded-md px-3 py-2 text-sm',
